@@ -1,6 +1,6 @@
 // DPGA Musician offline cache. Bump VERSION whenever you push a new index.html.
-const VERSION = 'musician-v2';
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png', 'lib/pdf.min.js', 'lib/pdf.worker.min.js'];
+const VERSION = 'musician-v3';
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png', 'icons/icon-maskable-512.png', 'lib/pdf.min.js', 'lib/pdf.worker.min.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
