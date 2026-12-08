@@ -64,7 +64,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 #list button:hover{background:var(--soft)}#list button.on{background:color-mix(in srgb,var(--acc) 12%,var(--paper))}
 .lt{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lk{font:600 13px 'IBM Plex Mono',monospace;color:var(--ch);align-self:center}
 .la{font-size:13px;color:var(--mute);grid-column:1/-1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#list .none{padding:16px;color:var(--mute)}
+#list .none{padding:8px 10px 14px;color:var(--mute);font-size:14px}
+#list .grp{display:flex;justify-content:space-between;padding:12px 10px 4px;font-size:12px;font-weight:800;color:var(--mute)}#list .grp:not(:first-child){border-top:1px solid var(--line);margin-top:6px}
 #libnote{padding:12px 14px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 #libnote:empty{display:none}
 .only-m{display:none}
@@ -82,7 +83,7 @@ button,input,select,textarea{font:inherit;color:inherit}
     </div>
     <ul id="list"></ul>
     <div id="libnote"></div>
-    <div class="row" style="padding:0 14px 12px;font-size:14px;gap:4px 12px"><button class="linkb" id="bExport">Back up / export</button><button class="linkb" id="bImport">Restore / import</button><input type="file" id="impFile" accept=".json,application/json" hidden></div>
+    <div class="row" style="padding:0 14px 12px;font-size:14px;gap:4px 12px"><button class="linkb" id="bExport">Back up / publish</button><button class="linkb" id="bImport">Restore / import</button><input type="file" id="impFile" accept=".json,application/json" hidden></div>
   </aside>
 
 <style>
@@ -100,6 +101,7 @@ select{min-height:40px;border:1px solid var(--line);border-radius:9px;background
 .seg button.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px #0002}
 .knote{font-size:14px;color:var(--mute);display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:24px}
 .knote b{color:var(--ink)}
+.tag{font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--acc) 14%,var(--paper));color:var(--ch)}.tag.mine{background:color-mix(in srgb,var(--num) 14%,var(--paper));color:var(--num)}
 .linkb{background:none;border:0;color:var(--ch);font-weight:600;cursor:pointer;padding:4px 0;text-decoration:underline}
 </style>
   <section id="stage">
@@ -237,7 +239,9 @@ body.stage #paper{box-shadow:none}
 #setList{list-style:none;margin:0;padding:6px;overflow:auto}
 #setList button{width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:9px 10px;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px}
 #setList button:hover{background:var(--soft)}#setList button.on{background:color-mix(in srgb,var(--acc) 12%,var(--paper))}
-#setList .none{padding:16px;color:var(--mute)}
+#setList .none{padding:8px 10px 14px;color:var(--mute);font-size:14px}
+#setList .grp{display:flex;justify-content:space-between;padding:12px 10px 4px;font-size:12px;font-weight:800;color:var(--mute);list-style:none}#setList .grp:not(:first-child){border-top:1px solid var(--line);margin-top:6px}
+#setEd.ro .ictl button,#setEd.ro .addbox,#setEd.ro #sDel{display:none}#sRo{margin:0;padding:10px 14px;border-radius:10px;background:var(--soft);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px}
 #setMain{padding:clamp(12px,2.4vw,28px);display:grid;align-content:start;gap:14px;max-width:960px}
 .setcard{background:var(--paper);border-radius:6px;box-shadow:0 1px 2px #0001,0 12px 40px -12px #0003;padding:clamp(16px,3.5vw,44px);display:grid;gap:14px}
 .sethead{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
@@ -271,6 +275,7 @@ body.stage #paper{box-shadow:none}
     <div id="setEmpty"><h2>Plan Sunday’s songs</h2><p>Make a set list, add songs from the library in order, pick each song’s key, then play through the set one chart at a time.</p><button class="btn pri" id="sNew2">New set list</button></div>
     <div id="setEd" class="setcard" hidden>
       <div><button class="btn only-m" id="sBackList">← All set lists</button></div>
+      <p id="sRo" hidden><span>This set list comes from the band leader, so it can’t be changed here.</span><button class="btn" id="sCopyMine">Make my copy</button></p>
       <div class="sethead">
         <div><input id="sTitle" aria-label="Set list name"><div class="row"><input type="date" id="sDate" aria-label="Date"><span class="hint" id="sMeta" style="margin:0"></span></div></div>
         <div class="row"><button class="btn pri" id="sPlay">Play set</button></div>
@@ -366,7 +371,8 @@ body.stage #paper{box-shadow:none}
   <div class="row"><button class="btn pri" id="confYes">Delete</button><button class="btn" id="confNo">Keep it</button></div>
 </div></div>
 <div class="ov" id="expDlg" hidden><div class="dlg">
-  <h3>Back up the library</h3>
+  <h3 id="expT">Back up the library</h3>
+  <div class="seg" id="expModes" style="justify-self:start"><button data-x="mine">My charts backup</button><button data-x="band">Publish band library</button></div>
   <p class="hint" style="margin:0" id="expHint">This is every song and set list. Save it somewhere safe. To share it with the band, upload it to your GitHub repo as <b>library.json</b> (replacing the old one); everyone’s app picks it up next time they’re online.</p>
   <textarea id="expTx" spellcheck="false" readonly aria-label="Library data"></textarea>
   <div class="row"><button class="btn pri" id="expDl">Download library.json</button><button class="btn" id="expCopy">Copy</button><button class="btn" id="expNo">Close</button></div>
@@ -387,7 +393,7 @@ const KEYS=['C','Db','D','Eb','E','F','F#','G','Ab','A','Bb','B'],FLATK=new Set(
 const LET={C:0,D:2,E:4,F:5,G:7,A:9,B:11},DEG=[0,2,4,5,7,9,11];
 const NUM=['1','b2','2','b3','3','4','#4','5','b6','6','b7','7'];
 const md=n=>((n%12)+12)%12;
-const spell=(pc,key)=>(FLATK.has(md(key))?FL:SH)[md(pc)];
+const spell=(pc,key)=>{const n=md(pc);if(SH[n].length<2)return SH[n];return FLATK.has(md(key))||[1,3,8,10].includes(md(n-key))?FL[n]:SH[n]};
 function pcOf(s){s=s.replace(/♯/g,'#').replace(/♭/g,'b');let p=LET[s[0]];if(p==null)return null;for(const c of s.slice(1))p+=c=='#'?1:c=='b'?-1:0;return md(p)}
 const QRE=/^(?:maj|Maj|MAJ|ma|M|min|mi|m|dim|aug|sus|add|no|omit|alt|°|º|ø|\+|-|Δ|[0-9]|[#b]|\(|\)|,|\/(?=[0-9]))*$/;
 const NEU=/^(\|+:?|:?\|+|\/+|-+|%|\.+|N\.?C\.?|\(?(?:x\s?\d+|\d+x)\)?|\(|\)|\*+|>|<|→)$/i;
@@ -450,13 +456,19 @@ const saveView=()=>lsSet('dpga-view',{mode:S.mode,size:S.size,cols:S.cols,minus:
 let local=lsGet(LS,[]),shared=null,db=null,bandOn=false;
 const all=()=>shared??local;
 const get=id=>all().find(c=>c.id==id);
+const isBand=c=>!!c&&!db&&c.src=='band';
+let myKeys=lsGet('dpga-mykeys',{});
+const prefKey=c=>md(isBand(c)&&myKeys[c.id]!=null?myKeys[c.id]:(c.bandKey??c.key));
+const copyOf=id=>local.find(x=>x.src!='band'&&x.origin==id);
+// older versions kept edits to band songs in place: turn those into the person's own copies
+local=local.map(x=>x.src=='band'&&x.edited?{...x,origin:x.id,id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),src:'mine',edited:true}:x.src=='band'?x:{...x,src:'mine'});lsSet(LS,local);
 const newId=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const clean=d=>({title:String(d.title||'Untitled'),artist:String(d.artist||''),key:md(+d.key||0),bandKey:d.bandKey==null||d.bandKey===''?null:md(+d.bandKey),bpm:String(d.bpm??''),time:String(d.time??''),text:String(d.text||''),map:String(d.map||'').slice(0,300),notes:String(d.notes||'').slice(0,2000),singers:String(d.singers||'').slice(0,600),link:httpsUrl(d.link),ccli:String(d.ccli||'').replace(/[^\d]/g,'').slice(0,12),updated:+d.updated||0});
+const clean=d=>({title:String(d.title||'Untitled'),artist:String(d.artist||''),key:md(+d.key||0),bandKey:d.bandKey==null||d.bandKey===''?null:md(+d.bandKey),bpm:String(d.bpm??''),time:String(d.time??''),text:String(d.text||''),map:String(d.map||'').slice(0,300),notes:String(d.notes||'').slice(0,2000),singers:String(d.singers||'').slice(0,600),link:httpsUrl(d.link),ccli:String(d.ccli||'').replace(/[^\d]/g,'').slice(0,12),origin:String(d.origin||''),updated:+d.updated||0});
 const upsert=(arr,c)=>{const i=arr.findIndex(x=>x.id==c.id);if(i<0)arr.push(c);else arr[i]=c};
 async function persist(c,keep){if(!keep)c.updated=Date.now();const body=clean(c);
   if(shared&&db){try{await db.collection('charts').doc(c.id).set(body);upsert(shared,{id:c.id,...body});return true}
     catch(e){toast(e&&e.code=='invalid_argument'?'You can view the band library but not save to it. Ask MSP to make you a Contributor.':e&&e.code=='quota_exceeded'?'The band library is full.':'Couldn’t save to the band library. Try again.');return false}}
-  const ex=local.find(x=>x.id==c.id);upsert(local,{id:c.id,...body,src:ex&&ex.src||'',edited:!keep});lsSet(LS,local);return true}
+  const ex=local.find(x=>x.id==c.id);if(isBand(ex)){toast('Band songs can’t be changed here. Edit makes your own copy.');return false}upsert(local,{id:c.id,...body,src:'mine',edited:!keep});lsSet(LS,local);return true}
 async function remove(id){if(shared&&db){try{await db.collection('charts').doc(id).delete();shared=shared.filter(c=>c.id!=id);return true}catch(e){toast('Couldn’t delete from the band library.');return false}}
   local=local.filter(c=>c.id!=id);lsSet(LS,local);return true}
 function setStatus(t,live){const s=$('#status');s.classList.toggle('live',!!live);s.lastElementChild.textContent=t}
@@ -476,17 +488,21 @@ addEventListener('hashchange',route);
 /* ---------- library ---------- */
 function renderList(){const q=$('#q').value.trim().toLowerCase();
   const arr=all().filter(c=>(c.title+' '+c.artist).toLowerCase().includes(q)).sort((a,b)=>a.title.localeCompare(b.title));
-  $('#list').innerHTML=arr.map(c=>`<li><button data-id="${esc(c.id)}" class="${c.id==S.cur?'on':''}"><span class="lt">${esc(c.title)}</span><span class="lk">${esc(KEYS[md(c.bandKey??c.key)])}</span>${c.artist?`<span class="la">${esc(c.artist)}</span>`:''}</button></li>`).join('')||`<li class="none">${all().length?'No matches':'No songs yet — import one'}</li>`;
+  const item=c=>`<li><button data-id="${esc(c.id)}" class="${c.id==S.cur?'on':''}"><span class="lt">${esc(c.title)}</span><span class="lk">${esc(KEYS[prefKey(c)])}</span>${c.artist||c.origin?`<span class="la">${c.origin&&!db?'Your copy · ':''}${esc(c.artist)}</span>`:''}</button></li>`;
+  if(db||!bandOn&&!arr.some(isBand)){$('#list').innerHTML=arr.map(item).join('')||`<li class="none">${all().length?'No matches':'No songs yet — import one'}</li>`}
+  else{const B=arr.filter(isBand),Mi=arr.filter(c=>!isBand(c));
+    $('#list').innerHTML=`<li class="grp"><span>Band library</span><span>${B.length}</span></li>`+(B.map(item).join('')||`<li class="none">${q?'No matches':'Nothing from the band yet'}</li>`)+
+      `<li class="grp"><span>My charts</span><span>${Mi.length}</span></li>`+(Mi.map(item).join('')||`<li class="none">${q?'No matches':'Charts you import, paste or edit are saved here, on this device.'}</li>`)}
   const n=$('#libnote');
   if(shared&&(local.length||localSets.length))n.innerHTML=`${local.length} song${local.length==1?'':'s'} and ${localSets.length} set list${localSets.length==1?'':'s'} are saved only on this device. <button class="linkb" id="upAll">Add to band library</button>`;
-  else n.textContent=shared?'Band library: everyone you share this page with sees these songs.':bandOn?'Band songs come from the GitHub library. Your own edits stay on this device until you export them.':'Songs are saved in this browser until the band library connects.';
+  else n.textContent=shared?'Band library: everyone you share this page with sees these songs.':bandOn?'Band library songs come from the band leader and update by themselves. Editing one makes your own copy under My charts.':'Songs are saved in this browser until the band library connects.';
   const u=$('#upAll');if(u)u.onclick=uploadLocal}
 async function uploadLocal(){let ok=0;for(const x of [...localSets]){try{await db.collection('sets').doc(x.id).set(cleanSet(x));localSets=localSets.filter(y=>y.id!=x.id)}catch(e){break}}lsSet(LSS,localSets);for(const c of [...local]){try{await db.collection('charts').doc(c.id).set(clean(c));ok++;local=local.filter(x=>x.id!=c.id)}catch(e){toast('Stopped: couldn’t save to the band library.');break}}lsSet(LS,local);if(ok)toast(ok+' song'+(ok>1?'s':'')+' added to the band library');renderList()}
 $('#q').oninput=renderList;
 $('#list').onclick=e=>{const b=e.target.closest('[data-id]');if(b){PS=null;openChart(b.dataset.id);document.body.classList.remove('libopen')}};
 
 /* ---------- chart view ---------- */
-function openChart(id){const c=get(id);if(!c){showEmpty();return}if(S.cur!=id&&typeof stopClk=='function'){stopClk(true);M.taps=[]}S.cur=id;S.show=md(c.bandKey??c.key);saveView();if(typeof songTempo=='function')songTempo();
+function openChart(id){const c=get(id);if(!c){showEmpty();return}if(S.cur!=id&&typeof stopClk=='function'){stopClk(true);M.taps=[]}S.cur=id;S.show=prefKey(c);saveView();if(typeof songTempo=='function')songTempo();
   $('#editor').hidden=true;$('#empty').hidden=true;$('#viewer').hidden=false;renderViewer();renderList()}
 function showEmpty(){S.cur=null;$('#viewer').hidden=true;$('#editor').hidden=true;$('#empty').hidden=false;renderList()}
 function numQ(q){return q.replace(/^(min|mi|m(?!aj)|-)/,S.minus)}
@@ -517,7 +533,8 @@ function renderChart(c){const key=md(c.key),show=S.show,num=S.mode=='num',drums=
     txt+=(x.h?'['+x.h+']\n':'')+T.join('\n')+'\n\n'}
   return{html,txt}}
 function renderViewer(){const c=get(S.cur);if(!c)return showEmpty();
-  const wk=md(c.key),bk=md(c.bandKey??c.key),num=S.mode=='num';
+  const wk=md(c.key),bk=prefKey(c),num=S.mode=='num',band=isBand(c);
+  $('#bEdit').textContent=band?(copyOf(c.id)?'Edit my copy':'Edit a copy'):'Edit';
   $('#ttl').textContent=c.title;
   $('#sub').innerHTML=subHtml(c,S.show);$('#meta2').innerHTML=metaHtml(c,S.show,true);
   $$('#pSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p==S.part));
@@ -529,14 +546,14 @@ function renderViewer(){const c=get(S.cur);if(!c)return showEmpty();
   const r=renderChart(c);const body=$('#body');body.className=S.part=='drums'?'dr':S.cols==2?'c2':'';body.innerHTML=r.html||'<p class="hint">This chart is empty. Tap Edit to add the song.</p>';
   $('#sNote').hidden=!c.sample;
   const d=md(S.show-wk),semi=d>6?d-12:d;
-  let n=`<span>Written in <b>${KEYS[wk]}</b>${semi?` · playing ${semi>0?'+':''}${semi}`:''}</span>`;
-  if(S.show!=bk)n+=`<button class="linkb" id="setBand">Make ${KEYS[S.show]} our key</button>`;
+  let n=(db?'':band?'<span class="tag">Band library</span>':c.origin?`<span class="tag mine">My copy</span>${get(c.origin)?'<button class="linkb" id="seeBand">See band version</button>':''}`:'<span class="tag mine">My chart</span>')+`<span>Written in <b>${KEYS[wk]}</b>${semi?` · playing ${semi>0?'+':''}${semi}`:''}</span>`;
+  if(S.show!=bk)n+=`<button class="linkb" id="setBand">Make ${KEYS[S.show]} ${band?'my':'our'} key</button>`;
   else if(c.bandKey!=null&&bk!=wk)n+=`<span>DPGA key: <b>${KEYS[bk]}</b></span>`;
   const ps=curPlay(),pit=ps&&ps.items[PS.i];
-  if(pit&&pit.id==S.cur&&S.show!=itemKey(pit))n+=`<button class="linkb" id="setSetKey">Use ${KEYS[S.show]} in this set</button>`;
+  if(pit&&(pit.id==S.cur||c.origin==pit.id)&&S.show!=itemKey(pit)&&!isBandSet(ps))n+=`<button class="linkb" id="setSetKey">Use ${KEYS[S.show]} in this set</button>`;
   renderSetBar();
-  $('#addSet').innerHTML='<option value="">Add to set…</option>'+[...allSets()].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,10).map(x=>`<option value="${esc(x.id)}">${esc((fmtDate(x.date,1)?fmtDate(x.date,1)+' · ':'')+x.title)}</option>`).join('')+'<option value="__new">New set list…</option>';
-  $('#kNote').innerHTML=n;const ssk=$('#setSetKey');if(ssk)ssk.onclick=()=>{const s=curPlay();if(!s)return;const it=s.items[PS.i],c=get(it.id);it.key=c&&S.show==md(c.bandKey??c.key)?null:S.show;if(SE&&SE.id==s.id)SE=s;persistSetCopy(s).then(()=>{toast(KEYS[S.show]+' saved for this set');renderViewer()})};const sb=$('#setBand');if(sb)sb.onclick=async()=>{const c2={...get(S.cur)};c2.bandKey=S.show==md(c2.key)?null:S.show;if(await persist(c2)){toast(KEYS[S.show]+' saved as DPGA key');renderViewer();renderList()}}}
+  $('#addSet').innerHTML='<option value="">Add to set…</option>'+[...allSets()].filter(x=>!isBandSet(x)).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,10).map(x=>`<option value="${esc(x.id)}">${esc((fmtDate(x.date,1)?fmtDate(x.date,1)+' · ':'')+x.title)}</option>`).join('')+'<option value="__new">New set list…</option>';
+  $('#kNote').innerHTML=n;const ssk=$('#setSetKey');if(ssk)ssk.onclick=()=>{const s=curPlay();if(!s)return;const it=s.items[PS.i],c=get(it.id);it.key=c&&S.show==md(c.bandKey??c.key)?null:S.show;if(SE&&SE.id==s.id)SE=s;persistSetCopy(s).then(()=>{toast(KEYS[S.show]+' saved for this set');renderViewer()})};const sbv=$('#seeBand');if(sbv)sbv.onclick=()=>openChart(c.origin);const sb=$('#setBand');if(sb&&band)sb.onclick=()=>{if(S.show==md(c.bandKey??c.key))delete myKeys[c.id];else myKeys[c.id]=S.show;lsSet('dpga-mykeys',myKeys);toast(KEYS[S.show]+' saved as your key for this song');renderViewer();renderList()};else if(sb)sb.onclick=async()=>{const c2={...get(S.cur)};c2.bandKey=S.show==md(c2.key)?null:S.show;if(await persist(c2)){toast(KEYS[S.show]+' saved as DPGA key');renderViewer();renderList()}}}
 function subHtml(c,k){const num=S.mode=='num';return[c.artist,num?'1 = '+KEYS[k]:'Key of '+KEYS[k],c.bpm&&c.bpm+' bpm',c.time,S.part!='keys'&&(S.part=='bass'?'Bass view':'Drum view')].filter(Boolean).map(b=>`<span>${esc(b)}</span>`).join('')}
 function metaHtml(c,k,live){let h='';const rm=roadmap(c.map),sg=singers(c.singers);
   if(rm.length)h+=`<div class="rm"><span class="rml">Roadmap</span>${rm.map(t=>`<button class="rmc" data-j="${esc(secKey(t))}"${live?'':' tabindex="-1"'}>${esc(t)}</button>`).join('')}</div>`;
@@ -567,7 +584,9 @@ let editing=null;
 function openEditor(c,msg){editing=c;$('#eTtl').textContent=c.id?'Edit chart':'New chart';$('#eMsg').textContent=msg||'';
   $('#fTitle').value=c.title||'';$('#fArtist').value=c.artist||'';$('#fKey').value=md(c.key||0);$('#fBand').value=c.bandKey==null?'':c.bandKey;$('#fBpm').value=c.bpm||'';$('#fTime').value=c.time||'';$('#fText').value=c.text||'';$('#fMap').value=c.map||'';$('#fSing').value=c.singers||'';$('#fNotes').value=c.notes||'';$('#fLink').value=c.link||'';$('#fCcli').value=c.ccli||'';
   $('#fDel').hidden=!c.id;$('#viewer').hidden=true;$('#empty').hidden=true;$('#editor').hidden=false;$('#fTitle').focus();document.body.classList.remove('libopen')}
-$('#bEdit').onclick=()=>{const c=get(S.cur);if(c)openEditor({...c})};
+$('#bEdit').onclick=()=>{const c=get(S.cur);if(!c)return;if(!isBand(c))return openEditor({...c});const cp=copyOf(c.id);
+  if(cp){openChart(cp.id);openEditor({...cp},'You already have your own copy of this song, so you’re editing that. The band’s version stays as it is.');return}
+  openEditor({...c,id:null,src:'mine',origin:c.id,bandKey:myKeys[c.id]??c.bandKey},'You’re making your own copy. It saves under My charts on this device; the band’s version stays as it is and keeps updating.')};
 $('#fDetect').onclick=()=>{const k=guessKey($('#fText').value);$('#fKey').value=k;toast('Looks like '+KEYS[k]+' — change it if that’s wrong')};
 $('#fCancel').onclick=()=>{editing=null;S.cur&&get(S.cur)?openChart(S.cur):showEmpty()};
 $('#fDel').onclick=async()=>{if(!editing||!editing.id)return;if(!await confirmBox('Delete “'+$('#fTitle').value+'”?',shared?'It will be removed from the band library for everyone.':'It will be removed from this device.'))return;if(await remove(editing.id)){editing=null;toast('Song deleted');const f=all()[0];f?openChart(f.id):showEmpty()}};
@@ -732,42 +751,49 @@ let ac;function play(mids){try{ac=ac||new(window.AudioContext||window.webkitAudi
   [...mids].sort((a,b)=>a-b).forEach((m,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=t0+i*.045;o.type='triangle';o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+2.05)})}catch(e){}}
 
 /* ---------- set lists ---------- */
-const LSS='dpga-sets-v1';let localSets=lsGet(LSS,[]),sharedSets=null,SE=null,seT=null,seQ=Promise.resolve(),PS=null;
+const LSS='dpga-sets-v1';let localSets=lsGet(LSS,[]).map(x=>x.src=='band'&&x.edited?{...x,origin:x.id,id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),src:'mine'}:x.src=='band'?x:{...x,src:'mine'}),sharedSets=null,SE=null,seT=null,seQ=Promise.resolve(),PS=null;
 const allSets=()=>sharedSets??localSets,getSet=id=>allSets().find(x=>x.id==id);
-const cleanSet=d=>({title:String(d.title||'Sunday service').slice(0,120),date:String(d.date||''),notes:String(d.notes||'').slice(0,4000),items:(Array.isArray(d.items)?d.items:[]).filter(i=>i&&i.id).slice(0,60).map(i=>({id:String(i.id),key:i.key==null||i.key===''?null:md(+i.key),note:String(i.note||'').slice(0,200)})),updated:+d.updated||0});
+const cleanSet=d=>({title:String(d.title||'Sunday service').slice(0,120),date:String(d.date||''),notes:String(d.notes||'').slice(0,4000),items:(Array.isArray(d.items)?d.items:[]).filter(i=>i&&i.id).slice(0,60).map(i=>({id:String(i.id),key:i.key==null||i.key===''?null:md(+i.key),note:String(i.note||'').slice(0,200)})),origin:String(d.origin||''),updated:+d.updated||0});
 async function persistSet(x,keep){if(!keep)x.updated=Date.now();const body=cleanSet(x);
   if(sharedSets&&db){try{await db.collection('sets').doc(x.id).set(body);upsert(sharedSets,{id:x.id,...body});return true}
     catch(e){toast(e&&e.code=='invalid_argument'?'You can view set lists but not change them. Ask MSP to make you a Contributor.':'Couldn’t save the set list. Try again.');return false}}
-  const ex=localSets.find(y=>y.id==x.id);upsert(localSets,{id:x.id,...body,src:ex&&ex.src||'',edited:!keep});lsSet(LSS,localSets);return true}
+  const ex=localSets.find(y=>y.id==x.id);if(isBandSet(ex)){toast('Band set lists can’t be changed. Make your own copy first.');return false}upsert(localSets,{id:x.id,...body,src:'mine',edited:!keep});lsSet(LSS,localSets);return true}
 const persistSetCopy=x=>{clearTimeout(seT);seT=null;const c=JSON.parse(JSON.stringify(x));return seQ=seQ.then(()=>persistSet(c)).then(r=>{renderSetList();return r})};
 async function removeSet(id){if(sharedSets&&db){try{await db.collection('sets').doc(id).delete();sharedSets=sharedSets.filter(x=>x.id!=id);return true}catch(e){toast('Couldn’t delete the set list.');return false}}
   localSets=localSets.filter(x=>x.id!=id);lsSet(LSS,localSets);return true}
 function nextSunday(){const d=new Date();d.setDate(d.getDate()+(7-d.getDay())%7);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function fmtDate(v,short){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||'');if(!m)return'';return new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString(undefined,short?{day:'numeric',month:'short'}:{weekday:'short',day:'numeric',month:'short',year:'numeric'})}
-function itemKey(it){const c=get(it.id);return it.key??(c?md(c.bandKey??c.key):0)}
+function itemKey(it){const c=get(it.id);return it.key??(c?prefKey(c):0)}
+const isBandSet=x=>!!x&&!db&&x.src=='band';
 function saveSetSoon(){clearTimeout(seT);seT=setTimeout(()=>{seT=null;persistSetCopy(SE)},500)}
 function renderSetList(){const arr=[...allSets()].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-  $('#setList').innerHTML=arr.map(x=>`<li><button data-id="${esc(x.id)}" class="${SE&&SE.id==x.id?'on':''}"><span class="lt">${esc(x.title)}</span><span class="lk">${x.items.length} song${x.items.length==1?'':'s'}</span><span class="la">${esc(fmtDate(x.date)||'No date')}</span></button></li>`).join('')||'<li class="none">No set lists yet</li>'}
+  const it=x=>`<li><button data-id="${esc(x.id)}" class="${SE&&SE.id==x.id?'on':''}"><span class="lt">${esc(x.title)}</span><span class="lk">${x.items.length} song${x.items.length==1?'':'s'}</span><span class="la">${x.origin&&!db?'Your copy · ':''}${esc(fmtDate(x.date)||'No date')}</span></button></li>`;
+  if(db||!arr.some(isBandSet)){$('#setList').innerHTML=arr.map(it).join('')||'<li class="none">No set lists yet</li>';return}
+  const B=arr.filter(isBandSet),Mi=arr.filter(x=>!isBandSet(x));
+  $('#setList').innerHTML=`<li class="grp"><span>Band set lists</span><span>${B.length}</span></li>`+B.map(it).join('')+`<li class="grp"><span>My set lists</span><span>${Mi.length}</span></li>`+(Mi.map(it).join('')||'<li class="none">Set lists you make are saved here, on this device.</li>')}
 function enterSets(){renderSetList();if(SE&&getSet(SE.id))renderSetEd();else{const f=[...allSets()].sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];f&&innerWidth>820?openSet(f.id):showSetEmpty()}}
 function openSet(id){const x=getSet(id);if(!x)return showSetEmpty();SE=JSON.parse(JSON.stringify(x));document.body.classList.add('setopen');renderSetEd();renderSetList()}
 function showSetEmpty(){SE=null;$('#setEd').hidden=true;$('#setEmpty').hidden=false;document.body.classList.remove('setopen');renderSetList()}
-function renderSetEd(){$('#setEmpty').hidden=true;$('#setEd').hidden=false;const ae=document.activeElement;
+function renderSetEd(){$('#setEmpty').hidden=true;$('#setEd').hidden=false;const ae=document.activeElement;const ro=isBandSet(getSet(SE.id));
+  $('#setEd').classList.toggle('ro',ro);$('#sRo').hidden=!ro;$('#sTitle').readOnly=ro;$('#sDate').disabled=ro;$('#sNotes').readOnly=ro;
   if(ae!==$('#sTitle'))$('#sTitle').value=SE.title;$('#sDate').value=SE.date;if(ae!==$('#sNotes'))$('#sNotes').value=SE.notes;
   $('#sMeta').textContent=SE.items.length+' song'+(SE.items.length==1?'':'s');
-  $('#items').innerHTML=SE.items.map((it,i)=>{const c=get(it.id),k=itemKey(it);return`<li class="item" data-i="${i}"><span class="inum">${i+1}</span><div><button class="ititle" data-act="play" title="Play the set from here">${esc(c?c.title:'Song removed from library')}</button><input class="inote" data-act="note" value="${esc(it.note)}" placeholder="Note, e.g. keys only on verse 1" aria-label="Note for song ${i+1}"></div><div class="ictl"><select data-act="key" aria-label="Key for song ${i+1}">${KEYS.map((n,j)=>`<option value="${j}"${j==k?' selected':''}>${n}</option>`).join('')}${c&&singers(c.singers).length?`<optgroup label="Singer keys">${singers(c.singers).map(x=>`<option value="${x.k}">${KEYS[x.k]} · ${esc(x.n)}</option>`).join('')}</optgroup>`:''}</select><button class="ib" data-act="up" aria-label="Move up"${i?'':' disabled'}>↑</button><button class="ib" data-act="dn" aria-label="Move down"${i<SE.items.length-1?'':' disabled'}>↓</button><button class="ib" data-act="rm" aria-label="Remove from set">✕</button></div></li>`}).join('')||'<li class="hint">No songs yet. Search below to add them in order.</li>'}
+  $('#items').innerHTML=SE.items.map((it,i)=>{const c=get(it.id),k=itemKey(it);return`<li class="item" data-i="${i}"><span class="inum">${i+1}</span><div><button class="ititle" data-act="play" title="Play the set from here">${esc(c?c.title:'Song removed from library')}</button><input class="inote" data-act="note" value="${esc(it.note)}" placeholder="Note, e.g. keys only on verse 1" aria-label="Note for song ${i+1}"></div><div class="ictl"><select data-act="key" aria-label="Key for song ${i+1}">${KEYS.map((n,j)=>`<option value="${j}"${j==k?' selected':''}>${n}</option>`).join('')}${c&&singers(c.singers).length?`<optgroup label="Singer keys">${singers(c.singers).map(x=>`<option value="${x.k}">${KEYS[x.k]} · ${esc(x.n)}</option>`).join('')}</optgroup>`:''}</select><button class="ib" data-act="up" aria-label="Move up"${i?'':' disabled'}>↑</button><button class="ib" data-act="dn" aria-label="Move down"${i<SE.items.length-1?'':' disabled'}>↓</button><button class="ib" data-act="rm" aria-label="Remove from set">✕</button></div></li>`}).join('')||'<li class="hint">No songs yet. Search below to add them in order.</li>';
+  if(ro)$$('#items input,#items select').forEach(x=>x.disabled=true)}
 $('#setList').onclick=e=>{const b=e.target.closest('[data-id]');if(b)openSet(b.dataset.id)};
 $('#sBackList').onclick=showSetEmpty;
 $('#sNew').onclick=$('#sNew2').onclick=async()=>{const x={id:newId(),title:'Sunday service',date:nextSunday(),notes:'',items:[]};if(await persistSet(x)){openSet(x.id);$('#addQ').focus()}};
-$('#items').onclick=e=>{const b=e.target.closest('[data-act]');if(!b||b.tagName=='INPUT'||b.tagName=='SELECT')return;const i=+b.closest('[data-i]').dataset.i,a=b.dataset.act,L=SE.items;
+$('#items').onclick=e=>{const b=e.target.closest('[data-act]');if(!b||b.tagName=='INPUT'||b.tagName=='SELECT')return;if(b.dataset.act!='play'&&isBandSet(getSet(SE.id)))return;const i=+b.closest('[data-i]').dataset.i,a=b.dataset.act,L=SE.items;
   if(a=='up'&&i>0)[L[i-1],L[i]]=[L[i],L[i-1]];else if(a=='dn'&&i<L.length-1)[L[i+1],L[i]]=[L[i],L[i+1]];else if(a=='rm')L.splice(i,1);else if(a=='play'){playSet(i);return}else return;
   renderSetEd();saveSetSoon()};
-$('#items').onchange=e=>{const b=e.target.closest('[data-act=key]');if(!b)return;const it=SE.items[+b.closest('[data-i]').dataset.i],c=get(it.id),v=+b.value;it.key=c&&v==md(c.bandKey??c.key)?null:v;saveSetSoon()};
-$('#items').oninput=e=>{const b=e.target.closest('[data-act=note]');if(!b)return;SE.items[+b.closest('[data-i]').dataset.i].note=b.value.slice(0,200);saveSetSoon()};
+$('#sCopyMine').onclick=async()=>{const x={...JSON.parse(JSON.stringify(SE)),id:newId(),origin:SE.id,src:'mine'};if(await persistSet(x)){toast('Copied to My set lists');openSet(x.id)}};
+$('#items').onchange=e=>{const b=e.target.closest('[data-act=key]');if(!b)return;if(isBandSet(getSet(SE.id))){renderSetEd();toast('Make your own copy to change keys');return}const it=SE.items[+b.closest('[data-i]').dataset.i],c=get(it.id),v=+b.value;it.key=c&&v==md(c.bandKey??c.key)?null:v;saveSetSoon()};
+$('#items').oninput=e=>{const b=e.target.closest('[data-act=note]');if(!b||isBandSet(getSet(SE.id)))return;SE.items[+b.closest('[data-i]').dataset.i].note=b.value.slice(0,200);saveSetSoon()};
 $('#sTitle').oninput=e=>{SE.title=e.target.value;saveSetSoon()};
 $('#sDate').onchange=e=>{SE.date=e.target.value;renderSetEd();saveSetSoon()};
 $('#sNotes').oninput=e=>{SE.notes=e.target.value;saveSetSoon()};
 function showAdd(){const q=$('#addQ').value.trim().toLowerCase(),r=$('#addRes');const arr=all().filter(c=>(c.title+' '+c.artist).toLowerCase().includes(q)).sort((a,b)=>a.title.localeCompare(b.title)).slice(0,12);
-  r.innerHTML=arr.map(c=>`<li><button data-id="${esc(c.id)}"><span>${esc(c.title)}</span><span class="lk">${KEYS[md(c.bandKey??c.key)]}</span></button></li>`).join('')||`<li class="hint" style="padding:10px">${all().length?'No song by that name. Import it in Charts first.':'The library is empty. Import songs in Charts first.'}</li>`;r.hidden=false}
+  r.innerHTML=arr.map(c=>`<li><button data-id="${esc(c.id)}"><span>${esc(c.title)}${!db&&!isBand(c)?' <small style="color:var(--num)">· mine</small>':''}</span><span class="lk">${KEYS[prefKey(c)]}</span></button></li>`).join('')||`<li class="hint" style="padding:10px">${all().length?'No song by that name. Import it in Charts first.':'The library is empty. Import songs in Charts first.'}</li>`;r.hidden=false}
 $('#addQ').oninput=showAdd;$('#addQ').onfocus=showAdd;$('#addQ').onblur=()=>setTimeout(()=>$('#addRes').hidden=true,200);
 $('#addQ').onkeydown=e=>{if(e.key=='Enter'){const b=$('#addRes button');if(b){e.preventDefault();b.click()}}else if(e.key=='Escape')$('#addRes').hidden=true};
 $('#addRes').onmousedown=e=>e.preventDefault();
@@ -782,13 +808,13 @@ $('#sPlay').onclick=()=>playSet(0);
 function curPlay(){return PS?(SE&&SE.id==PS.id?SE:getSet(PS.id)):null}
 function playSet(i){if(!SE||!SE.items.length){toast('Add some songs first');return}if(seT)persistSetCopy(SE);PS={id:SE.id,i};go('charts');showSetSong()}
 function showSetSong(){const x=curPlay();if(!x||!x.items.length){PS=null;renderSetBar();return}PS.i=Math.max(0,Math.min(PS.i,x.items.length-1));const it=x.items[PS.i];
-  if(!get(it.id)){toast('Song '+(PS.i+1)+' is no longer in the library');return}openChart(it.id);S.show=itemKey(it);renderViewer();scrollTo(0,0)}
+  if(!get(it.id)){toast('Song '+(PS.i+1)+' is no longer in the library');return}const cp=!db&&copyOf(it.id);openChart(cp?cp.id:it.id);S.show=itemKey(it);renderViewer();scrollTo(0,0)}
 function stepSet(d){const x=curPlay();if(!x)return;const n=PS.i+d;if(n<0||n>=x.items.length)return;PS.i=n;showSetSong()}
 function renderSetBar(){const sb=$('#setBar'),x=curPlay(),it=x&&x.items[PS.i];
-  if(!it||it.id!=S.cur){sb.hidden=true;return}const nx=x.items[PS.i+1],nc=nx&&get(nx.id);sb.hidden=false;
+  if(!it||(it.id!=S.cur&&!(get(S.cur)&&get(S.cur).origin==it.id))){sb.hidden=true;return}const nx=x.items[PS.i+1],nc=nx&&get(nx.id);sb.hidden=false;
   sb.innerHTML=`<button class="sbb" id="spPrev"${PS.i?'':' disabled'}>‹ Prev</button><span class="sbt"><b>${esc(x.title)}</b> · song ${PS.i+1} of ${x.items.length}${it.note?` · <i>${esc(it.note)}</i>`:''}</span><button class="sbb" id="spNext"${nx?'':' disabled'}>${nc?'Next: '+esc(nc.title)+' ›':'End of set'}</button><button class="sbb" id="spExit">Set list</button>`;
   $('#spPrev').onclick=()=>stepSet(-1);$('#spNext').onclick=()=>stepSet(1);$('#spExit').onclick=()=>{const id=PS.id;PS=null;go('sets');openSet(id)}}
-$('#addSet').onchange=async e=>{const v=e.target.value;e.target.value='';if(!v||!S.cur)return;const c=get(S.cur);const item={id:S.cur,key:S.show==md(c.bandKey??c.key)?null:S.show,note:''};
+$('#addSet').onchange=async e=>{const v=e.target.value;e.target.value='';if(!v||!S.cur)return;const c=get(S.cur);const item={id:S.cur,key:S.show==prefKey(c)?null:S.show,note:''};
   let x;if(v=='__new'){x={id:newId(),title:'Sunday service',date:nextSunday(),notes:'',items:[item]}}else{const g=SE&&SE.id==v?SE:getSet(v);if(!g)return;x=JSON.parse(JSON.stringify(g));x.items.push(item)}
   if(SE&&SE.id==x.id)SE=x;if(await persistSetCopy(x)){toast('Added to '+(fmtDate(x.date,1)?fmtDate(x.date,1)+' · ':'')+x.title+' in '+KEYS[S.show]);renderViewer()}};
 
@@ -797,7 +823,7 @@ const M={bpm:72,beats:4,on:false,timer:null,next:0,beat:0,count:0,stop:null,taps
 function songTempo(){if(M.on)return;const c=get(S.cur);M.bpm=Math.min(240,Math.max(30,parseInt(c&&c.bpm)||72));M.beats=Math.min(12,Math.max(1,parseInt(String(c&&c.time||'4/4').split('/')[0])||4));renderClk()}
 function renderClk(){$('#tBpm').textContent=M.bpm;$('#bClick').textContent='♩ '+M.bpm;
   if($('#beats').children.length!=M.beats)$('#beats').innerHTML=Array.from({length:M.beats},(_,i)=>`<i class="${i==0?'acc':''}"></i>`).join('');
-  $('#tRun').textContent=M.on&&M.stop==null?'Stop click':'Start click';const c=get(S.cur);$('#tSave').hidden=!c||String(M.bpm)==String(parseInt(c.bpm)||'')}
+  $('#tRun').textContent=M.on&&M.stop==null?'Stop click':'Start click';const c=get(S.cur);$('#tSave').hidden=!c||isBand(c)||String(M.bpm)==String(parseInt(c.bpm)||'')}
 function blip(t,acc){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=acc?1650:1050;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.45,t+.002);g.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.07)}
 function flash(b){$$('#beats i').forEach((d,i)=>d.classList.toggle('on',i==b))}
 function tick(){while(M.on&&M.next<ac.currentTime+.12){if(M.stop!=null&&M.count>=M.stop){M.on=false;setTimeout(()=>stopClk(),Math.max(0,(M.next-ac.currentTime)*1000));break}
@@ -822,22 +848,40 @@ $('#sPrint').onclick=()=>{if(!SE||!SE.items.length){toast('Add some songs first'
   addEventListener('afterprint',done,{once:true});try{window.print()}catch(e){toast('Printing isn’t available here');done()}};
 
 /* ---------- backup, import, band library ---------- */
-const libDump=()=>({app:'dpga-chart-room',version:1,exported:new Date().toISOString(),songs:all().map(c=>({id:c.id,...clean(c)})),sets:allSets().map(x=>({id:x.id,...cleanSet(x)}))});
-$('#bExport').onclick=()=>{$('#expTx').value=JSON.stringify(libDump(),null,1);$('#expDl').hidden=inClaude();$('#expDlg').hidden=false};
-$('#expDl').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('#expTx').value],{type:'application/json'}));a.download='library.json';document.body.appendChild(a);a.click();a.remove()}catch(e){toast('Download was blocked. Use Copy instead.')}};
+const dump=(songs,sets)=>({app:'dpga-chart-room',version:1,exported:new Date().toISOString(),songs,sets});
+const strip=(x,cl)=>{const o={id:x.id,...cl(x)};delete o.origin;return o};
+function publishMerge(arr,isB,cl){const mine=arr.filter(x=>!isB(x)),band=arr.filter(isB);
+  const out=band.map(b=>{const cp=mine.find(m=>m.origin==b.id);return cp?{...strip(cp,cl),id:b.id}:strip(b,cl)});
+  mine.forEach(m=>{if(!m.origin||!band.some(b=>b.id==m.origin))out.push(strip(m,cl))});return out}
+let expMode='mine';
+function fillExport(){const solo=db||inClaude()&&!bandOn;$('#expModes').hidden=solo;
+  $$('#expModes button').forEach(b=>b.classList.toggle('on',b.dataset.x==expMode));
+  let J,h,fn;
+  if(solo){J=dump(all().map(c=>({id:c.id,...clean(c)})),allSets().map(x=>({id:x.id,...cleanSet(x)})));fn='library.json';h='Every song and set list. Save it somewhere safe, or upload it to the GitHub repo as library.json to share it with the band.'}
+  else if(expMode=='mine'){J=dump(all().filter(c=>!isBand(c)).map(c=>({id:c.id,...clean(c)})),allSets().filter(x=>!isBandSet(x)).map(x=>({id:x.id,...cleanSet(x)})));fn='my-charts-backup.json';h='Your own charts and set lists, including your copies of band songs. The band library isn’t included (it comes back by itself). Restore / import brings these back on any device.'}
+  else{J=dump(publishMerge(all(),isBand,clean),publishMerge(allSets(),isBandSet,cleanSet));fn='library.json';h='For the band leader: the band library with your edits and your own charts merged in. Upload it to the GitHub repo as library.json, replacing the old one, and everyone gets it next time they’re online.'}
+  $('#expTx').value=JSON.stringify(J,null,1);$('#expHint').textContent=h;$('#expDl').textContent='Download '+fn;$('#expDl').dataset.fn=fn;$('#expT').textContent=solo?'Back up the library':expMode=='mine'?'Back up my charts':'Publish the band library'}
+$('#bExport').onclick=()=>{fillExport();$('#expDl').hidden=inClaude();$('#expDlg').hidden=false};
+$('#expModes').onclick=e=>{const b=e.target.closest('button');if(b){expMode=b.dataset.x;fillExport()}};
+$('#expDl').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('#expTx').value],{type:'application/json'}));a.download=$('#expDl').dataset.fn||'library.json';document.body.appendChild(a);a.click();a.remove()}catch(e){toast('Download was blocked. Use Copy instead.')}};
 $('#expCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#expTx').value);toast('Library copied')}catch(e){$('#expTx').select();toast('Press Ctrl+C (or Copy) to copy')}};
 $('#expNo').onclick=()=>$('#expDlg').hidden=true;
 $('#bImport').onclick=()=>$('#impFile').click();
 $('#impFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let L=null;try{L=JSON.parse(await f.text())}catch(x){}
   if(!L||!Array.isArray(L.songs)){toast('That file isn’t a DPGA Musician backup');return}
-  let n=0,m=0;for(const x of L.songs){if(!x||!x.id)continue;const id=String(x.id),ex=get(id),c={...clean(x),id};if(ex&&(+ex.updated||0)>=c.updated)continue;if(await persist(c,true))n++}
-  for(const x of Array.isArray(L.sets)?L.sets:[]){if(!x||!x.id)continue;const id=String(x.id),ex=getSet(id),c={...cleanSet(x),id};if(ex&&(+ex.updated||0)>=c.updated)continue;if(await persistSet(c,true))m++}
-  toast(n||m?`Imported ${n} song${n==1?'':'s'} and ${m} set list${m==1?'':'s'} (newer copies only)`:'Nothing new in that file — you already have the latest');renderList();renderSetList();if(!S.cur&&all()[0])openChart(all()[0].id)};
+  const same=(a,b,cl)=>JSON.stringify({...cl(a),updated:0,origin:''})==JSON.stringify({...cl(b),updated:0,origin:''});
+  let n=0,m=0;for(const x of L.songs){if(!x||!x.id)continue;let id=String(x.id),ex=get(id),c={...clean(x),id};
+    if(isBand(ex)){if(same(ex,c,clean))continue;const cp=copyOf(id);c={...c,id:cp?cp.id:newId(),origin:id};ex=cp}
+    if(ex&&(+ex.updated||0)>=c.updated)continue;if(await persist(c,true))n++}
+  for(const x of Array.isArray(L.sets)?L.sets:[]){if(!x||!x.id)continue;let id=String(x.id),ex=getSet(id),c={...cleanSet(x),id};
+    if(isBandSet(ex)){if(same(ex,c,cleanSet))continue;const cp=localSets.find(y=>y.src!='band'&&y.origin==id);c={...c,id:cp?cp.id:newId(),origin:id};ex=cp}
+    if(ex&&(+ex.updated||0)>=c.updated)continue;if(await persistSet(c,true))m++}
+  toast(n||m?`Imported ${n} song${n==1?'':'s'} and ${m} set list${m==1?'':'s'}${db?'':' into My charts'} (newer copies only)`:'Nothing new in that file — you already have the latest');renderList();renderSetList();if(!S.cur&&all()[0])openChart(all()[0].id)};
 async function syncBand(){let L=null;try{const r=await fetch('library.json',{cache:'no-cache'});if(r.ok)L=await r.json()}catch(e){}
   if(!L||!Array.isArray(L.songs)){setStatus(local.length?'Saved on this device':'Saved on this device');return}
-  const merge=(arr,items,cl)=>{const ids=new Set();let ch=0;for(const x of items){if(!x||!x.id)continue;const id=String(x.id);ids.add(id);const c={id,...cl(x),src:'band',edited:false},ex=arr.find(y=>y.id==id);
-      if(!ex||c.updated>(+ex.updated||0)){upsert(arr,c);ch++}else if(!ex.src)ex.src='band'}
-    const keep=arr.filter(y=>!(y.src=='band'&&!y.edited&&!ids.has(y.id)));return[keep,ch+arr.length-keep.length]};
+  const merge=(arr,items,cl)=>{const band=items.filter(x=>x&&x.id).map(x=>({id:String(x.id),...cl(x),src:'band'}));const old=arr.filter(y=>y.src=='band');
+    const ch=JSON.stringify(old)!=JSON.stringify(band);const ids=new Set(band.map(x=>x.id));
+    return[arr.filter(y=>y.src!='band').map(y=>ids.has(y.id)?{...y,id:'c'+Math.random().toString(36).slice(2,10),origin:y.id}:y).concat(band),ch]};
   bandOn=true;renderList();let a,b;[local,a]=merge(local,L.songs,clean);[localSets,b]=merge(localSets,Array.isArray(L.sets)?L.sets:[],cleanSet);lsSet(LS,local);lsSet(LSS,localSets);
   const d=L.exported&&new Date(L.exported);setStatus('Band library'+(d&&!isNaN(d)?' · '+d.toLocaleDateString(undefined,{day:'numeric',month:'short'}):''),true);
   if(a||b){renderList();renderSetList();if(!$('#editor').hidden)return;if(S.cur&&get(S.cur))renderViewer();else if(all()[0])openChart([...all()].sort((x,y)=>x.title.localeCompare(y.title))[0].id);if(!$('#v-sets').hidden)enterSets()}}

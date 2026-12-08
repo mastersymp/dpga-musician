@@ -12,16 +12,23 @@ Chord charts, Nashville numbers, set lists and a chord builder for the Duhaney P
 
 Songs and set lists update by themselves whenever you open the app with internet.
 
+## Band library and My charts
+
+The song list has two sections:
+
+- **Band library**: the songs and set lists in `library.json` in this repo. They update by themselves when someone opens the app online. Nobody can change them in the app.
+- **My charts**: anything a musician imports, pastes or creates, saved on their own device.
+
+Tapping **Edit a copy** on a band song makes the musician's own copy under My charts. The band's version stays as it is and keeps updating. Changing the key on a band song (**Make … my key**) is saved for that person only, without making a copy. Band set lists work the same way: **Make my copy** to change one.
+
 ## For MSP: updating the band library
 
-The band's songs and set lists live in `library.json` in this repo.
+1. Make your changes in the app: import songs (they go to My charts), or **Edit a copy** of band songs. To set the key DPGA plays a song in, use the **DPGA plays it in** field in the editor.
+2. Tap **Back up / publish** (bottom of the song list) → **Publish band library** → **Download library.json**. It merges your copies into the band versions (same songs, no duplicates) and adds your new charts.
+3. In this repo on GitHub, replace `library.json` with the new file and commit.
+4. Everyone's app picks it up the next time they open it online.
 
-1. Make your changes in the app: import songs, edit them, build Sunday's set.
-2. Tap **Back up / export** (bottom of the song list) → **Download library.json**.
-3. In this repo on GitHub: open `library.json` → the pencil, or **Add file → Upload files**, and replace it with the new file → **Commit changes**.
-4. Within a minute or two, everyone's app picks it up the next time they open it online.
-
-Edits a musician makes on their own device stay on that device unless they export and send them to you.
+Each musician can use **Back up / publish → My charts backup** to save their own charts, and **Restore / import** to bring them back on another device.
 
 ## Updating the app itself
 
