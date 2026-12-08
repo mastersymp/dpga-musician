@@ -579,8 +579,8 @@ $('#bNew').onclick=()=>openEditor({title:'',key:7,text:''},'Type or paste the ch
 
 /* ---------- import ---------- */
 function startImport(raw,fallback){const{text,meta}=normalize(raw);if(!text.trim()){toast('No text found in that file');return}
-  let kp=keyFrom(meta.key),kn='';const cs=chordsIn(text);
-  if(kp!=null&&cs.length>3){const g=guessKey(text);if(g!=kp&&keyScore(cs,kp)<keyScore(cs,g)*.75){kn=' The source says key '+KEYS[kp]+', but the chords as written are in '+KEYS[g]+', so I set '+KEYS[g]+'.';kp=g}}openEditor({id:null,title:meta.title||fallback||'Untitled',artist:meta.artist||'',key:kp??guessKey(text),bandKey:null,bpm:meta.bpm||'',time:meta.time||'',text},
+  let kp=keyFrom(meta.key),kn='',orig='';const cs=chordsIn(text);
+  if(kp!=null&&cs.length>3){const g=guessKey(text);if(g!=kp&&keyScore(cs,kp)<keyScore(cs,g)*.75){kn=' The chords are in '+KEYS[g]+' (the sheet’s “Key: '+meta.key+'” is the original key, kept in the notes).';orig='Original key: '+meta.key+' (transposed).';kp=g}}openEditor({id:null,title:meta.title||fallback||'Untitled',artist:meta.artist||'',key:kp??guessKey(text),bandKey:null,bpm:meta.bpm||'',time:meta.time||'',text,notes:orig},
   'Imported. Check it over, delete anything that isn’t part of the song (site menus, ratings, tuning notes), confirm the key, then Save.'+kn+(meta.capo?' Source says capo '+meta.capo+' — chords may be capo shapes.':''))}
 async function importFile(f){if(!f)return;try{toast('Reading '+f.name+'…',8000);let raw;
   if(/\.pdf$/i.test(f.name)||f.type=='application/pdf')raw=await pdfText(await f.arrayBuffer());else raw=await f.text();
