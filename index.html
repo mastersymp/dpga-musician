@@ -6,7 +6,7 @@
 <title>DPGA Musician</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<meta name="theme-color" content="#15171d">
+<meta name="theme-color" content="#087a38">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,18 +14,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a practical rehearsal tool for a church band — quick, clear, readable from a music stand.
-   IDEA: a chart on a music stand: white paper sheet on a dark stand, chords in stage-red, numbers in teal.
+   IDEA: a chart on a music stand in DPGA's colours: white paper, the logo's green (#0B9444) for the bar, buttons and chords, blue for numbers.
    PICTURE: the chart itself (charts view) and a big three-octave piano (chord builder).
-   COLOUR and TYPE: stand #15171d, paper white, chord red, number teal; Figtree for UI, IBM Plex Mono for charts.
+   COLOUR and TYPE: DPGA green bar, white paper, chords green, numbers blue, red only for delete; Figtree for UI, IBM Plex Mono for charts.
    LAYOUT: dark top bar; song library left, chart sheet right; stacks to a drawer under 820px. */
-:root{color-scheme:light dark;--bg:light-dark(#e7e9ed,#0c0d11);--paper:light-dark(#fff,#181a20);--ink:light-dark(#14161b,#eceef2);--mute:light-dark(#5b626e,#9aa1ad);--line:light-dark(#d9dce2,#2b2f38);--soft:light-dark(#f2f3f6,#21242c);--stand:#15171d;--ch:light-dark(#c8102e,#ff5d6c);--num:light-dark(#08767d,#45c9cf);--acc:#d4142f;--fs:17px}
+:root{color-scheme:light dark;--bg:light-dark(#eef2ef,#0b100d);--paper:light-dark(#fff,#151b17);--ink:light-dark(#121a15,#e9efeb);--mute:light-dark(#56635a,#97a59c);--line:light-dark(#d5ddd8,#27312b);--soft:light-dark(#f1f5f2,#1d2520);--stand:#0d2a19;--brand:#087a38;--ch:light-dark(#077a36,#4fd483);--num:light-dark(#1d5fb8,#8ab8ff);--acc:#098a3e;--danger:light-dark(#c62828,#ff7a7a);--fs:17px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 button,input,select,textarea{font:inherit;color:inherit}
 .btn{min-height:40px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn.danger{color:var(--ch)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn.danger{color:var(--danger)}
 .btn:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 60%,transparent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -33,19 +33,19 @@ button,input,select,textarea{font:inherit;color:inherit}
 <body>
 
 <style>
-.top{background:var(--stand);color:#f3f4f6;display:flex;align-items:center;gap:18px;padding:0 max(2vw,14px);min-height:58px;flex-wrap:wrap;position:sticky;top:0;z-index:30}
+.top{background:var(--brand);color:#fff;display:flex;align-items:center;gap:18px;padding:0 max(2vw,14px);min-height:58px;flex-wrap:wrap;position:sticky;top:0;z-index:30}
 .brand{font-weight:800;font-size:19px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
-.brand svg{width:26px;height:26px}
+.brand img{width:32px;height:32px;display:block}
 .tabs{display:flex;gap:4px;overflow-x:auto}.tabs button{flex:none}
-.tabs button{background:none;border:0;color:#b9bec8;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600;min-height:40px}
-.tabs button.on{background:#2a2e38;color:#fff}
-#status{margin-left:auto;font-size:13px;color:#aab0bb;display:flex;align-items:center;gap:6px}
+.tabs button{background:none;border:0;color:rgba(255,255,255,.85);padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600;min-height:40px}
+.tabs button.on{background:rgba(0,0,0,.22);color:#fff}
+#status{margin-left:auto;font-size:13px;color:rgba(255,255,255,.88);display:flex;align-items:center;gap:6px}
 @media(max-width:600px){.top{flex-wrap:nowrap;gap:10px}.brand{font-size:16px}.brand span{display:none}.tabs button{padding:8px 10px}#status>span{display:none}}
 @media(max-width:480px){.brand .bw{display:none}.tabs button{padding:8px 8px;font-size:15px}}
-#status i{width:8px;height:8px;border-radius:50%;background:#7b818c}#status.live i{background:#3ccf8e}
+#status i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45)}#status.live i{background:#fff}
 </style>
 <header class="top">
-  <div class="brand"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="2" width="20" height="16" rx="2" fill="#fff"/><path d="M7 7h12M7 11h8" stroke="#d4142f" stroke-width="2.2" stroke-linecap="round"/><path d="M13 18v6M8 24h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><b class="bw">DPGA</b><span style="margin-left:-4px">Musician</span></div>
+  <div class="brand"><img src="data:image/png;base64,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" alt="" width="32" height="32"><b class="bw">DPGA</b><span style="margin-left:-4px">Musician</span></div>
   <nav class="tabs"><button data-v="charts">Charts</button><button data-v="sets">Set lists</button><button data-v="builder">Chord builder</button></nav>
   <span id="status"><i></i><span>Saved on this device</span></span>
 </header>
@@ -86,7 +86,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 #stage{padding:clamp(12px,2.4vw,28px);display:grid;align-content:start;gap:14px}
 .tb{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 10px;position:sticky;top:66px;z-index:10}
 .grp{display:flex;align-items:center;gap:4px}.end{margin-left:auto}
-@media(max-width:600px){.tb{position:static;gap:6px}.tl{display:none}.end{margin-left:0}}
+@media(max-width:760px){#cSeg{display:none}}
+@media(max-width:600px){.tb{position:static;gap:6px}.tl{display:none}.end{margin-left:0}.grp.end{flex-wrap:wrap;gap:6px}.tb .btn{padding:0 11px}#addSet{max-width:128px}}
 .tl{font-size:13px;color:var(--mute);margin-right:4px}
 .ib{min-width:40px;min-height:40px;border:1px solid var(--line);background:var(--soft);border-radius:9px;cursor:pointer;font-weight:800}
 select{min-height:40px;border:1px solid var(--line);border-radius:9px;background:var(--paper);padding:0 8px;font-size:16px}
@@ -119,8 +120,8 @@ body.drag #empty,body.drag #paper{outline:3px dashed var(--acc);outline-offset:6
     <div id="viewer" hidden>
 <style>
 #setBar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--stand);color:#fff;border-radius:12px;padding:8px 10px;margin-bottom:10px}
-#setBar .sbt{flex:1;min-width:160px;font-size:15px}#setBar i{color:#c9ced8}
-.sbb{min-height:40px;padding:0 14px;border-radius:9px;border:1px solid #3a3f4b;background:#242832;color:#fff;font-weight:600;cursor:pointer;white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
+#setBar .sbt{flex:1;min-width:160px;font-size:15px}#setBar i{color:#bfe3cc}
+.sbb{min-height:40px;padding:0 14px;border-radius:9px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;font-weight:600;cursor:pointer;white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
 .sbb:disabled{opacity:.35;cursor:default}
 #addSet{max-width:150px}
 </style>
@@ -299,7 +300,7 @@ body.stage #paper{box-shadow:none}
 .piano{background:var(--stand);border-radius:14px;padding:14px 12px 12px;overflow-x:auto}
 .piano svg{display:block;width:100%;min-width:560px;height:auto}
 .wk{fill:#fafafa;stroke:#30333b;stroke-width:1;cursor:pointer}.bk{fill:#1e2027;stroke:#000;cursor:pointer}
-.wk.on{fill:#ffd0d6}.bk.on{fill:#d4142f}.wk.rt{fill:#d4142f}.bk.rt{fill:#ff8a97}
+.wk.on{fill:#c9efd7}.bk.on{fill:#0B9444}.wk.rt{fill:#0B9444}.bk.rt{fill:#6fdc9c}
 .kl{font:600 12px Figtree,sans-serif;pointer-events:none;text-anchor:middle}
 .kl.w{fill:#14161b}.kl.wr{fill:#fff}.kl.b{fill:#fff}.kl.c{fill:#9aa0aa;font-weight:400}
 .dialist{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}
@@ -333,7 +334,7 @@ body.stage #paper{box-shadow:none}
   </div>
   <div class="piano" id="piano"></div>
   <div class="card">
-    <div class="row"><strong>Chords in the key of</strong><select id="bKey" aria-label="Key"></select><span class="hint" style="margin:0">Tap one to build it. Red = chord name, teal = Nashville number.</span></div>
+    <div class="row"><strong>Chords in the key of</strong><select id="bKey" aria-label="Key"></select><span class="hint" style="margin:0">Tap one to build it. Green = chord name, blue = Nashville number.</span></div>
     <div class="dialist" id="dia"></div>
   </div>
 </main>
