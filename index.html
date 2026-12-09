@@ -347,7 +347,7 @@ body.stage #stClock{display:block}@media print{#stClock{display:none!important}}
       <ol class="items" id="items"></ol>
       <div class="addbox"><input id="addQ" placeholder="+ Add a song — search the library" autocomplete="off" aria-label="Add a song"><ul id="addRes" hidden></ul></div>
       <label class="fld">Notes for the band<textarea id="sNotes" rows="3" placeholder="e.g. Communion after song 3. Extend the bridge on song 4."></textarea></label>
-      <div class="row"><button class="btn" id="sCopy">Copy list</button><button class="btn" id="sCopyAll">Copy all charts</button><button class="btn" id="sPrint">Print set</button><button class="btn danger end" id="sDel">Delete set list</button></div>
+      <div class="row"><button class="btn pri" id="sShare">Share…</button><button class="btn" id="sCopy">Copy list</button><button class="btn" id="sCopyAll">Copy all charts</button><button class="btn" id="sPrint">Print set</button><button class="btn danger end" id="sDel">Delete set list</button></div>
     </div>
   </section>
 </main>
@@ -462,7 +462,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <h1>How to use MSP Musician</h1>
 <p class="lede">Chord charts, Nashville numbers, set lists and your own practice tracks for your band. Everything works offline once you’ve opened the app.</p>
 <ul class="gtoc">
-<li><a href="#g-start">Getting started</a></li><li><a href="#g-read">Reading a chart</a></li><li><a href="#g-nav">Getting around</a></li><li><a href="#g-add">Adding songs</a></li><li><a href="#g-band">Band library and My charts</a></li><li><a href="#g-sets">Set lists</a></li><li><a href="#g-tracks">Click and stem tracks</a></li><li><a href="#g-chords">Chord builder</a></li><li><a href="#g-train">Training</a></li><li><a href="#g-audio">Audio &amp; MIDI</a></li><li><a href="#g-keys">Keyboard and pedals</a></li><li><a href="#g-lead">For the band leader</a></li><li><a href="#g-help">If something’s wrong</a></li>
+<li><a href="#g-start">Getting started</a></li><li><a href="#g-read">Reading a chart</a></li><li><a href="#g-nav">Getting around</a></li><li><a href="#g-add">Adding songs</a></li><li><a href="#g-band">Band library and My charts</a></li><li><a href="#g-sets">Set lists</a></li><li><a href="#g-tracks">Click and stem tracks</a></li><li><a href="#g-chords">Chord builder</a></li><li><a href="#g-notes">My notes</a></li><li><a href="#g-train">Training</a></li><li><a href="#g-audio">Audio &amp; MIDI</a></li><li><a href="#g-keys">Keyboard and pedals</a></li><li><a href="#g-lead">For the band leader</a></li><li><a href="#g-help">If something’s wrong</a></li>
 </ul>
 
 <section id="g-start"><h2>Getting started</h2>
@@ -483,7 +483,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <li><b>Leads:</b> if a song lists singer keys, tap a name to switch to that person’s key.</li>
 <li><b>A− / A+</b> changes text size. <b>1 col / 2 col</b> puts the chart in two columns on wide screens.</li>
 <li><b>♩</b> opens the count-in and click: tap tempo, a one-bar count-in, or a steady click.</li>
-<li><b>Stage</b> goes full screen and hides everything but the chart. <b>Copy</b> copies the chart as text for WhatsApp. <b>Print</b> prints it with the MSP Musician logo.</li>
+<li><b>Stage</b> goes full screen, hides everything but the chart, shows the time at the top and keeps the screen from dimming or locking. <b>Copy</b> copies the chart as text for WhatsApp. <b>Print</b> prints it with the MSP Musician logo.</li>
 <li>Tap any chord to see how it’s built in the Chord builder.</li>
 </ul>
 </section>
@@ -525,6 +525,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <li>Tap <b>Play set</b>. Each chart opens in its set key, with the song number, its note and a <b>Next</b> button at the top.</li>
 </ol>
 <p><b>Copy list</b> gives a WhatsApp-ready running order. <b>Copy all charts</b> copies every song in its set key. <b>Print set</b> prints one song per page. Band set lists are read-only; tap <b>Make my copy</b> to change one.</p>
+<p><b>Share…</b> sends the set list as a message (song names and keys, for WhatsApp) or as a file that includes the charts. Someone else opens that file with <b>Charts → Restore / import</b>.</p>
 </section>
 
 <section id="g-tracks"><h2>Click and stem tracks</h2>
@@ -543,6 +544,10 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <li><b>Notes → name:</b> tap keys on the piano and the app names the chord, including slash chords and other names for the same notes.</li>
 <li><b>Chords in the key of…</b> shows the seven chords of any key with their numbers. Tap one to build it.</li>
 </ul>
+</section>
+
+<section id="g-notes"><h2>My notes</h2>
+<p>Tap <b>+ Note</b> beside any section of a chart (or <b>+ My note for this song</b> at the top) to jot a reminder, like “piano only on verse 2”. Notes are saved on your device only, and they stay put when the band library is updated. If a section gets renamed, its note moves to the top and says which section it was on. Tap a note to edit or delete it. <b>Back up my charts</b> includes your notes.</p>
 </section>
 
 <section id="g-train"><h2>Training</h2>
@@ -695,6 +700,12 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 .ov[hidden]{display:none}
 .dlg{background:var(--paper);border-radius:14px;padding:22px;width:min(720px,100%);display:grid;gap:12px;max-height:90vh;overflow:auto}
 .dlg h3{margin:0;font-size:22px}
+.shdlg{width:min(520px,100%)}.shopt{display:grid;gap:3px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:14px 16px;cursor:pointer;color:var(--ink)}.shopt:hover{border-color:var(--acc)}.shopt b{font-size:17px;color:var(--ch)}.shopt span{font-size:14px;color:var(--mute)}
+.nbtn{margin-left:8px;border:1px dashed var(--line);background:none;color:var(--mute);border-radius:6px;font:600 12px Figtree,sans-serif;padding:2px 8px;cursor:pointer;vertical-align:middle}.nbtn:hover{color:var(--ch);border-color:var(--ch)}
+.mynote{margin:0 0 .6em;padding:8px 12px;border-radius:8px;border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--paper));font:600 .82em/1.4 Figtree,sans-serif;white-space:pre-wrap;cursor:pointer;max-width:70ch}.mynote small{display:block;font-weight:600;font-size:.8em;color:var(--mute);margin-bottom:2px;letter-spacing:.03em}
+.nedit{display:grid;gap:6px;margin:0 0 .8em;max-width:70ch}.nedit textarea{width:100%;min-height:64px;border:1px solid var(--gold);border-radius:8px;background:var(--paper);color:var(--ink);padding:8px 10px;font:15px/1.4 Figtree,sans-serif}
+@media print{.nbtn,.nedit{display:none!important}.mynote{border:1px solid #bbb;border-left:4px solid #999;background:none}}
+
 .dlg textarea{width:100%;min-height:300px;border:1px solid var(--line);border-radius:9px;background:var(--soft);padding:10px;font:14px/1.4 'IBM Plex Mono',monospace;white-space:pre}
 #toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--stand);color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;z-index:60;max-width:min(560px,92vw);box-shadow:0 10px 30px #0005}
 #toast[hidden]{display:none}
@@ -721,6 +732,13 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
   <p class="hint" style="margin:0" id="expHint">This is every song and set list. Save it somewhere safe. To share it with the band, upload it to your GitHub repo as <b>library.json</b> (replacing the old one); everyone’s app picks it up next time they’re online.</p>
   <textarea id="expTx" spellcheck="false" readonly aria-label="Library data"></textarea>
   <div class="row"><button class="btn pri" id="expDl">Download library.json</button><button class="btn" id="expCopy">Copy</button><button class="btn" id="expNo">Close</button></div>
+</div></div>
+<div class="ov" id="shDlg" hidden><div class="dlg shdlg">
+  <h3>Share this set list</h3>
+  <button class="shopt" id="shText"><b>As a message</b><span>Song names and keys, ready for WhatsApp, text or email.</span></button>
+  <button class="shopt" id="shFile"><b>As a file for MSP Musician</b><span>Includes the charts, so they can open it in the app: <i>Charts → Restore / import</i>. Good for players who don’t have your songs yet.</span></button>
+  <p class="hint" id="shNote" style="margin:0"></p>
+  <div class="row"><button class="btn" id="shNo">Close</button></div>
 </div></div>
 <div id="printArea"></div>
 <nav class="tabbar" id="tabbar" aria-label="Sections">
@@ -929,8 +947,8 @@ $('#fUp').onclick=()=>{S.size=Math.min(34,S.size+1);saveView();renderViewer()};$
 $('#bCopy').onclick=async()=>{const c=get(S.cur);if(!c)return;const r=renderChart(c);const head=c.title+(c.artist?' — '+c.artist:'')+'\n'+(S.mode=='num'?'Numbers, 1 = ':'Key: ')+KEYS[S.show]+'\n\n';try{await navigator.clipboard.writeText(head+r.txt.trim()+'\n');toast('Chart copied — paste it into WhatsApp or anywhere')}catch(e){toast('Copy was blocked by the browser')}};
 function stClock(){const el=$('#stClock');if(!el)return;el.textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
 stClock();setInterval(stClock,5000);
-$('#bStage').onclick=async()=>{const on=document.body.classList.toggle('stage');$('#bStage').textContent=on?'Exit stage':'Stage';try{if(on&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else if(!on&&document.fullscreenElement)await document.exitFullscreen()}catch(e){}};
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('stage')){document.body.classList.remove('stage');$('#bStage').textContent='Stage'}});
+$('#bStage').onclick=async()=>{const on=document.body.classList.toggle('stage');on?wlOn():wlOff();$('#bStage').textContent=on?'Exit stage':'Stage';try{if(on&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else if(!on&&document.fullscreenElement)await document.exitFullscreen()}catch(e){}};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('stage')){document.body.classList.remove('stage');$('#bStage').textContent='Stage';wlOff()}});
 $('#body').onclick=e=>{const b=e.target.closest('[data-c]');if(b){fromChart=true;setChordName(b.dataset.c);B.key=S.show;go('builder')}};
 $('#bLib').onclick=$('#eLib').onclick=()=>document.body.classList.toggle('libopen');
 document.addEventListener('click',e=>{if(document.body.classList.contains('libopen')&&!e.target.closest('#lib,#bLib,#eLib'))document.body.classList.remove('libopen')},true);
@@ -1225,7 +1243,7 @@ function fillExport(){const solo=db||inClaude()&&!bandOn;$('#expModes').hidden=s
   $$('#expModes button').forEach(b=>b.classList.toggle('on',b.dataset.x==expMode));
   let J,h,fn;
   if(solo){J=dump(all().map(c=>({id:c.id,...clean(c)})),allSets().map(x=>({id:x.id,...cleanSet(x)})));fn='library.json';h='Every song and set list. Save it somewhere safe, or upload it to the GitHub repo as library.json to share it with the band.'}
-  else if(expMode=='mine'){J=dump(all().filter(c=>!isBand(c)).map(c=>({id:c.id,...clean(c)})),allSets().filter(x=>!isBandSet(x)).map(x=>({id:x.id,...cleanSet(x)})));fn='my-charts-backup.json';h='Your own charts and set lists, including your copies of band songs. The band library isn’t included (it comes back by itself). Restore / import brings these back on any device.'}
+  else if(expMode=='mine'){J=dump(all().filter(c=>!isBand(c)).map(c=>({id:c.id,...clean(c)})),allSets().filter(x=>!isBandSet(x)).map(x=>({id:x.id,...cleanSet(x)})));J.notes=NT;fn='my-charts-backup.json';h='Your own charts and set lists, including your copies of band songs. The band library isn’t included (it comes back by itself). Restore / import brings these back on any device.'}
   else{J=dump(publishMerge(all(),isBand,clean),publishMerge(allSets(),isBandSet,cleanSet));fn='library.json';h='For the band leader: the band library with your edits and your own charts merged in. Upload it to the GitHub repo as library.json, replacing the old one, and everyone gets it next time they’re online.'}
   $('#expTx').value=JSON.stringify(J,null,1);$('#expHint').textContent=h;$('#expDl').textContent='Download '+fn;$('#expDl').dataset.fn=fn;$('#expT').textContent=solo?'Back up the library':expMode=='mine'?'Back up my charts':'Publish the band library'}
 $('#bExport').onclick=()=>{fillExport();$('#expDl').hidden=inClaude();$('#expDlg').hidden=false};
@@ -1243,6 +1261,7 @@ $('#impFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(
   for(const x of Array.isArray(L.sets)?L.sets:[]){if(!x||!x.id)continue;let id=String(x.id),ex=getSet(id),c={...cleanSet(x),id};
     if(isBandSet(ex)){if(same(ex,c,cleanSet))continue;const cp=localSets.find(y=>y.src!='band'&&y.origin==id);c={...c,id:cp?cp.id:newId(),origin:id};ex=cp}
     if(ex&&(+ex.updated||0)>=c.updated)continue;if(await persistSet(c,true))m++}
+  if(L.notes&&typeof L.notes=='object'){for(const k in L.notes){const src=L.notes[k];if(!src||typeof src!='object')continue;NT[k]=NT[k]||{};for(const q in src)if(!NT[k][q]&&src[q]&&src[q].t){NT[k][q]=src[q];n=n||0}}lsSet('msp-notes',NT);renderViewer()}
   toast(n||m?`Imported ${n} song${n==1?'':'s'} and ${m} set list${m==1?'':'s'}${db?'':' into My charts'} (newer copies only)`:'Nothing new in that file — you already have the latest');renderList();renderSetList();if(!S.cur&&all()[0])openChart(all()[0].id)};
 async function syncBand(){let L=null;try{const r=await fetch('library.json',{cache:'no-cache'});if(r.ok)L=await r.json()}catch(e){}
   if(!L||!Array.isArray(L.songs)){setStatus(local.length?'Saved on this device':'Saved on this device');return}
@@ -1558,6 +1577,52 @@ addEventListener('keydown',e=>{if($('#v-train').hidden||!TR||TR.done||e.target.c
   if(e.code=='Space'&&TR.d.id!='sp'){e.preventDefault();playQ();return}
   if(e.key=='Enter'&&TR.answered){e.preventDefault();$('#trNext').click();return}
   const n=parseInt(e.key);if(n>=1&&n<=9){const b=$$('#trAns button')[n-1];if(b){e.preventDefault();answer(b.dataset.o)}}});
+
+
+/* ---------- keep the screen on in stage mode ---------- */
+let WL=null;
+async function wlOn(){if(!('wakeLock' in navigator)||document.visibilityState!='visible'||!document.body.classList.contains('stage'))return;try{WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>{WL=null})}catch(e){}}
+function wlOff(){try{WL&&WL.release()}catch(e){}WL=null}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&!WL)wlOn()});
+
+/* ---------- share a set list ---------- */
+const setText=()=>{const L=[setHead(SE),''];SE.items.forEach((it,i)=>{const c=get(it.id);L.push(`${i+1}. ${c?c.title:'(removed)'} — ${KEYS[itemKey(it)]}`);if(it.note)L.push('   '+it.note)});if(SE.notes.trim())L.push('',SE.notes.trim());return L.join('\n')};
+const safeName=t=>(t||'Set list').replace(/[^\p{L}\p{N} ._-]+/gu,' ').replace(/\s+/g,' ').trim().slice(0,60)||'Set list';
+$('#sShare').onclick=()=>{if(!SE)return;$('#shNote').textContent='';$('#shDlg').hidden=false};
+$('#shNo').onclick=()=>$('#shDlg').hidden=true;
+$('#shDlg').onclick=e=>{if(e.target.id=='shDlg')$('#shDlg').hidden=true};
+$('#shText').onclick=async()=>{const t=setText();if(navigator.share){try{await navigator.share({title:SE.title||'Set list',text:t});$('#shDlg').hidden=true;return}catch(e){if(e.name=='AbortError')return}}
+  try{await navigator.clipboard.writeText(t);toast('Set list copied. Paste it into WhatsApp or a message.');$('#shDlg').hidden=true}catch(e){$('#shNote').textContent='Sharing isn’t available here. Use Copy list instead.'}};
+$('#shFile').onclick=async()=>{const ids=[...new Set(SE.items.map(it=>it.id))],songs=ids.map(id=>get(id)).filter(Boolean).map(c=>({id:c.id,...clean(c)}));
+  const J={app:'MSP Musician',version:1,exported:new Date().toISOString(),songs,sets:[{id:SE.id,...cleanSet(SE)}]};
+  const name=safeName(SE.title)+(SE.date?' '+SE.date:'')+'.json',blob=new Blob([JSON.stringify(J,null,1)],{type:'application/json'});
+  try{const f=new File([blob],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:SE.title||'Set list',text:'Set list for MSP Musician. Open the app, go to Charts → Restore / import, and choose this file.'});$('#shDlg').hidden=true;return}}catch(e){if(e.name=='AbortError')return}
+  if(inClaude()){try{await navigator.clipboard.writeText(JSON.stringify(J));toast('Copied. Paste it into a .json file to share.')}catch(e){$('#shNote').textContent='Sharing files isn’t available here.'}return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();$('#shNote').textContent='Saved as “'+name+'”. Send that file; they open it with Charts → Restore / import.'}catch(e){$('#shNote').textContent='The download was blocked.'}};
+
+/* ---------- my notes on charts (this device only, survive band updates) ---------- */
+const NT=lsGet('msp-notes',{});let NE=null;
+const ntSave=()=>lsSet('msp-notes',NT);
+function decorateNotes(){const k=songKey(),body=$('#body');if(!k||!body)return;const mine=NT[k]||{},secs=[...body.querySelectorAll('section.sec')],seen=new Set();
+  const noteEl=(q,n,label)=>`<div class="mynote" data-nq="${esc(q)}" title="Tap to edit"><small>MY NOTE${label?' · '+esc(label):''}</small>${esc(n.t)}</div>`;
+  const editEl=(q,t)=>`<div class="nedit" data-nq="${esc(q)}"><textarea aria-label="My note" placeholder="e.g. Drop out here, piano only on verse 2">${esc(t||'')}</textarea><div class="row"><button class="btn pri" data-na="save">Save note</button><button class="btn" data-na="cancel">Cancel</button>${t?'<button class="btn danger" data-na="del">Delete</button>':''}</div></div>`;
+  for(const sec of secs){const q=sec.dataset.k||'',h=sec.querySelector('h3');if(!h)continue;seen.add(q);
+    if(!h.querySelector('.nbtn'))h.insertAdjacentHTML('afterend',`<button class="nbtn" data-nadd="${esc(q)}" aria-label="Add a note to ${esc(h.textContent)}">${mine[q]?'Edit note':'+ Note'}</button>`);
+    const at=h.nextElementSibling;if(NE===q)at.insertAdjacentHTML('afterend',editEl(q,mine[q]&&mine[q].t));else if(mine[q])at.insertAdjacentHTML('afterend',noteEl(q,mine[q]))}
+  let top='';const gen=mine['_'];
+  if(NE==='_')top+=editEl('_',gen&&gen.t);else if(gen)top+=noteEl('_',gen,'');
+  for(const q in mine)if(q!='_'&&!seen.has(q)&&mine[q])top+=NE===q?editEl(q,mine[q].t):noteEl(q,mine[q],'was on '+(mine[q].l||q));
+  top+=`<button class="nbtn" data-nadd="_" style="margin:0 0 .8em">${gen?'Edit my song note':'+ My note for this song'}</button>`;
+  body.insertAdjacentHTML('afterbegin',`<div class="mynotes">${top}</div>`);
+  const ta=body.querySelector('.nedit textarea');if(ta){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}}
+{const r0=renderViewer;renderViewer=function(){const out=r0.apply(this,arguments);try{decorateNotes()}catch(e){}return out}}
+$('#body').addEventListener('click',e=>{const add=e.target.closest('[data-nadd]'),nt=e.target.closest('.mynote'),act=e.target.closest('[data-na]');
+  if(add){e.stopPropagation();NE=add.dataset.nadd;renderViewer();return}
+  if(nt){e.stopPropagation();NE=nt.dataset.nq;renderViewer();return}
+  if(act){e.stopPropagation();const box=act.closest('.nedit'),q=box.dataset.nq,k=songKey(),t=box.querySelector('textarea').value.trim(),a=act.dataset.na;
+    if(a=='save'||a=='del'){NT[k]=NT[k]||{};if(a=='save'&&t){const h=[...$$('#body section.sec')].find(x=>(x.dataset.k||'')==q);NT[k][q]={t,l:q=='_'?'':h?h.querySelector('h3').textContent:(NT[k][q]&&NT[k][q].l)||q}}else delete NT[k][q];if(!Object.keys(NT[k]).length)delete NT[k];ntSave();toast(a=='del'||!t?'Note deleted':'Note saved on this device')}
+    NE=null;renderViewer()}},true);
+$('#body').addEventListener('keydown',e=>{if(e.target.matches('.nedit textarea')){e.stopPropagation();if(e.key=='Escape'){NE=null;renderViewer()}if(e.key=='Enter'&&(e.ctrlKey||e.metaKey))e.target.closest('.nedit').querySelector('[data-na=save]').click()}});
 
 /* ---------- sample ---------- */
 const SAMPLE={title:'Amazing Grace',artist:'John Newton (public domain)',key:7,bpm:'72',time:'3/4',sample:true,text:`Verse 1
