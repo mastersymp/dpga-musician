@@ -62,6 +62,7 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
 <header class="top">
   <div class="brand" aria-label="MSP Musician"><img class="mlogo" src="brand/msp-logo.png" alt="" width="54" height="34"><i class="lrule"></i><span class="mword">MUSICIAN</span></div>
   <span id="status"><i></i><span>Saved on this device</span></span>
+  <button id="upd" class="gear upd" aria-label="Check for updates" title="Check for updates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><i class="updDot" hidden></i></button>
   <button id="gear" class="gear" aria-label="Audio and MIDI settings" title="Audio and MIDI settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 
@@ -444,6 +445,7 @@ body.stage #stClock{display:block}@media print{#stClock{display:none!important}}
 .trendc{text-align:center;justify-items:center}.trscore{font:800 56px Figtree,sans-serif;color:var(--ch)}#trMsg{margin:0;font-size:17px}
 .trkeys{margin-top:10px}@media(max-width:600px){.trkeys{display:none}.trans{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
 #v-guide,#v-settings{padding:clamp(16px,3vw,40px) max(4vw,16px) 80px;display:grid;justify-items:center}
+.upd{position:relative}.upd.spin svg{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.updDot{position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--brand)}
 .gear{margin-left:4px;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer}.gear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.gear.on{color:var(--ch);border-color:var(--ch)}
 .st .srow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.st .sgrid{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:10px 0}.st .tchk{margin:10px 0;white-space:normal;align-items:flex-start}.st .tchk input{flex:none;margin-top:2px}.st input[type=range]{width:150px;accent-color:var(--acc)}
 .mimap{display:grid;grid-template-columns:minmax(150px,auto) minmax(120px,1fr) auto;gap:6px 12px;align-items:center;margin:8px 0}.mimap .mb{font:600 13px "IBM Plex Mono",monospace;color:var(--ch)}.mimap .mb.none{color:var(--mute);font-weight:400}.mimap .btn{min-height:34px}.mimap .learn{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,var(--paper))}
@@ -476,6 +478,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <section id="g-start"><h2>Getting started</h2>
 <ol>
 <li>Open the app’s link once while you’re online.</li>
+<li><b>Updates:</b> the app checks by itself whenever it opens online. To check now, tap the round-arrow button at the top right: it pulls the newest version of the app and the band’s songs. A gold dot on it means an update is ready; tap it to refresh.</li>
 <li>Add it to your home screen. <b>iPhone (Safari):</b> Share → Add to Home Screen. <b>Android (Chrome):</b> ⋮ → Add to Home screen or Install app.</li>
 <li>From then on, open it from the home-screen icon. It works without internet, at church too, and picks up new songs whenever you’re online.</li>
 </ol>
@@ -1799,6 +1802,22 @@ $('#stAdd').onclick=async()=>{const c=get($('#stChart').value);if(!c||!ST.stems)
   catch(e){toast(e&&e.name=='QuotaExceededError'?'This device is out of space for audio.':'Couldn’t save the stems.');return}
   if(TP.key==key){TP.key=null;await trkSong();if(!$('#trk').hidden)loadTracks()}else if(S.cur&&songKey()==key){TP.key=null;trkSong()}
   toast('Added '+(ST.outs.length==1?'1 track':ST.outs.length+' stems')+' to “'+c.title+'”. Open the chart and tap Tracks.',4000)};
+
+
+/* ---------- check for updates (app + band library) ---------- */
+let updBusy=false,updReady=false;
+const updMark=on=>{updReady=on;$('#upd .updDot').hidden=!on;$('#upd').title=on?'Update ready: tap to refresh':'Check for updates'};
+if('serviceWorker' in navigator){let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!updBusy)updMark(true);had=true})}
+$('#upd').onclick=async()=>{if(updBusy)return;if(updReady){location.reload();return}
+  if(!navigator.onLine){toast('You’re offline. Updates come in next time you’re online.');return}
+  updBusy=true;$('#upd').classList.add('spin');let newApp=false;
+  try{await syncBand()}catch(e){}
+  try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();
+    if(reg){await reg.update();const w=reg.installing||reg.waiting;
+      if(w){newApp=true;await new Promise(r=>{if(w.state=='activated')return r();const t=setTimeout(r,8000);w.addEventListener('statechange',()=>{if(w.state=='activated'){clearTimeout(t);r()}})})}}}catch(e){}
+  $('#upd').classList.remove('spin');updBusy=false;
+  if(newApp){toast('New version found. Refreshing…');setTimeout(()=>location.reload(),900)}
+  else toast('You have the latest version. Band songs are up to date.')};
 
 /* ---------- sample ---------- */
 const SAMPLE={title:'Amazing Grace',artist:'John Newton (public domain)',key:7,bpm:'72',time:'3/4',sample:true,text:`Verse 1
