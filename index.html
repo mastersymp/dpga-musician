@@ -253,9 +253,9 @@ body.drag #empty,body.drag #paper{outline:3px dashed var(--acc);outline-offset:6
 .sample{font-size:13px;color:var(--mute);margin:18px 0 0}
 body.stage .top,body.stage #lib,body.stage .knote,body.stage .tabbar{display:none}body.stage{padding-bottom:0}
 body.stage #v-charts{grid-template-columns:minmax(0,1fr)}
-body.stage .tb{top:8px}
+body.stage .tb{top:calc(56px + env(safe-area-inset-top))}body.stage{padding-top:calc(48px + env(safe-area-inset-top))}body.stage .tb{border-top-left-radius:0;border-top-right-radius:0}
 body.stage #paper{box-shadow:none}
-#stClock{display:none;position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:25;font:700 clamp(22px,3.2vw,34px)/1 'IBM Plex Mono',monospace;color:var(--ink);background:color-mix(in srgb,var(--paper) 88%,transparent);border:1px solid var(--line);border-radius:12px;padding:8px 14px;box-shadow:0 4px 18px #0002;font-variant-numeric:tabular-nums;backdrop-filter:blur(6px)}
+#stClock{display:none;position:fixed;top:0;left:0;right:0;z-index:25;height:calc(56px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);box-sizing:border-box;text-align:center;font:700 clamp(24px,3.4vw,32px)/52px 'IBM Plex Mono',monospace;color:var(--ink);background:var(--bg);border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 body.stage #stClock{display:block}@media print{#stClock{display:none!important}}
 </style>
       <article id="paper"><div class="plogo" aria-hidden="true"><img src="brand/msp-logo.png" alt="" width="76" height="48"><i class="lrule"></i><span>MUSICIAN</span></div><h1 id="ttl"></h1><p id="sub"></p><div id="meta2"></div><div id="body"></div><p class="sample" id="sNote" hidden>Sample chart — public-domain hymn.</p></article>
