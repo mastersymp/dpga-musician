@@ -420,7 +420,8 @@ body.stage #stClock{display:block}@media print{#stClock{display:none!important}}
 #v-stems{padding:clamp(16px,3vw,40px) max(4vw,16px) 80px;display:grid;justify-items:center}.stw{display:grid;gap:14px;max-width:760px}.stw .trl{margin:0}
 .sth{margin:0;font-size:19px}.stlist{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15px;line-height:1.45}.stinfo{margin:0;font-size:15px}
 .stbar{height:10px;border-radius:6px;background:var(--soft);border:1px solid var(--line);overflow:hidden}.stbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d4a800,#3f7300);transition:width .3s}
-.stl{display:grid;gap:8px}.strow{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center}.strow b{color:var(--ch)}.strow audio{width:100%;height:36px}
+.stmode{display:grid;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--soft)}.stmode select{max-width:100%}.stparts{display:flex;flex-wrap:wrap;gap:6px}.stparts label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--paper);font-weight:600;cursor:pointer}.stparts label:has(input:checked){border-color:var(--acc);color:var(--ch)}.stparts input{accent-color:var(--acc)}
+.stl{display:grid;gap:8px}.strow{display:grid;grid-template-columns:minmax(90px,170px) 1fr auto;gap:10px;align-items:center}.strow b{color:var(--ch)}.strow audio{width:100%;height:36px}
 .stlink{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:12px}.stlink select{max-width:280px}
 @media(max-width:560px){.strow{grid-template-columns:1fr auto}.strow audio{grid-column:1/-1;grid-row:2}}
 #v-train{padding:clamp(16px,3vw,40px) max(4vw,16px) 80px;display:grid;justify-items:center}
@@ -562,6 +563,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <ul>
 <li>The first time, read and agree to the notes on quality and personal use, then download the engine once (about 200 MB). After that it works offline.</li>
 <li>Choose an audio file, tap <b>Split into stems</b>, and wait. With Chrome or Edge on a laptop a song takes a few minutes. On a phone it takes longer: download the engine on Wi-Fi, keep the app open and the screen on until it finishes, and very long songs may be too big for some phones.</li>
+<li><b>What do you want?</b> Every part as its own file; only some parts as separate files; <b>Remove parts</b> to get one play-along mix without, say, the vocals and drums; or <b>Keep only</b> some parts mixed together, like vocals only.</li>
 <li>Pick <b>Save as</b> 320, 256, 192 or 128 kbps: higher sounds better but makes bigger files (about 2.4 MB down to 1 MB per stem for each minute of music). The app shows the size and time to expect for your song.</li>
 <li>Listen to each part, <b>Download</b> it as an MP3, or pick a chart and tap <b>Add to its Tracks</b> to practise with it in the Tracks panel (mute the bass to play along, for example).</li>
 <li>Expect some bleed between parts. Stems are for your own practice only, not for commercial use or sharing.</li>
@@ -678,6 +680,11 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
     <div class="trcard">
       <h2 class="sth">2. Choose a song</h2>
       <div class="row"><button class="btn" id="stPick">Choose audio file…</button><span id="stFile" class="hint" style="margin:0">MP3, WAV, M4A or similar</span><input type="file" id="stIn" accept="audio/*,.mp3,.wav,.m4a,.aac,.flac,.ogg" hidden></div>
+      <div class="stmode">
+        <label class="tdev">What do you want? <select id="stMode"><option value="all">Every part as its own file</option><option value="pick">Only some parts, as separate files</option><option value="remove">Remove parts (one play-along mix)</option><option value="keep">Keep only some parts (one mix)</option></select></label>
+        <div id="stParts" class="stparts" hidden></div>
+        <p class="hint" id="stModeHint" style="margin:0"></p>
+      </div>
       <div class="row"><label class="tdev">Separation <select id="stQ"><option value="0.25">Best (slower)</option><option value="0.1">Faster</option></select></label>
         <label class="tdev">Save as <select id="stBr"><option value="320">320 kbps · best sound · biggest</option><option value="256">256 kbps · very good</option><option value="192">192 kbps · good</option><option value="128">128 kbps · smallest</option></select></label></div>
       <p class="hint" id="stEst" style="margin:0"></p>
@@ -1697,6 +1704,7 @@ $('#body').addEventListener('keydown',e=>{if(e.target.matches('.nedit textarea')
 
 /* ---------- stem splitter ---------- */
 const STC='msp-stems-engine-v1',STBASE='stems/',STNAMES={drums:'Drums',bass:'Bass',vocals:'Vocals',other:'Other'};
+const stOrder=['vocals','drums','bass','other','guitar','piano'];
 const ST={files:null,worker:null,ready:false,busy:false,input:null,name:'',stems:null,urls:[]};
 const stOk=()=>lsGet('msp-stems-ok',false);
 async function stManifest(){if(ST.files)return ST.files;const r=await fetch(STBASE+'manifest.json',{cache:'no-cache'}).catch(()=>caches.match(STBASE+'manifest.json'));if(!r||!r.ok)throw new Error('manifest');ST.files=await r.json();return ST.files}
@@ -1710,9 +1718,11 @@ $('#stAgree').onclick=()=>{lsSet('msp-stems-ok',{at:new Date().toISOString()});e
 let stGpu=null;async function stRender(){const have=await stHave();if(stGpu==null){try{stGpu=!!(navigator.gpu&&await navigator.gpu.requestAdapter())}catch(e){stGpu=false}}const gpu=stGpu;
   $('#stEng').innerHTML=have?'<b>Ready.</b> The engine is saved on this device and works offline.':'Not downloaded yet. It’s a one-time download, saved for offline use.';
   $('#stDl').hidden=have;$('#stRm').hidden=!have;$('#stGo').disabled=!have||!ST.input||ST.busy;
+  ST.haveEng=have;if(!ST.mSet){const sv=lsGet('msp-stems-mode',null);if(sv){$('#stMode').value=sv.mode;ST.savedSel=sv.sel}ST.mSet=1}
+  if(!$('#stParts').dataset.src){$('#stParts').innerHTML='';}
   if(!ST.qSet){if(stPhone)$('#stQ').value='0.1';$('#stBr').value=String(lsGet('msp-stems-br',stPhone?192:256));ST.qSet=1}
-  stEst();
-  $('#stSpeed').textContent=stPhone?(gpu?'On a phone, a 5-minute song takes roughly 5–15 minutes. Keep the app open and the screen on until it finishes; switching apps stops it.':'This phone’s browser can’t use its graphics chip, so a 5-minute song could take 30 minutes or more. Keep the app open until it finishes; switching apps stops it. A laptop with Chrome or Edge is much faster.'):gpu?'This browser can use the graphics chip, so a 5-minute song should take about 2–5 minutes on a laptop.':'This browser can’t use the graphics chip, so splitting will be slow (a 5-minute song could take 20–30 minutes). Chrome or Edge on a laptop is much faster.';
+  stModeUI();if(ST.savedSel){$$('#stParts input').forEach(i=>i.checked=ST.savedSel.includes(i.value));ST.savedSel=null;stModeUI()}
+  $('#stSpeed').textContent=stPhone?(gpu?'On a phone, a 5-minute song takes roughly 9–18 minutes. Keep the app open and the screen on until it finishes; switching apps stops it.':'This phone’s browser can’t use its graphics chip, so a 5-minute song could take 30 minutes or more. Keep the app open until it finishes; switching apps stops it. A laptop with Chrome or Edge is much faster.'):gpu?'This browser can use the graphics chip, so a 5-minute song should take about 2–5 minutes on a laptop.':'This browser can’t use the graphics chip, so splitting will be slow (a 5-minute song could take 20–30 minutes). Chrome or Edge on a laptop is much faster.';
   const sel=$('#stChart'),cur=sel.value||S.cur;sel.innerHTML=[...all()].sort((a,b)=>a.title.localeCompare(b.title)).map(c=>`<option value="${esc(c.id)}"${c.id==cur?' selected':''}>${esc(c.title)}</option>`).join('')}
 $('#stDl').onclick=async()=>{if(ST.busy)return;ST.busy=true;$('#stDl').disabled=true;const bar=$('#stDlBar');bar.hidden=false;
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -1729,12 +1739,28 @@ $('#stIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)
   try{const d=await stDecode(f);ST.input={file:f,dur:d.duration};ST.name=f.name.replace(/\.[^.]+$/,'');
     $('#stFile').textContent=f.name+' · '+fmtT(d.duration)+(stPhone&&d.duration>420?' · long songs may be too big for a phone':'');$('#stProg').textContent='';stRender();stEst()}
   catch(x){ST.input=null;$('#stFile').textContent='Couldn’t read that file. Try an MP3 or WAV.';stRender()}};
+const stSrc=()=>ST.sources||['drums','bass','other','vocals'];
+const stNice=k=>STNAMES[k]||k[0].toUpperCase()+k.slice(1);
+const stSel=()=>[...$$('#stParts input:checked')].map(i=>i.value);
+function stOuts(){const mode=$('#stMode').value,src=stSrc(),sel=stSel(),ord=stOrder.filter(k=>src.includes(k)).concat(src.filter(k=>!stOrder.includes(k)));
+  if(mode=='all')return ord.map(k=>({key:k,label:stNice(k),parts:[k]}));
+  if(mode=='pick')return ord.filter(k=>sel.includes(k)).map(k=>({key:k,label:stNice(k),parts:[k]}));
+  const pick=ord.filter(k=>sel.includes(k));if(!pick.length||pick.length==ord.length&&mode=='remove')return[];
+  if(mode=='remove')return[{key:'mix',label:'Without '+(pick.length<3?pick.map(k=>stNice(k).toLowerCase()).join(' & '):pick.slice(0,-1).map(k=>stNice(k).toLowerCase()).join(', ')+' & '+stNice(pick[pick.length-1]).toLowerCase()),parts:ord.filter(k=>!sel.includes(k))}];
+  return[{key:'mix',label:pick.length==1?stNice(pick[0])+' only':pick.map(stNice).join(' + ')+' only',parts:pick}]}
+function stModeUI(){const mode=$('#stMode').value,src=stSrc(),keepSel=new Set(stSel());const ord=stOrder.filter(k=>src.includes(k)).concat(src.filter(k=>!stOrder.includes(k)));
+  $('#stParts').hidden=mode=='all';
+  if(!$('#stParts').dataset.src||$('#stParts').dataset.src!=ord.join())$('#stParts').innerHTML=ord.map(k=>`<label><input type="checkbox" value="${k}"${keepSel.has(k)?' checked':''}> ${stNice(k)}</label>`).join(''),$('#stParts').dataset.src=ord.join();
+  const o=stOuts();const h={all:'You get '+ord.length+' files: '+ord.map(stNice).join(', ')+'.',pick:'Tick the parts you want. Each one is saved as its own file.',remove:'Tick what to take out. You get one file with everything else, ready to play along with.',keep:'Tick what to keep. You get one file with just those parts mixed together.'}[mode];
+  $('#stModeHint').textContent=h+(mode!='all'?(o.length?' You’ll get: '+o.map(x=>x.label).join(', ')+'.':' Tick at least one part'+(mode=='remove'?' (but not all of them).':'.')):'');
+  lsSet('msp-stems-mode',{mode,sel:stSel()});stEst();$('#stGo').disabled=!ST.input||ST.busy||!o.length||!ST.haveEng}
+$('#stMode').onchange=stModeUI;$('#stParts').onchange=stModeUI;
 function stEst(){const br=+$('#stBr').value,best=$('#stQ').value=='0.25',min=ST.input?ST.input.dur/60:5,gpu=stGpu;
-  const per=br*60/8/1000,all=per*4*min;
-  const f=stPhone?(gpu?(best?[1.5,3]:[1,2]):(best?[7,12]:[5,9])):(gpu?(best?[.4,1]:[.3,.7]):(best?[5,8]:[3.5,6]));
+  const nOut=Math.max(1,(typeof stOuts=='function'&&$('#stParts').dataset.src?stOuts().length:4)||1),per=br*60/8/1000,all=per*nOut*min;
+  const f=stPhone?(gpu?(best?[2.5,3.5]:[1.8,2.6]):(best?[7,12]:[5,9])):(gpu?(best?[.4,1]:[.3,.7]):(best?[5,8]:[3.5,6]));
   const mm=x=>x<1?'under a minute':Math.round(x)+' min';const t=f[0]*min,t2=f[1]*min;
   const sz=x=>x<10?x.toFixed(1)+' MB':Math.round(x)+' MB';
-  $('#stEst').innerHTML=(ST.input?'<b>This song':'<b>A 5-minute song')+'</b>: about '+sz(all)+' for all 4 stems ('+sz(per*min)+' each) · splitting takes roughly '+(t2<1?'under a minute':t<1?'up to '+mm(t2):mm(t)+'–'+mm(t2))+' on this device.'+
+  $('#stEst').innerHTML=(ST.input?'<b>This song':'<b>A 5-minute song')+'</b>: about '+sz(all)+(nOut==1?' (1 file)':' for '+nOut+' files ('+sz(per*min)+' each)')+' · splitting takes roughly '+(t2<1?'under a minute':t<1?'up to '+mm(t2):mm(t)+'–'+mm(t2))+' on this device.'+
     '<br>Sizes per stem, per minute of music: 320 kbps ≈ 2.4 MB · 256 ≈ 1.9 MB · 192 ≈ 1.4 MB · 128 ≈ 1 MB. The size setting barely changes the time; Faster separation saves about a third.'}
 $('#stBr').onchange=e=>{lsSet('msp-stems-br',+e.target.value);stEst()};$('#stQ').onchange=()=>stEst();
 const stPhone=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<900;
@@ -1746,34 +1772,33 @@ function stKill(){if(ST.worker){ST.worker.terminate();ST.worker=null;ST.ready=fa
 async function stWorker(){if(ST.worker&&ST.ready)return ST.worker;stKill();$('#stProg').textContent='Loading the engine…';
   const m=await stManifest(),c=await caches.open(STC),parts=[];for(const f of m.files.filter(x=>x.model)){const r=await c.match(STBASE+f.path);if(!r)throw new Error('missing');parts.push(await r.blob())}
   const buf=new Uint8Array(await new Blob(parts).arrayBuffer());parts.length=0;
-  const w=new Worker(STBASE+(ST.files.files.find(x=>/worker/.test(x.path))||{path:'stems-worker.v3.js'}).path,{type:'module'});ST.worker=w;
-  await new Promise((res,rej)=>{w.onmessage=e=>{if(e.data.type=='ready'){ST.ready=true;res()}else if(e.data.type=='error')rej(new Error(e.data.message))};w.onerror=e=>rej(new Error(e.message||'worker'));w.postMessage({type:'init',model:buf.buffer},[buf.buffer])});
+  const w=new Worker(STBASE+(ST.files.files.find(x=>/worker/.test(x.path))||{path:'stems-worker.v4.js'}).path,{type:'module'});ST.worker=w;
+  await new Promise((res,rej)=>{w.onmessage=e=>{if(e.data.type=='ready'){ST.ready=true;if(e.data.sources)ST.sources=e.data.sources;res()}else if(e.data.type=='error')rej(new Error(e.data.message))};w.onerror=e=>rej(new Error(e.message||'worker'));w.postMessage({type:'init',model:buf.buffer},[buf.buffer])});
   return w}
-$('#stGo').onclick=async()=>{if(!ST.input||ST.busy)return;ST.busy=true;$('#stGo').disabled=true;$('#stStop').hidden=false;$('#stRes').hidden=true;const bar=$('#stBar');bar.hidden=false;bar.firstChild.style.width='0%';
+$('#stGo').onclick=async()=>{if(!ST.input||ST.busy)return;ST.runOuts=stOuts();if(!ST.runOuts.length){toast('Tick at least one part first');return}ST.busy=true;$('#stGo').disabled=true;$('#stStop').hidden=false;$('#stRes').hidden=true;const bar=$('#stBar');bar.hidden=false;bar.firstChild.style.width='0%';
   let wl=null;try{wl=navigator.wakeLock&&await navigator.wakeLock.request('screen')}catch(e){}
   try{const w=await stWorker(),t0=Date.now();
     const out=await new Promise((res,rej)=>{w.onmessage=e=>{const m=e.data;
       if(m.type=='progress'){const f=m.f,el=(Date.now()-t0)/1000,left=f>0.04?el/f-el:0;bar.firstChild.style.width=(f*92).toFixed(1)+'%';$('#stProg').textContent=`Splitting… ${Math.round(f*100)}%`+(left?` · about ${fmtT(left)} left`:'')+(stPhone?' · keep this screen open':'')}
       else if(m.type=='encoding')$('#stProg').textContent='Saving the stems…';else if(m.type=='encoded')bar.firstChild.style.width=(parseFloat(bar.firstChild.style.width)+2)+'%';
       else if(m.type=='done')res(m);else if(m.type=='error')rej(new Error(m.message))};
-      stPCM(ST.input.file).then(({l,r})=>w.postMessage({type:'run',left:l,right:r,overlap:+$('#stQ').value,chunk:30,bitrate:+$('#stBr').value*1000},[l.buffer,r.buffer])).catch(rej)});
+      stPCM(ST.input.file).then(({l,r})=>w.postMessage({type:'run',left:l,right:r,overlap:+$('#stQ').value,chunk:30,bitrate:+$('#stBr').value*1000,outputs:ST.runOuts},[l.buffer,r.buffer])).catch(rej)});
     ST.stems=out.stems;bar.firstChild.style.width='100%';$('#stProg').textContent='Done in '+fmtT((Date.now()-t0)/1000)+'.';stShow()}
   catch(e){if(ST.busy)$('#stProg').textContent=/memory|allocation|Aborted/i.test(e.message)?'This device ran out of memory. Try a shorter file, or use a laptop.':'Something went wrong while splitting. Try again, or try another file.';stKill()}
   try{wl&&wl.release()}catch(e){}ST.busy=false;$('#stStop').hidden=true;bar.hidden=true;stRender()};
 $('#stStop').onclick=()=>{ST.busy=false;stKill();$('#stProg').textContent='Stopped.';$('#stStop').hidden=true;$('#stBar').hidden=true;stRender()};
-const stOrder=['vocals','drums','bass','other'];
-function stShow(){ST.urls.forEach(u=>URL.revokeObjectURL(u));ST.urls=[];
-  $('#stList').innerHTML=stOrder.filter(k=>ST.stems[k]).map(k=>{const u=URL.createObjectURL(new Blob([ST.stems[k]],{type:'audio/mpeg'}));ST.urls.push(u);return`<div class="strow"><b>${STNAMES[k]}</b><audio controls preload="none" src="${u}"></audio><button class="btn" data-sdl="${k}">Download</button></div>`}).join('');
-  $('#stRes').hidden=false;stRender()}
-function stDownload(k){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ST.stems[k]],{type:'audio/mpeg'}));a.download=safeName(ST.name+' - '+STNAMES[k])+'.mp3';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function stShow(){ST.urls.forEach(u=>URL.revokeObjectURL(u));ST.urls=[];ST.outs=(ST.runOuts||[]).filter(o=>ST.stems[o.key]);
+  $('#stList').innerHTML=ST.outs.map(o=>{const u=URL.createObjectURL(new Blob([ST.stems[o.key]],{type:'audio/mpeg'}));ST.urls.push(u);return`<div class="strow"><b>${esc(o.label)}</b><audio controls preload="none" src="${u}"></audio><button class="btn" data-sdl="${esc(o.key)}">Download</button></div>`}).join('');
+  $('#stAll').hidden=ST.outs.length<2;$('#stAdd').textContent=ST.outs.length>1?'Add to its Tracks':'Add to its Tracks';$('#stRes').hidden=false;stRender()}
+function stDownload(k){const o=ST.outs.find(x=>x.key==k);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ST.stems[k]],{type:'audio/mpeg'}));a.download=safeName(ST.name+' - '+(o?o.label:k))+'.mp3';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 $('#stList').onclick=e=>{const b=e.target.closest('[data-sdl]');if(b)stDownload(b.dataset.sdl)};
-$('#stAll').onclick=async()=>{for(const k of stOrder)if(ST.stems[k]){stDownload(k);await new Promise(r=>setTimeout(r,600))}};
+$('#stAll').onclick=async()=>{for(const o of ST.outs){stDownload(o.key);await new Promise(r=>setTimeout(r,600))}};
 $('#stAdd').onclick=async()=>{const c=get($('#stChart').value);if(!c||!ST.stems)return;if(!hasIDB){toast('This browser can’t store audio for the app.');return}
   const key=c.origin||c.id;let o=0;try{o=await tCount(key)}catch(e){}
-  try{for(const k of stOrder){if(!ST.stems[k])continue;await tPut({id:newId(),song:key,name:STNAMES[k]+' (stem)',blob:new Blob([ST.stems[k]],{type:'audio/mpeg'}),vol:1,out:AU.newMus!='auto'?AU.newMus:'1-2',mute:false,solo:false,order:o++})}}
+  try{for(const ou of ST.outs){const k=ou.key;await tPut({id:newId(),song:key,name:ou.label+' (stem)',blob:new Blob([ST.stems[k]],{type:'audio/mpeg'}),vol:1,out:AU.newMus!='auto'?AU.newMus:'1-2',mute:false,solo:false,order:o++})}}
   catch(e){toast(e&&e.name=='QuotaExceededError'?'This device is out of space for audio.':'Couldn’t save the stems.');return}
   if(TP.key==key){TP.key=null;await trkSong();if(!$('#trk').hidden)loadTracks()}else if(S.cur&&songKey()==key){TP.key=null;trkSong()}
-  toast('Added 4 stems to “'+c.title+'”. Open the chart and tap Tracks.',4000)};
+  toast('Added '+(ST.outs.length==1?'1 track':ST.outs.length+' stems')+' to “'+c.title+'”. Open the chart and tap Tracks.',4000)};
 
 /* ---------- sample ---------- */
 const SAMPLE={title:'Amazing Grace',artist:'John Newton (public domain)',key:7,bpm:'72',time:'3/4',sample:true,text:`Verse 1
