@@ -48,8 +48,8 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
 
 <style>
 .top{background:var(--brand);color:var(--ink);border-bottom:4px solid;border-image:linear-gradient(90deg,var(--gold),#7d8f00 55%,#2e5000) 1;display:flex;align-items:center;gap:18px;padding:env(safe-area-inset-top) max(2vw,14px) 0;min-height:calc(58px + env(safe-area-inset-top));flex-wrap:wrap;position:sticky;top:0;z-index:30}
-.brand{display:flex;align-items:center;padding:4px 0}
-.lockA{display:flex;align-items:center;gap:12px}.lockA .vbar{display:block;width:2px;align-self:stretch;margin:6px 0;border-radius:2px;background:linear-gradient(#d4a800,#2e5000);-webkit-print-color-adjust:exact;print-color-adjust:exact}.lockA .aw{display:flex;flex-direction:column;gap:4px}.lockA .aw b{font:800 17px/1 Figtree,sans-serif;letter-spacing:6px;margin-right:-6px;color:var(--ch)}.lockA .aw span{font:600 8px/1 Figtree,sans-serif;letter-spacing:1.6px;color:var(--mute);white-space:nowrap}.brand.lockA{gap:10px}.brand .mlogo{height:42px;width:auto;display:block}@media(max-width:480px){.brand .aw span{display:none}.brand .aw b{font-size:14px;letter-spacing:4px}}
+.brand{display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 0}.brand .mlogo{height:34px;width:auto;display:block}.brand .lrule{width:64px;height:2px;margin:2px 0 3px}
+.lockA{display:flex;align-items:center;gap:12px}.lockA .vbar{display:block;width:2px;align-self:stretch;margin:6px 0;border-radius:2px;background:linear-gradient(#d4a800,#2e5000);-webkit-print-color-adjust:exact;print-color-adjust:exact}.lockA .aw{display:flex;flex-direction:column;gap:4px}.lockA .aw b{font:800 17px/1 Figtree,sans-serif;letter-spacing:6px;margin-right:-6px;color:var(--ch)}.lockA .aw span{font:600 8px/1 Figtree,sans-serif;letter-spacing:1.6px;color:var(--mute);white-space:nowrap}
 .lrule{display:block;border-radius:2px;-webkit-print-color-adjust:exact;print-color-adjust:exact;background:linear-gradient(90deg,#d4a800,#7d8f00 55%,#2e5000)}.mword{font:900 8.5px/1 Figtree,sans-serif;letter-spacing:3.2px;margin-right:-3.2px;color:var(--ch)}
 #status{margin-left:auto;font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
 @media(max-width:420px){#status>span{display:none}}
@@ -57,7 +57,7 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
 #status i{width:8px;height:8px;border-radius:50%;background:var(--line)}#status.live i{background:var(--acc)}
 </style>
 <header class="top">
-  <div class="brand lockA" aria-label="MSP Musician"><img class="mlogo" src="brand/msp-logo.png" alt="" width="66" height="42"><i class="vbar"></i><div class="aw"><b>MUSICIAN</b><span>CHARTS · SET LISTS · CLICK · TRAINER</span></div></div>
+  <div class="brand" aria-label="MSP Musician"><img class="mlogo" src="brand/msp-logo.png" alt="" width="54" height="34"><i class="lrule"></i><span class="mword">MUSICIAN</span></div>
   <span id="status"><i></i><span>Saved on this device</span></span>
   <button id="gear" class="gear" aria-label="Audio and MIDI settings" title="Audio and MIDI settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
@@ -193,7 +193,7 @@ body.drag #empty,body.drag #paper{outline:3px dashed var(--acc);outline-offset:6
 <style>
 #paper{background:var(--paper);border-radius:6px;box-shadow:0 1px 2px #0001,0 12px 40px -12px #0003;padding:clamp(18px,4vw,48px) clamp(16px,4vw,56px);margin-top:12px}
 #paper,.pchart{position:relative}
-.plogo{display:none;position:absolute;top:0;right:0;flex-direction:column;align-items:center}.plogo img{width:76px;height:auto}.plogo .lrule{width:68px;height:2px;margin:2px 0 1px}.plogo span{font:900 8px Figtree,sans-serif;letter-spacing:3px;margin-right:-3px;color:#3f6f00;margin-top:2px}
+.plogo{display:none;position:absolute;top:0;right:0;gap:7px}.plogo .mlogo{width:70px;height:auto;display:block}.plogo .vbar{margin:4px 0}.plogo .aw{gap:3px}.plogo .aw b{font-size:12px;letter-spacing:3.5px;margin-right:-3.5px;color:#3f6f00}.plogo .aw span{font-size:5.5px;letter-spacing:.9px;color:#666}
 #paper h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.015em}
 #sub{margin:6px 0 22px;color:var(--mute);display:flex;gap:6px 16px;flex-wrap:wrap}
 #body,.cbody{font-size:var(--fs)}
@@ -253,7 +253,7 @@ body.stage #v-charts{grid-template-columns:minmax(0,1fr)}
 body.stage .tb{top:8px}
 body.stage #paper{box-shadow:none}
 </style>
-      <article id="paper"><div class="plogo" aria-hidden="true"><img src="brand/msp-logo.png" alt="" width="76" height="48"><i class="lrule"></i><span>MUSICIAN</span></div><h1 id="ttl"></h1><p id="sub"></p><div id="meta2"></div><div id="body"></div><p class="sample" id="sNote" hidden>Sample chart — public-domain hymn.</p></article>
+      <article id="paper"><div class="plogo lockA" aria-hidden="true"><img class="mlogo" src="brand/msp-logo.png" alt="" width="70" height="44"><i class="vbar"></i><div class="aw"><b>MUSICIAN</b><span>CHARTS · SET LISTS · CLICK · TRAINER</span></div></div><h1 id="ttl"></h1><p id="sub"></p><div id="meta2"></div><div id="body"></div><p class="sample" id="sNote" hidden>Sample chart — public-domain hymn.</p></article>
     </div>
 
 <style>
@@ -1201,7 +1201,7 @@ $('#tSave').onclick=async()=>{const c={...get(S.cur)};if(!c.id)return;c.bpm=Stri
 $('#bPrint').onclick=()=>{try{window.print()}catch(e){toast('Printing isn’t available here')}};
 $('#sPrint').onclick=()=>{if(!SE||!SE.items.length){toast('Add some songs first');return}const keep=S.show;let h='';
   SE.items.forEach((it,i)=>{const c=get(it.id);if(!c)return;S.show=itemKey(it);const r=renderChart(c);
-    h+=`<article class="pchart"><div class="plogo" aria-hidden="true"><img src="brand/msp-logo.png" alt="" width="76" height="48"><i class="lrule"></i><span>MUSICIAN</span></div><h1>${i+1}. ${esc(c.title)}</h1><p id="sub" style="margin:6px 0 16px">${subHtml(c,S.show)}${it.note?`<span><i>${esc(it.note)}</i></span>`:''}</p>${metaHtml(c,S.show,false)?`<div style="display:grid;gap:8px;margin:0 0 16px">${metaHtml(c,S.show,false)}</div>`:''}<div class="cbody ${S.part=='drums'?'dr':S.cols==2?'c2':''}">${r.html}</div></article>`});
+    h+=`<article class="pchart"><div class="plogo lockA" aria-hidden="true"><img class="mlogo" src="brand/msp-logo.png" alt="" width="70" height="44"><i class="vbar"></i><div class="aw"><b>MUSICIAN</b><span>CHARTS · SET LISTS · CLICK · TRAINER</span></div></div><h1>${i+1}. ${esc(c.title)}</h1><p id="sub" style="margin:6px 0 16px">${subHtml(c,S.show)}${it.note?`<span><i>${esc(it.note)}</i></span>`:''}</p>${metaHtml(c,S.show,false)?`<div style="display:grid;gap:8px;margin:0 0 16px">${metaHtml(c,S.show,false)}</div>`:''}<div class="cbody ${S.part=='drums'?'dr':S.cols==2?'c2':''}">${r.html}</div></article>`});
   S.show=keep;$('#printArea').innerHTML=h;document.body.classList.add('printset');
   const done=()=>{document.body.classList.remove('printset');$('#printArea').innerHTML=''};
   addEventListener('afterprint',done,{once:true});try{window.print()}catch(e){toast('Printing isn’t available here');done()}};
