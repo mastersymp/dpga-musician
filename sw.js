@@ -1,5 +1,5 @@
 // MSP Musician offline cache. Bump VERSION whenever you push a new index.html.
-const VERSION = 'musician-v39';
+const VERSION = 'musician-v41';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png', 'icons/icon-maskable-512.png', 'brand/msp-logo.png', 'brand/msp-letters.png', 'lib/pdf.min.js', 'lib/pdf.worker.min.js'];
 
 self.addEventListener('install', e => {
@@ -23,7 +23,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   // The page itself and the band library: try the network first so updates arrive, fall back to the saved copy.
-  if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('index.html') || url.pathname.endsWith('library.json')) {
+  if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('index.html') || url.pathname.endsWith('library.json') || url.pathname.endsWith('contact.json')) {
     e.respondWith(networkFirst(req));
     return;
   }
