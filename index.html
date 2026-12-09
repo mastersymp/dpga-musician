@@ -221,7 +221,8 @@ body.drag #empty,body.drag #paper{outline:3px dashed var(--acc);outline-offset:6
 .trow{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
 .ttime{font:600 15px 'IBM Plex Mono',monospace;min-width:110px;white-space:nowrap}
 #tpPos{flex:1;min-width:160px;accent-color:var(--acc);height:32px}
-.tchk{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:600;white-space:nowrap}.tchk input{width:18px;height:18px;accent-color:var(--acc)}
+.tchk{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:600;white-space:nowrap}.tchk input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--acc)}.btn:disabled{opacity:.45;cursor:not-allowed}
+#v-stems .tchk,#v-train .tchk,#v-settings .tchk{white-space:normal;align-items:flex-start;line-height:1.4}#v-stems .tchk input,#v-train .tchk input,#v-settings .tchk input{margin-top:1px}#stGate .tchk{font-size:15px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);cursor:pointer}.tchk input{width:18px;height:18px;accent-color:var(--acc)}
 .tmk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .tchips{display:flex;flex-wrap:wrap;gap:6px}.tchips button{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:2px 6px 2px 12px;font:600 14px Figtree,sans-serif;cursor:pointer;min-height:34px;display:inline-flex;gap:6px;align-items:center}
 .tchips button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--paper))}.tchips small{font:600 12px 'IBM Plex Mono',monospace;color:var(--mute)}.tchips i{font-style:normal;color:var(--mute);padding:0 6px;border-radius:50%}
@@ -662,7 +663,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
       <li><b>Your device does the work:</b> it needs a one-time download of about 200 MB (use Wi-Fi). It’s fastest on a laptop in Chrome or Edge. Phones work too, but take longer, and the app must stay open until it finishes.</li>
     </ul>
     <label class="tchk"><input type="checkbox" id="stAgreeBox"> I understand the quality to expect, and I’ll only use the stems for personal, non-commercial practice.</label>
-    <div class="row"><button class="btn pri" id="stAgree" disabled>Agree and continue</button></div>
+    <div class="row"><button class="btn pri" id="stAgree" disabled>Agree and continue</button><span class="hint" id="stAgreeHint" style="margin:0">Tick the box above first.</span></div>
   </div>
 
   <div id="stMain" hidden>
@@ -1704,7 +1705,7 @@ const mb=n=>Math.round(n/1048576)+' MB';
 async function enterStems(){const claude=inClaude();$('#stWhere').hidden=!claude;
   if(claude){$('#stGate').hidden=true;$('#stMain').hidden=true;$('#stWhere').textContent='The stem splitter runs in the installed MSP Musician app (mastersymp.github.io/msp-musician), not in this preview.';return}
   $('#stGate').hidden=stOk();$('#stMain').hidden=!stOk();if(stOk())stRender()}
-$('#stAgreeBox').onchange=e=>$('#stAgree').disabled=!e.target.checked;
+$('#stAgreeBox').onchange=e=>{$('#stAgree').disabled=!e.target.checked;$('#stAgreeHint').hidden=e.target.checked};
 $('#stAgree').onclick=()=>{lsSet('msp-stems-ok',{at:new Date().toISOString()});enterStems()};
 let stGpu=null;async function stRender(){const have=await stHave();if(stGpu==null){try{stGpu=!!(navigator.gpu&&await navigator.gpu.requestAdapter())}catch(e){stGpu=false}}const gpu=stGpu;
   $('#stEng').innerHTML=have?'<b>Ready.</b> The engine is saved on this device and works offline.':'Not downloaded yet. It’s a one-time download, saved for offline use.';
