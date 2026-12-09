@@ -1,4 +1,7 @@
 {
   "suggestEmail": "",
-  "donateUrl": ""
+  "donate": [
+    { "label": "USD", "url": "https://paypal.me/OJSymister" },
+    { "label": "JMD", "url": "https://paypal.me/OSymister" }
+  ]
 }

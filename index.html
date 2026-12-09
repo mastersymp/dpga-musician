@@ -98,7 +98,7 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
     </div>
     <ul id="list"></ul>
     <div id="libnote"></div>
-    <div class="row" style="padding:0 14px 12px;font-size:14px;gap:4px 12px"><button class="linkb" id="bExport">Back up / publish</button><button class="linkb" id="bImport">Restore / import</button><button class="linkb" id="bSuggest" hidden>Request a song</button><button class="linkb" id="bFeedback">Send feedback</button><a class="linkb don" id="bDonate" href="#" target="_blank" rel="noopener" hidden>♥ Support MSP Musician</a><input type="file" id="impFile" accept=".json,application/json" hidden></div>
+    <div class="row" style="padding:0 14px 12px;font-size:14px;gap:4px 12px"><button class="linkb" id="bExport">Back up / publish</button><button class="linkb" id="bImport">Restore / import</button><button class="linkb" id="bSuggest" hidden>Request a song</button><button class="linkb" id="bFeedback">Send feedback</button><span id="bDonate" class="donwrap" hidden></span><input type="file" id="impFile" accept=".json,application/json" hidden></div>
   </aside>
 
 <style>
@@ -125,7 +125,7 @@ select{min-height:40px;border:1px solid var(--line);border-radius:9px;background
 .knote{font-size:14px;color:var(--mute);display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:24px}
 .knote b{color:var(--ink)}
 .tag{font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--acc) 14%,var(--paper));color:var(--ch)}.tag.mine{background:color-mix(in srgb,var(--num) 14%,var(--paper));color:var(--num)}
-.don{color:var(--gold)!important;text-decoration:none}a.btn.don{border-color:var(--gold)}
+.donwrap{display:contents}.don{color:var(--gold)!important;text-decoration:none}a.btn.don{border-color:var(--gold)}
 .linkb{background:none;border:0;color:var(--ch);font-weight:600;cursor:pointer;padding:4px 0;text-decoration:underline}
 </style>
   <section id="stage">
@@ -569,7 +569,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <li><b>Fix a band song:</b> tap <b>Suggest a correction</b> under the toolbar, then <b>Make my copy</b>. Fix it in the editor and save. On your copy, tap <b>Send correction to MSP</b>, say what you changed, and attach the file it saves (on a phone, <b>Share file to email</b> attaches it for you).</li>
 <li><b>Send your own chart:</b> on any chart under My charts, tap <b>Send to MSP</b> the same way.</li>
 <li><b>Feedback:</b> tap <b>Send feedback</b> under the song list (or under the gear), pick Idea, Problem or Other, write it, and send.</li>
-<li><b>Support:</b> MSP Musician is free. If MSP has set up a donation link, a <b>♥ Support MSP Musician</b> link appears under the song list and under the gear.</li>
+<li><b>Support:</b> MSP Musician is free. If you’d like to help, <b>♥ Support (USD)</b> and <b>♥ Support (JMD)</b> links appear under the song list and under the gear; they open MSP’s PayPal page.</li>
 <li><b>For MSP:</b> save the attached file, then <b>Charts → Restore / import</b>. It lands in My charts for you to check; publish it with <b>Back up / publish</b> as usual.</li>
 </ul>
 </section>
@@ -784,7 +784,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 </div>
 </section>
 
-<section><h2>Feedback</h2><p class="hint">Ideas, problems or song requests go to MSP by email.</p><div class="srow"><button class="btn" id="stFb">Send feedback</button><button class="btn" id="stSug">Request a song</button><a class="btn don" id="stDon" href="#" target="_blank" rel="noopener" hidden>♥ Support MSP Musician</a></div><p class="hint" id="stDonTxt" hidden>MSP Musician is free. If it helps you and your band, you can support its upkeep.</p></section>
+<section><h2>Feedback</h2><p class="hint">Ideas, problems or song requests go to MSP by email.</p><div class="srow"><button class="btn" id="stFb">Send feedback</button><button class="btn" id="stSug">Request a song</button><span id="stDon" class="donwrap" hidden></span></div><p class="hint" id="stDonTxt" hidden>MSP Musician is free. If it helps you and your band, you can support its upkeep.</p></section>
 
 <section><h2>Page-turner pedal</h2>
 <label class="tchk"><input type="checkbox" id="auPedal"> My pedal sends Up / Down arrows: use them to move between sections</label>
@@ -1877,9 +1877,12 @@ $('#stAdd').onclick=async()=>{const c=get($('#stChart').value);if(!c||!ST.stems)
    The address lives in contact.json next to index.html: {"suggestEmail":"..."} */
 let SUG_TO=lsGet('msp-contact','');
 const sugPaint=()=>$$('.sugTo').forEach(b=>b.textContent=SUG_TO||'MSP’s email');
-let DON_URL=lsGet('msp-donate','');
-const donPaint=()=>{const ok=/^https:\/\/\S+$/i.test(DON_URL);for(const id of['#bDonate','#stDon']){const a=$(id);a.hidden=!ok;if(ok)a.href=DON_URL}$('#stDonTxt').hidden=!ok};donPaint();
-fetch('contact.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j.donateUrl=='string'){DON_URL=j.donateUrl.trim();lsSet('msp-donate',DON_URL);donPaint()}if(j&&typeof j.suggestEmail=='string'&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(j.suggestEmail.trim())){SUG_TO=j.suggestEmail.trim();lsSet('msp-contact',SUG_TO)}sugPaint()}).catch(()=>sugPaint());
+let DON=lsGet('msp-donate2',[]);
+const donPaint=()=>{const L=(Array.isArray(DON)?DON:[]).filter(d=>d&&/^https:\/\/\S+$/i.test(d.url||''));const ok=L.length>0;
+  $('#bDonate').innerHTML=L.map(d=>`<a class="linkb don" href="${esc(d.url)}" target="_blank" rel="noopener">♥ Support${L.length>1&&d.label?' ('+esc(d.label)+')':' MSP Musician'}</a>`).join('');
+  $('#stDon').innerHTML=L.map(d=>`<a class="btn don" href="${esc(d.url)}" target="_blank" rel="noopener">♥ Support${d.label?' in '+esc(d.label):''}</a>`).join('');
+  $('#bDonate').hidden=$('#stDon').hidden=$('#stDonTxt').hidden=!ok};donPaint();
+fetch('contact.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j){const d=Array.isArray(j.donate)?j.donate:typeof j.donateUrl=='string'&&j.donateUrl.trim()?[{label:'',url:j.donateUrl.trim()}]:[];DON=d;lsSet('msp-donate2',DON);donPaint()}if(j&&typeof j.suggestEmail=='string'&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(j.suggestEmail.trim())){SUG_TO=j.suggestEmail.trim();lsSet('msp-contact',SUG_TO)}sugPaint()}).catch(()=>sugPaint());
 const sugReady=()=>{if(SUG_TO)return true;toast('MSP hasn’t set up the suggestions email yet. Try again later.',4000);return false};
 const mailto=(subj,body)=>{let b=body;if(b.length>1700)b=b.slice(0,1700)+'\n…(cut short; the full chart is in the attached file)';location.href='mailto:'+SUG_TO+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(b)};
 const sgName=()=>lsGet('msp-myname','');
