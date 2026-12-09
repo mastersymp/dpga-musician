@@ -45,6 +45,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 <header class="top">
   <div class="brand" aria-label="MSP Musician"><img class="mlogo" src="brand/msp-logo.png" alt="" width="66" height="42"><span class="mword">MUSICIAN</span></div>
   <span id="status"><i></i><span>Saved on this device</span></span>
+  <button id="gear" class="gear" aria-label="Audio and MIDI settings" title="Audio and MIDI settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 
 <style>
@@ -169,9 +170,9 @@ body.drag #empty,body.drag #paper{outline:3px dashed var(--acc);outline-offset:6
         <div class="trow">
           <label class="btn" tabindex="0">Add tracks<input type="file" id="tpFiles" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac" multiple hidden></label>
           <span style="flex:1"></span>
-          <label class="tdev">Output <select id="tpDev" aria-label="Audio output device"><option value="">System default</option></select></label>
-          <button class="btn" id="tpFind">Find interfaces</button><button class="btn" id="tpTest">Test outputs</button>
+          <button class="btn" id="tpSet">Outputs &amp; MIDI…</button>
         </div>
+        <div class="trow tpatch"><span class="tdev">MIDI patch</span><label class="tdev">Program <input type="number" id="ptPc" min="1" max="128" inputmode="numeric" placeholder="–"></label><label class="tdev">Bank <input type="number" id="ptBank" min="0" max="127" inputmode="numeric" placeholder="–"></label><button class="btn" id="ptSend">Send now</button><span class="hint" id="ptNote" style="margin:0"></span></div>
         <p class="hint" id="tpInfo" style="margin:0"></p>
       </div>
       <div class="knote" id="kNote"></div>
@@ -396,7 +397,11 @@ body.stage #paper{box-shadow:none}
 </main>
 
 <style>
-#v-guide{padding:clamp(16px,3vw,40px) max(4vw,16px) 80px;display:grid;justify-items:center}
+#v-guide,#v-settings{padding:clamp(16px,3vw,40px) max(4vw,16px) 80px;display:grid;justify-items:center}
+.gear{margin-left:4px;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer}.gear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.gear.on{color:var(--ch);border-color:var(--ch)}
+.st .srow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.st .sgrid{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:10px 0}.st .tchk{margin:10px 0;white-space:normal;align-items:flex-start}.st .tchk input{flex:none;margin-top:2px}.st input[type=range]{width:150px;accent-color:var(--acc)}
+.mimap{display:grid;grid-template-columns:minmax(150px,auto) minmax(120px,1fr) auto;gap:6px 12px;align-items:center;margin:8px 0}.mimap .mb{font:600 13px "IBM Plex Mono",monospace;color:var(--ch)}.mimap .mb.none{color:var(--mute);font-weight:400}.mimap .btn{min-height:34px}.mimap .learn{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,var(--paper))}
+.tpatch input{width:70px;min-height:38px;border:1px solid var(--line);border-radius:9px;background:var(--paper);padding:0 8px;font-size:15px}
 .gd{width:100%;max-width:820px;background:var(--paper);border-radius:6px;box-shadow:0 1px 2px #0001,0 12px 40px -12px #0003;padding:clamp(20px,4vw,52px)}
 .gd h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
 .gd .lede{font-size:18px;color:var(--mute);margin:0 0 20px}
@@ -419,7 +424,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <h1>How to use MSP Musician</h1>
 <p class="lede">Chord charts, Nashville numbers, set lists and your own practice tracks for your band. Everything works offline once you’ve opened the app.</p>
 <ul class="gtoc">
-<li><a href="#g-start">Getting started</a></li><li><a href="#g-read">Reading a chart</a></li><li><a href="#g-nav">Getting around</a></li><li><a href="#g-add">Adding songs</a></li><li><a href="#g-band">Band library and My charts</a></li><li><a href="#g-sets">Set lists</a></li><li><a href="#g-tracks">Click and stem tracks</a></li><li><a href="#g-chords">Chord builder</a></li><li><a href="#g-keys">Keyboard and pedals</a></li><li><a href="#g-lead">For the band leader</a></li><li><a href="#g-help">If something’s wrong</a></li>
+<li><a href="#g-start">Getting started</a></li><li><a href="#g-read">Reading a chart</a></li><li><a href="#g-nav">Getting around</a></li><li><a href="#g-add">Adding songs</a></li><li><a href="#g-band">Band library and My charts</a></li><li><a href="#g-sets">Set lists</a></li><li><a href="#g-tracks">Click and stem tracks</a></li><li><a href="#g-chords">Chord builder</a></li><li><a href="#g-audio">Audio &amp; MIDI</a></li><li><a href="#g-keys">Keyboard and pedals</a></li><li><a href="#g-lead">For the band leader</a></li><li><a href="#g-help">If something’s wrong</a></li>
 </ul>
 
 <section id="g-start"><h2>Getting started</h2>
@@ -489,7 +494,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <ul>
 <li><b>Play / Pause</b>, <b>Stop</b> and the timeline control playback. Each track has a volume slider, <b>M</b> (mute) and <b>S</b> (solo).</li>
 <li><b>Markers:</b> play to the start of a section, pick its name and tap <b>Mark here</b>. Tap a marker, or the song’s roadmap button, to jump there. Tick <b>Loop section</b> to repeat the section you’re in.</li>
-<li><b>Outputs:</b> on a laptop in Chrome or Edge, plug in your interface, tap <b>Find interfaces</b>, allow the permission (it only reads the device names), then choose it under <b>Output</b>. With 4 or more outputs, send each track to Out 1–2, Out 3–4, or Out 1, 2, 3 or 4 on its own. <b>Test outputs</b> plays a tone on each output in turn. With 2 outputs, use Left / Right, for example click left and music right.</li>
+<li><b>Outputs:</b> tap the gear at the top right (or <b>Outputs &amp; MIDI…</b> in the Tracks panel). On a laptop in Chrome or Edge, plug in your interface, tap <b>Find interfaces</b>, allow the permission (it only reads the device names), then choose it under <b>Output</b>. Back in the Tracks panel, pick where each track goes. With 4 or more outputs, send each track to Out 1–2, Out 3–4, or Out 1, 2, 3 or 4 on its own. <b>Test outputs</b> plays a tone on each output in turn. With 2 outputs, use Left / Right, for example click left and music right.</li>
 </ul>
 <div class="gtip">Export every stem from the very start of the song so they line up. MP3 or M4A take far less space than WAV. A laptop handles full multitracks; on a phone, stick to a click and a few stems.</div>
 </section>
@@ -502,8 +507,20 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 </ul>
 </section>
 
+<section id="g-audio"><h2>Audio &amp; MIDI</h2>
+<p>Tap the gear at the top right. Everything here is saved on this device only.</p>
+<ul>
+<li><b>Audio output:</b> choose your interface once. Tracks, the built-in click and chord sounds all play through it.</li>
+<li><b>Built-in click:</b> send it to its own output (for example Out 1 to in-ears), and set its volume, sound and accent. <b>Play one bar</b> lets you check it.</li>
+<li><b>New tracks:</b> choose where click files and music go when you add them, so you don’t have to set every song.</li>
+<li><b>MIDI pedals and controllers</b> (Chrome or Edge on Mac, Windows or Android): tap <b>Connect MIDI</b>, then <b>Learn</b> next to an action and press your pedal or pad. You can set next or previous section and song, scrolling, auto-scroll, count-in, click, tracks and transposing.</li>
+<li><b>Patches:</b> in a song’s <b>Tracks</b> panel, enter the keyboard’s program number (and bank if it needs one). With <b>Send each song’s patch</b> ticked, the keyboard changes sound when you open the song.</li>
+<li><b>MIDI clock:</b> sends the tempo to a keyboard, drum machine or delay so it follows the click, and if you like, the tracks.</li>
+</ul>
+</section>
+
 <section id="g-keys"><h2>Keyboard and pedals</h2>
-<p>Bluetooth page-turner pedals work too: set yours to send Page Down / Page Up, or arrow keys.</p>
+<p>Bluetooth page-turner pedals work too: set yours to send Page Down / Page Up, or arrow keys. If it only sends Up / Down, turn on <b>My pedal sends Up / Down arrows</b> under the gear.</p>
 <div class="gkeys">
 <span><kbd>Page Down</kbd> <kbd>Page Up</kbd></span><span>Next / previous section (at the end of a song in a set, the next song)</span>
 <span><kbd>→</kbd> <kbd>←</kbd></span><span>Next / previous song (or the next / previous song in the set)</span>
@@ -529,8 +546,72 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <li><b>A scanned PDF came out messy:</b> fix it in the editor, or copy the text from the website and use <b>Paste</b>.</li>
 <li><b>Chords show as plain text, not coloured:</b> that line has something the app doesn’t read as a chord. Check the spelling in the editor.</li>
 <li><b>Your tracks disappeared:</b> the browser cleared its storage. Add the files again; using the app from the home-screen icon makes this less likely.</li>
-<li><b>No sound from your interface:</b> pick it under <b>Output</b>, run <b>Test outputs</b>, and check the browser is Chrome or Edge.</li>
+<li><b>No sound from your interface:</b> tap the gear, pick it under <b>Output</b>, run <b>Test outputs</b>, and check the browser is Chrome or Edge.</li>
+<li><b>A MIDI pedal does nothing:</b> check the input under the gear (or choose All inputs), watch <b>Last message</b> while you press it, and tap <b>Learn</b> again.</li>
 </ul>
+</section>
+</article>
+</main>
+<main id="v-settings" class="view" hidden>
+<article class="gd st">
+<h1>Audio &amp; MIDI</h1>
+<p class="lede">These settings are for this device only. They don’t change anyone else’s app.</p>
+
+<section><h2>Audio output</h2>
+<div class="srow"><label class="tdev">Output <select id="tpDev" aria-label="Audio output device"><option value="">System default</option></select></label><button class="btn" id="tpFind">Find interfaces</button><button class="btn" id="tpTest">Test outputs</button></div>
+<p class="hint" id="auInfo"></p>
+</section>
+
+<section><h2>Built-in click</h2>
+<div class="sgrid">
+<label class="tdev">Output <select id="auClkOut"></select></label>
+<label class="tdev">Volume <input type="range" id="auClkVol" min="0" max="1.5" step="0.05"></label>
+<label class="tdev">Sound <select id="auClkSnd"><option value="beep">Beep</option><option value="wood">Woodblock</option><option value="stick">Stick</option></select></label>
+<label class="tchk"><input type="checkbox" id="auAcc"> Accent beat 1</label>
+</div>
+<div class="srow"><button class="btn" id="auClkTry">Play one bar</button></div>
+</section>
+
+<section><h2>Chord sounds</h2>
+<p class="hint">The notes you hear when you tap a chord or play the chord builder.</p>
+<div class="sgrid">
+<label class="tdev">Output <select id="auPnOut"></select></label>
+<label class="tdev">Volume <input type="range" id="auPnVol" min="0" max="1.5" step="0.05"></label>
+</div>
+</section>
+
+<section><h2>New tracks</h2>
+<p class="hint">Where tracks go when you add them. Files with click, metronome, cue or guide in the name count as click tracks. You can still change each track afterwards.</p>
+<div class="sgrid">
+<label class="tdev">Click tracks <select id="auNewClk"></select></label>
+<label class="tdev">Everything else <select id="auNewMus"></select></label>
+</div>
+</section>
+
+<section><h2>MIDI</h2>
+<p class="hint" id="miNote"></p>
+<div class="srow"><button class="btn pri" id="miOn">Connect MIDI</button></div>
+<div id="miBox" hidden>
+<div class="sgrid">
+<label class="tdev">Input <select id="miIn"></select></label>
+<label class="tdev">Output <select id="miOut"></select></label>
+<label class="tdev">Channel <select id="miCh"></select></label>
+</div>
+<h3>Pedals and controllers</h3>
+<p class="hint">Tap <b>Learn</b>, then press the pedal, pad, key or button you want to use.</p>
+<div id="miMap" class="mimap"></div>
+<p class="hint">Last message: <span id="miMon">none yet</span></p>
+<h3>Sending</h3>
+<label class="tchk"><input type="checkbox" id="miPc"> Send each song’s patch (program change) when you open it</label>
+<label class="tchk"><input type="checkbox" id="miClk"> Send MIDI clock while the click runs</label>
+<label class="tchk"><input type="checkbox" id="miClkT"> Send MIDI clock while tracks play, at the song’s tempo</label>
+<p class="hint">Set a song’s patch in its <b>Tracks</b> panel. Clock goes to the MIDI output above; set the receiving keyboard, drum machine or pedal to follow external clock.</p>
+</div>
+</section>
+
+<section><h2>Page-turner pedal</h2>
+<label class="tchk"><input type="checkbox" id="auPedal"> My pedal sends Up / Down arrows: use them to move between sections</label>
+<p class="hint">Normally Up / Down transpose. Pedals that send Page Down / Page Up, or Right / Left, work without this.</p>
 </section>
 </article>
 </main>
@@ -678,7 +759,7 @@ keyOpts($('#kSel'));keyOpts($('#fKey'));keyOpts($('#fBand'),true);
 
 /* ---------- views ---------- */
 function go(v){location.hash=v}
-function route(){const h=location.hash.slice(1),v=['builder','sets','guide'].includes(h)?h:'charts';$('#v-charts').hidden=v!='charts';$('#v-builder').hidden=v!='builder';$('#v-sets').hidden=v!='sets';$('#v-guide').hidden=v!='guide';$('#toTop').hidden=true;if(v=='guide'){lsSet('dpga-guide-seen',1);$('#hello').hidden=true}if(typeof asStop=='function'&&v!='charts')asStop();$$('.tabbar button').forEach(b=>{b.classList.toggle('on',b.dataset.v==v);b.setAttribute('aria-current',b.dataset.v==v?'page':'false')});scrollTo(0,0);if(v=='builder')renderBuilder();if(v=='sets')enterSets()}
+function route(){const h=location.hash.slice(1),v=['builder','sets','guide','settings'].includes(h)?h:'charts';$('#v-charts').hidden=v!='charts';$('#v-builder').hidden=v!='builder';$('#v-sets').hidden=v!='sets';$('#v-guide').hidden=v!='guide';$('#v-settings').hidden=v!='settings';$('#gear').classList.toggle('on',v=='settings');$('#toTop').hidden=true;if(v=='guide'){lsSet('dpga-guide-seen',1);$('#hello').hidden=true}if(typeof asStop=='function'&&v!='charts')asStop();$$('.tabbar button').forEach(b=>{b.classList.toggle('on',b.dataset.v==v);b.setAttribute('aria-current',b.dataset.v==v?'page':'false')});scrollTo(0,0);if(v=='builder')renderBuilder();if(v=='sets')enterSets();if(v=='settings'&&typeof enterSettings=='function')enterSettings()}
 $$('.tabbar button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 addEventListener('hashchange',route);
 
@@ -700,7 +781,7 @@ $('#list').onclick=e=>{const b=e.target.closest('[data-id]');if(b){PS=null;openC
 
 /* ---------- chart view ---------- */
 function openChart(id){const c=get(id);if(!c){showEmpty();return}if(S.cur!=id&&typeof stopClk=='function'){stopClk(true);M.taps=[]}S.cur=id;S.show=prefKey(c);saveView();if(typeof songTempo=='function')songTempo();
-  $('#editor').hidden=true;$('#empty').hidden=true;$('#viewer').hidden=false;renderViewer();renderList();if(typeof trkSong=='function')trkSong()}
+  $('#editor').hidden=true;$('#empty').hidden=true;$('#viewer').hidden=false;renderViewer();renderList();if(typeof trkSong=='function')trkSong();if(typeof midiSong=='function')midiSong()}
 function showEmpty(){S.cur=null;$('#viewer').hidden=true;$('#editor').hidden=true;$('#empty').hidden=false;renderList()}
 function numQ(q){return q.replace(/^(min|mi|m(?!aj)|-)/,S.minus)}
 function tokOut(tok,key,show,num){const p=parseTok(tok);if(!p)return{t:tok,h:esc(tok)};
@@ -781,6 +862,7 @@ addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')||e.c
   if($('#viewer').hidden||$('#v-charts').hidden)return;const k=e.key;
   if(k=='ArrowRight'||k=='ArrowLeft'){songStep(k=='ArrowRight'?1:-1);e.preventDefault()}
   else if(k=='PageDown'||k=='PageUp'){secStep(k=='PageDown'?1:-1);e.preventDefault()}
+  else if(AU.pedal&&(k=='ArrowUp'||k=='ArrowDown')){secStep(k=='ArrowDown'?1:-1);e.preventDefault()}
   else if(k=='ArrowUp'){shift(1);e.preventDefault()}else if(k=='ArrowDown'){shift(-1);e.preventDefault()}
   else if(k=='Home'){scrollTo({top:0});e.preventDefault()}
   else if(k=='a'||k=='A'){asToggle();e.preventDefault()}});
@@ -953,8 +1035,8 @@ $('#piano').onclick=e=>{const k=e.target.closest('[data-m]');if(!k)return;const 
 $('#bClear').onclick=()=>{B.sel.clear();renderBuilder()};
 $('#bPlay').onclick=()=>play(B.mode=='name'?(chordData()?.mids||[]):[...B.sel]);
 $('#bBack').onclick=()=>{fromChart=false;go('charts')};
-let ac;function play(mids){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const t0=ac.currentTime+.02;
-  [...mids].sort((a,b)=>a-b).forEach((m,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=t0+i*.045;o.type='triangle';o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+2.05)})}catch(e){}}
+let ac;function play(mids){try{ac=tctx();ac.resume();const t0=ac.currentTime+.02;
+  [...mids].sort((a,b)=>a-b).forEach((m,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=t0+i*.045;o.type='triangle';o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+2);o.connect(g).connect(TP.bus.piano);o.start(t);o.stop(t+2.05)})}catch(e){}}
 
 /* ---------- set lists ---------- */
 const LSS='dpga-sets-v1';let localSets=lsGet(LSS,[]).map(x=>x.src=='band'&&x.edited?{...x,origin:x.id,id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),src:'mine'}:x.src=='band'?x:{...x,src:'mine'}),sharedSets=null,SE=null,seT=null,seQ=Promise.resolve(),PS=null;
@@ -1030,13 +1112,14 @@ function songTempo(){if(M.on)return;const c=get(S.cur);M.bpm=Math.min(240,Math.m
 function renderClk(){$('#tBpm').textContent=M.bpm;$('#bClick').textContent='♩ '+M.bpm;
   if($('#beats').children.length!=M.beats)$('#beats').innerHTML=Array.from({length:M.beats},(_,i)=>`<i class="${i==0?'acc':''}"></i>`).join('');
   $('#tRun').textContent=M.on&&M.stop==null?'Stop click':'Start click';const c=get(S.cur);$('#tSave').hidden=!c||isBand(c)||String(M.bpm)==String(parseInt(c.bpm)||'')}
-function blip(t,acc){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=acc?1650:1050;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.45,t+.002);g.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.07)}
+function blip(t,acc){clickSound(t,acc&&AU.acc,AU.snd)}
 function flash(b){$$('#beats i').forEach((d,i)=>d.classList.toggle('on',i==b))}
-function tick(){while(M.on&&M.next<ac.currentTime+.12){if(M.stop!=null&&M.count>=M.stop){M.on=false;setTimeout(()=>stopClk(),Math.max(0,(M.next-ac.currentTime)*1000));break}
-  blip(M.next,M.beat==0);const b=M.beat;setTimeout(()=>flash(b),Math.max(0,(M.next-ac.currentTime)*1000));M.next+=60/M.bpm;M.beat=(M.beat+1)%M.beats;M.count++}}
-function startClk(countIn){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){toast('Sound isn’t available here');return}
-  stopClk(true);M.on=true;M.beat=0;M.count=0;M.stop=countIn?M.beats:null;M.next=ac.currentTime+.08;M.timer=setInterval(tick,25);tick();renderClk()}
-function stopClk(quiet){M.on=false;clearInterval(M.timer);M.timer=null;flash(-1);if(!quiet)renderClk()}
+const lagMs=t=>Math.max(0,(t-ac.currentTime+(ac.outputLatency||ac.baseLatency||0))*1000);
+function tick(){if(CK.src=='click')CK.bpm=M.bpm;while(M.on&&M.next<ac.currentTime+.12){if(M.stop!=null&&M.count>=M.stop){M.on=false;setTimeout(()=>stopClk(),lagMs(M.next));break}
+  blip(M.next,M.beat==0);const b=M.beat;setTimeout(()=>flash(b),lagMs(M.next));M.next+=60/M.bpm;M.beat=(M.beat+1)%M.beats;M.count++}}
+function startClk(countIn){try{ac=tctx();ac.resume()}catch(e){toast('Sound isn’t available here');return}
+  stopClk(true);M.on=true;M.beat=0;M.count=0;M.stop=countIn?M.beats:null;M.next=ac.currentTime+.08;M.timer=setInterval(tick,25);if(AU.clk)ckStart(M.bpm,'click',M.next);tick();renderClk()}
+function stopClk(quiet){M.on=false;clearInterval(M.timer);M.timer=null;flash(-1);ckStop('click');if(!quiet)renderClk()}
 $('#bClick').onclick=()=>{const p=$('#clk');p.hidden=!p.hidden;if(p.hidden)stopClk();else songTempo()};
 $('#tUp').onclick=()=>{M.bpm=Math.min(240,M.bpm+1);renderClk()};$('#tDn').onclick=()=>{M.bpm=Math.max(30,M.bpm-1);renderClk()};
 $('#tTap').onclick=()=>{const n=performance.now();M.taps=M.taps.filter(t=>n-t<2500);M.taps.push(n);if(M.taps.length>1){const d=(M.taps.at(-1)-M.taps[0])/(M.taps.length-1);M.bpm=Math.round(Math.min(240,Math.max(30,60000/d)))}renderClk()};
@@ -1123,7 +1206,7 @@ $('#asGo').onclick=asToggle;
 $('#asUp').onclick=()=>{AS.sp=Math.min(150,AS.sp+5);$('#asSp').textContent=AS.sp;asSave()};$('#asDn').onclick=()=>{AS.sp=Math.max(5,AS.sp-5);$('#asSp').textContent=AS.sp;asSave()};
 
 /* ---------- tracks: click and stems, kept on this device only ---------- */
-const TP={ctx:null,key:null,tracks:[],marks:[],playing:false,startAt:0,offset:0,dur:0,loop:null,raf:0,chs:2,merger:null,srcs:[],gen:0,dev:lsGet('dpga-audio-dev',{id:'',label:''})};
+const TP={ctx:null,key:null,tracks:[],marks:[],playing:false,startAt:0,offset:0,dur:0,loop:null,raf:0,chs:2,merger:null,srcs:[],gen:0,dev:lsGet('dpga-audio-dev',{id:'',label:''}),bus:{}};
 const hasIDB=(()=>{try{return !!window.indexedDB}catch(e){return false}})();
 let idbP=null;
 function adb(){return idbP||(idbP=new Promise((ok,no)=>{const r=indexedDB.open('dpga-audio',1);r.onupgradeneeded=()=>{const d=r.result;const t=d.createObjectStore('tracks',{keyPath:'id'});t.createIndex('song','song');d.createObjectStore('meta',{keyPath:'song'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}))}
@@ -1136,9 +1219,9 @@ const mGet=song=>idbReq('meta','readonly',o=>o.get(song));
 const mPut=v=>idbReq('meta','readwrite',o=>o.put(v));
 const fmtT=x=>{x=Math.max(0,x||0);return Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0')};
 const songKey=()=>{const c=get(S.cur);return c?(c.origin||c.id):null};
-function tctx(){if(TP.ctx)return TP.ctx;const C=window.AudioContext||window.webkitAudioContext;TP.ctx=new C({latencyHint:'playback'});setupOut();return TP.ctx}
+function tctx(){if(TP.ctx)return TP.ctx;const C=window.AudioContext||window.webkitAudioContext;TP.ctx=new C({latencyHint:'balanced'});setupOut();setTimeout(restoreDev,0);return TP.ctx}
 function setupOut(){const d=TP.ctx.destination,n=d.maxChannelCount>=4?4:2;try{d.channelCount=n;d.channelCountMode='explicit';d.channelInterpretation='discrete'}catch(e){}
-  TP.chs=n;try{TP.merger&&TP.merger.disconnect()}catch(e){}TP.merger=TP.ctx.createChannelMerger(n);TP.merger.connect(d)}
+  TP.chs=n;try{TP.merger&&TP.merger.disconnect()}catch(e){}TP.merger=TP.ctx.createChannelMerger(n);TP.merger.connect(d);buses()}
 const OUTS=()=>TP.chs>=4?[['1-2','Out 1–2'],['3-4','Out 3–4'],['1','Out 1'],['2','Out 2'],['3','Out 3'],['4','Out 4']]:[['1-2','Stereo'],['1','Left only'],['2','Right only']];
 const validOut=o=>OUTS().some(x=>x[0]==o)?o:'1-2';
 function effGain(t){const solo=TP.tracks.some(x=>x.solo);return t.mute||solo&&!t.solo?0:t.vol}
@@ -1155,7 +1238,7 @@ function tpStart(at){const ctx=tctx();stopSrcs();if(!TP.tracks.some(t=>t.buf)){t
     if(at<t.buf.duration||L)s.start(when,L&&at>=L.b?L.a:Math.min(at,t.buf.duration-.001));TP.srcs.push(s)}
   TP.startAt=when-(L&&at>=L.b?L.a:at);TP.playing=true;
   const longest=TP.srcs.reduce((a,s)=>!a||s.buffer.duration>a.buffer.duration?s:a,null);
-  if(longest&&!L)longest.onended=()=>{if(gen!=TP.gen)return;TP.playing=false;TP.offset=0;stopSrcs();tpUI()};
+  if(longest&&!L)longest.onended=()=>{if(gen!=TP.gen)return;TP.playing=false;TP.offset=0;stopSrcs();if(typeof ckStop=='function')ckStop('tracks');tpUI()};
   cancelAnimationFrame(TP.raf);const tick=()=>{if(!TP.playing)return;tpUI(true);TP.raf=requestAnimationFrame(tick)};tick();tpUI()}
 function tpPause(){if(!TP.playing)return;TP.offset=loopPos(curPos());TP.gen++;stopSrcs();TP.playing=false;tpUI()}
 function tpSeek(x){x=Math.max(0,Math.min(x,TP.dur));if(TP.playing)tpStart(x);else{TP.offset=x;tpUI()}}
@@ -1173,7 +1256,7 @@ function renderTracks(){const o=OUTS();
   $('#tpMarks').innerHTML=TP.marks.map((m,i)=>`<button data-i="${i}" title="Jump to ${esc(m.name)}">${esc(m.name)} <small>${fmtT(m.t)}</small><i data-x="${i}" aria-label="Remove marker ${esc(m.name)}">✕</i></button>`).join('')||'<span class="hint" style="margin:0">Markers let you jump to and loop sections. Play to a spot, pick a name, then Mark here.</span>';
   tpInfo();tpUI()}
 function tpInfo(){const bytes=TP.tracks.reduce((a,t)=>a+(t.buf?t.buf.length*t.buf.numberOfChannels*4:0),0),mb=Math.round(bytes/1048576);
-  let h=TP.chs>=4?`Your output has 4 or more channels, so tracks can go to Out 1–4.`:`This output has 2 channels: use Left / Right to split click and music${'setSinkId' in (window.AudioContext||function(){}).prototype?', or pick your interface above':' (choose your interface in the system sound settings)'}.`;
+  let h=TP.chs>=4?`Your output has 4 or more channels, so tracks can go to Out 1–4.`:`This output has 2 channels: use Left / Right to split click and music${'setSinkId' in (window.AudioContext||function(){}).prototype?', or pick your interface under Outputs & MIDI':' (choose your interface in the system sound settings)'}.`;
   if(mb>600)h+=` These tracks use about ${mb} MB of memory while loaded, which may be too much for a phone.`;
   $('#tpInfo').textContent=h}
 async function trkSong(){const k=songKey();if(k==TP.key)return;if(TP.playing)tpPause();TP.gen++;stopSrcs();TP.key=k;TP.tracks=[];TP.marks=[];TP.offset=0;TP.dur=0;TP.loop=null;$('#tpLoop').checked=false;
@@ -1202,7 +1285,7 @@ $('#tpMarks').onclick=e=>{const x=e.target.closest('[data-x]');if(x){e.stopPropa
 $('#tpFiles').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length||!TP.key)return;if(TP.playing)tpPause();
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(x){}
   let o=TP.tracks.length;for(const f of fs){const name=f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim().slice(0,60);const isClick=/click|metro|cue|guide/i.test(name);
-    const t={id:newId(),song:TP.key,name,blob:f,vol:1,out:isClick&&TP.chs>=4?'3-4':isClick?'1':TP.chs>=4?'1-2':'2',mute:false,solo:false,order:o++};
+    const t={id:newId(),song:TP.key,name,blob:f,vol:1,out:isClick?(AU.newClk!='auto'?AU.newClk:TP.chs>=4?'3-4':'1'):(AU.newMus!='auto'?AU.newMus:TP.chs>=4?'1-2':'2'),mute:false,solo:false,order:o++};
     if(TP.chs<4&&!isClick)t.out='2';
     try{await tPut({...t})}catch(x){toast(x&&x.name=='QuotaExceededError'?'This device is out of space for audio.':'Couldn’t save '+f.name);continue}TP.tracks.push({...t,buf:null})}
   renderTracks();const ctx=tctx();await Promise.all(TP.tracks.filter(t=>!t.buf&&!t.err).map(async t=>{try{t.buf=await ctx.decodeAudioData(await t.blob.arrayBuffer())}catch(x){t.err='Couldn’t read this file'}}));
@@ -1218,7 +1301,7 @@ async function listOutputs(){const sel=$('#tpDev');if(!navigator.mediaDevices||!
   sel.innerHTML='<option value="">System default</option>'+ds.map(d=>`<option value="${esc(d.deviceId)}"${d.deviceId==TP.dev.id||d.label&&d.label==TP.dev.label?' selected':''}>${esc(d.label||'Audio output')}</option>`).join('');return ds}
 async function useDevice(id,label,quiet){const ctx=tctx();if(!('setSinkId' in ctx)){toast('This browser can’t pick an output. Choose your interface in the system sound settings.',6000);return false}
   const p=loopPos(curPos()),was=TP.playing;if(was)tpPause();try{await ctx.setSinkId(id||'')}catch(e){toast('Couldn’t switch to that output');return false}
-  setupOut();TP.dev={id,label};lsSet('dpga-audio-dev',TP.dev);renderTracks();if(was)tpStart(p);if(!quiet)toast((label||'System default')+': '+TP.chs+' channels available');return true}
+  setupOut();TP.dev={id,label};lsSet('dpga-audio-dev',TP.dev);renderTracks();renderSet();if(was)tpStart(p);if(!quiet)toast((label||'System default')+': '+TP.chs+' channels available');return true}
 $('#tpFind').onclick=async()=>{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('This browser can’t list audio interfaces. Use the system sound settings.',6000);return}
   try{const st=await navigator.mediaDevices.getUserMedia({audio:true});st.getTracks().forEach(t=>t.stop())}catch(e){toast('Allow the permission so the app can see your interface names (nothing is recorded).',6000)}
   const ds=await listOutputs();toast(ds&&ds.length?'Pick your interface under Output':'No other outputs found. Is the interface plugged in?')};
@@ -1227,8 +1310,100 @@ $('#tpTest').onclick=async()=>{const ctx=tctx();ctx.resume();const n=TP.chs;for(
   o.frequency.value=440+k*110;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.25,t+.02);g.gain.setValueAtTime(.25,t+.5);g.gain.linearRampToValueAtTime(0,t+.6);
   m.channelCount=1;m.channelCountMode='explicit';o.connect(g).connect(m);m.connect(TP.merger,0,k);o.start(t);o.stop(t+.65);setTimeout(()=>toast('Tone on Out '+(k+1)+' of '+n,900),(t-ctx.currentTime)*1000)}};
 addEventListener('keydown',e=>{if(e.code=='Space'&&!$('#trk').hidden&&!$('#viewer').hidden&&!e.target.closest('input,textarea,select,button')){e.preventDefault();TP.playing?tpPause():tpStart(TP.offset)}});
-if(hasIDB&&navigator.mediaDevices&&navigator.mediaDevices.addEventListener)navigator.mediaDevices.addEventListener('devicechange',()=>{if(!$('#trk').hidden)listOutputs()});
+if(hasIDB&&navigator.mediaDevices&&navigator.mediaDevices.addEventListener)navigator.mediaDevices.addEventListener('devicechange',()=>{if(!$('#v-settings').hidden)listOutputs()});
 let devTried=false;async function restoreDev(){if(devTried)return;devTried=true;try{const ds=await listOutputs();const d=TP.dev.id&&ds&&ds.find(x=>x.deviceId==TP.dev.id||x.label&&x.label==TP.dev.label);if(d)await useDevice(d.deviceId,d.label,true)}catch(e){}}
+
+
+/* ---------- audio & MIDI settings (this device only) ---------- */
+var MIREADY=false;
+const AU=Object.assign({clkOut:'1-2',clkVol:.9,snd:'beep',acc:true,pnOut:'1-2',pnVol:1,newClk:'auto',newMus:'auto',midi:false,miIn:'',miOut:'',miOutName:'',ch:1,pc:true,clk:true,clkT:false,map:{},pedal:false},lsGet('msp-audio',{}));
+const auSave=()=>lsSet('msp-audio',AU);
+function buses(){const ctx=TP.ctx;if(!ctx)return;for(const[n,o,v]of[['click',AU.clkOut,AU.clkVol],['piano',AU.pnOut,AU.pnVol]]){const old=TP.bus[n];if(old)try{old.disconnect()}catch(e){}const g=ctx.createGain();g.gain.value=v;routeTo(g,o);TP.bus[n]=g}}
+let noiseBuf=null;
+function clickSound(t,acc,snd){const ctx=TP.ctx,out=TP.bus.click,g=ctx.createGain();g.connect(out);
+  if(snd=='stick'){if(!noiseBuf){noiseBuf=ctx.createBuffer(1,ctx.sampleRate*.08,ctx.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+    const n=ctx.createBufferSource(),f=ctx.createBiquadFilter();n.buffer=noiseBuf;f.type='bandpass';f.frequency.value=acc?3800:2600;f.Q.value=1.4;n.connect(f).connect(g);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(acc?1.2:.8,t+.001);g.gain.exponentialRampToValueAtTime(.001,t+.05);n.start(t);n.stop(t+.07);return}
+  const o=ctx.createOscillator();o.connect(g);
+  if(snd=='wood'){o.type='sine';o.frequency.setValueAtTime(acc?1900:1300,t);o.frequency.exponentialRampToValueAtTime(acc?1500:1000,t+.03);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.7,t+.001);g.gain.exponentialRampToValueAtTime(.001,t+.045)}
+  else{o.frequency.value=acc?1650:1050;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.45,t+.002);g.gain.exponentialRampToValueAtTime(.001,t+.06)}
+  o.start(t);o.stop(t+.08)}
+const outOpts=(sel,cur,extra)=>{const o=OUTS();$(sel).innerHTML=(extra||[]).concat(o).map(([v,l])=>`<option value="${v}"${v==(extra&&extra.some(x=>x[0]==cur)?cur:validOut(cur))?' selected':''}>${l}</option>`).join('')};
+function renderSet(){if($('#v-settings').hidden)return;const two=TP.chs<4,auto=[['auto','Automatic']];
+  outOpts('#auClkOut',AU.clkOut);outOpts('#auPnOut',AU.pnOut);outOpts('#auNewClk',AU.newClk,auto);outOpts('#auNewMus',AU.newMus,auto);
+  $('#auClkVol').value=AU.clkVol;$('#auPnVol').value=AU.pnVol;$('#auClkSnd').value=AU.snd;$('#auAcc').checked=AU.acc;$('#auPedal').checked=AU.pedal;
+  const sink='setSinkId' in (window.AudioContext||function(){}).prototype;
+  $('#auInfo').textContent=(TP.dev.label?TP.dev.label+': ':'System default: ')+(two?'2 outputs (Left / Right).':TP.chs+' outputs.')+(sink?' Plug in your interface, tap Find interfaces, then choose it.':' This browser can’t choose an interface: pick it in your computer’s sound settings, or use Chrome or Edge.');
+  renderMidi()}
+function enterSettings(){if(!MIREADY)return;tctx();renderSet();listOutputs()}
+$('#gear').onclick=()=>go($('#v-settings').hidden?'settings':'charts');
+$('#tpSet').onclick=()=>go('settings');
+const setAU=(k,v,rb)=>{AU[k]=v;auSave();if(rb)buses()};
+$('#auClkOut').onchange=e=>setAU('clkOut',e.target.value,1);$('#auPnOut').onchange=e=>setAU('pnOut',e.target.value,1);
+$('#auNewClk').onchange=e=>setAU('newClk',e.target.value);$('#auNewMus').onchange=e=>setAU('newMus',e.target.value);
+$('#auClkVol').oninput=e=>{AU.clkVol=+e.target.value;if(TP.bus.click)TP.bus.click.gain.value=AU.clkVol;auSave()};
+$('#auPnVol').oninput=e=>{AU.pnVol=+e.target.value;if(TP.bus.piano)TP.bus.piano.gain.value=AU.pnVol;auSave()};
+$('#auClkSnd').onchange=e=>setAU('snd',e.target.value);$('#auAcc').onchange=e=>setAU('acc',e.target.checked);$('#auPedal').onchange=e=>setAU('pedal',e.target.checked);
+$('#auClkTry').onclick=()=>{const ctx=tctx();ctx.resume();const t0=ctx.currentTime+.08,sp=60/(M.bpm||72);for(let i=0;i<(M.beats||4);i++)clickSound(t0+i*sp,i==0&&AU.acc,AU.snd)};
+
+/* MIDI */
+const MI={acc:null,out:null,learn:null,last:{}};
+const ACTS=[['secNext','Next section'],['secPrev','Previous section'],['songNext','Next song'],['songPrev','Previous song'],['pgDn','Scroll down'],['pgUp','Scroll up'],['auto','Auto-scroll on / off'],['count','Count in'],['click','Click on / off'],['tracks','Tracks play / pause'],['keyUp','Transpose up'],['keyDn','Transpose down']];
+const onChart=()=>!$('#v-charts').hidden&&!$('#viewer').hidden;
+function runAct(a){if(a=='count'){startClk(true);return}if(a=='click'){M.on&&M.stop==null?stopClk():startClk(false);return}
+  if(a=='tracks'){TP.playing?tpPause():tpStart(TP.offset);return}
+  if(!onChart())return;
+  if(a=='secNext'||a=='secPrev')secStep(a=='secNext'?1:-1);else if(a=='songNext'||a=='songPrev')songStep(a=='songNext'?1:-1);
+  else if(a=='pgDn'||a=='pgUp')scrollBy({top:(a=='pgDn'?1:-1)*innerHeight*.6,behavior:'smooth'});else if(a=='auto')asToggle();else if(a=='keyUp')shift(1);else if(a=='keyDn')shift(-1)}
+const NN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const mDesc=m=>!m?'':(m.t=='n'?'Note '+NN[m.n%12]+(Math.floor(m.n/12)-1):m.t=='c'?'CC '+m.n:'Program '+(m.n+1))+' · ch '+(m.ch+1);
+function onMidi(e){const d=e.data;if(!d||d.length<2)return;const st=d[0];if(st>=0xF0)return;const hi=st&0xF0,ch=st&15;let m=null;
+  if(hi==0x90&&d[2]>0)m={t:'n',ch,n:d[1]};
+  else if(hi==0xB0){const k=ch+':'+d[1],was=MI.last[k]??0;MI.last[k]=d[2];if(d[2]>=64&&was<64)m={t:'c',ch,n:d[1]}}
+  else if(hi==0xC0)m={t:'p',ch,n:d[1]};
+  if(!m)return;const mon=$('#miMon');if(mon)mon.textContent=mDesc(m);
+  if(MI.learn){for(const k in AU.map)if(same(AU.map[k],m))delete AU.map[k];AU.map[MI.learn]=m;toast(ACTS.find(x=>x[0]==MI.learn)[1]+': '+mDesc(m),1800);MI.learn=null;auSave();renderMidi();return}
+  for(const k in AU.map)if(same(AU.map[k],m)){runAct(k);break}}
+const same=(a,b)=>a&&b&&a.t==b.t&&a.ch==b.ch&&a.n==b.n;
+function midiBind(){if(!MI.acc)return;for(const i of MI.acc.inputs.values())i.onmidimessage=!AU.miIn||AU.miIn==i.id?onMidi:null;
+  let o=null;if(AU.miOut){o=MI.acc.outputs.get(AU.miOut);if(!o)for(const x of MI.acc.outputs.values())if(x.name==AU.miOutName){o=x;AU.miOut=x.id;break}}MI.out=o}
+async function midiInit(quiet){if(!navigator.requestMIDIAccess){if(!quiet)toast('This browser doesn’t support MIDI. Use Chrome or Edge.',5000);return}
+  try{MI.acc=await navigator.requestMIDIAccess({sysex:false});MI.acc.onstatechange=()=>{midiBind();renderMidi()};AU.midi=true;auSave();midiBind();renderMidi();if(!quiet)toast('MIDI connected')}
+  catch(e){if(!quiet)toast('MIDI wasn’t allowed. Check the browser’s site permissions.',5000)}}
+function renderMidi(){const box=$('#miBox');if(!box)return;const ok=!!navigator.requestMIDIAccess;
+  $('#miNote').textContent=!ok?'MIDI works in Chrome and Edge on Mac, Windows and Android. Safari (iPhone, iPad, Mac) can’t use MIDI.':MI.acc?'Connected. Plug in a MIDI device at any time; it shows up here.':'Use a MIDI pedal or controller to turn pages and start the click, and send patches and tempo to your keyboard or drum machine.';
+  $('#miOn').hidden=!ok||!!MI.acc;box.hidden=!MI.acc;if(!MI.acc)return;
+  const ins=[...MI.acc.inputs.values()],outs=[...MI.acc.outputs.values()];
+  $('#miIn').innerHTML='<option value="">All inputs</option>'+ins.map(i=>`<option value="${esc(i.id)}"${i.id==AU.miIn?' selected':''}>${esc(i.name||'MIDI input')}</option>`).join('');
+  $('#miOut').innerHTML='<option value="">None</option>'+outs.map(o=>`<option value="${esc(o.id)}"${MI.out&&o.id==MI.out.id?' selected':''}>${esc(o.name||'MIDI output')}</option>`).join('');
+  $('#miCh').innerHTML=Array.from({length:16},(_,i)=>`<option value="${i+1}"${i+1==AU.ch?' selected':''}>${i+1}</option>`).join('');
+  $('#miPc').checked=AU.pc;$('#miClk').checked=AU.clk;$('#miClkT').checked=AU.clkT;
+  $('#miMap').innerHTML=ACTS.map(([k,l])=>`<span>${l}</span><span class="mb${AU.map[k]?'':' none'}">${AU.map[k]?esc(mDesc(AU.map[k])):'not set'}</span><span class="row"><button class="btn${MI.learn==k?' learn':''}" data-l="${k}">${MI.learn==k?'Press it now…':'Learn'}</button>${AU.map[k]?`<button class="ib" data-x="${k}" aria-label="Clear ${l}">✕</button>`:''}</span>`).join('')}
+$('#miOn').onclick=()=>midiInit(false);
+$('#miIn').onchange=e=>{AU.miIn=e.target.value;auSave();midiBind()};
+$('#miOut').onchange=e=>{AU.miOut=e.target.value;const o=MI.acc&&MI.acc.outputs.get(AU.miOut);AU.miOutName=o?o.name:'';auSave();midiBind()};
+$('#miCh').onchange=e=>{AU.ch=+e.target.value;auSave()};
+$('#miPc').onchange=e=>setAU('pc',e.target.checked);$('#miClk').onchange=e=>{setAU('clk',e.target.checked);if(!AU.clk)ckStop('click')};$('#miClkT').onchange=e=>{setAU('clkT',e.target.checked);if(!AU.clkT)ckStop('tracks')};
+$('#miMap').onclick=e=>{const l=e.target.closest('[data-l]'),x=e.target.closest('[data-x]');if(l){MI.learn=MI.learn==l.dataset.l?null:l.dataset.l;renderMidi()}if(x){delete AU.map[x.dataset.x];auSave();renderMidi()}};
+addEventListener('keydown',e=>{if(e.key=='Escape'&&MI.learn){MI.learn=null;renderMidi()}});
+const mTs=t=>{const c=TP.ctx;return performance.now()+Math.max(0,(t-c.currentTime+(c.outputLatency||c.baseLatency||0))*1000)};
+function mSend(b,t){if(!MI.out)return;try{MI.out.send(b,t==null?undefined:mTs(t))}catch(e){}}
+/* clock: 24 pulses per beat */
+const CK={on:false,src:null,bpm:120,next:0,timer:0};
+function ckStart(bpm,src,at){if(!MI.out)return;if(CK.on){if(src=='click'){CK.src=src;CK.bpm=bpm}return}const c=tctx();CK.on=true;CK.src=src;CK.bpm=bpm;CK.next=at??c.currentTime+.06;mSend([0xFA],CK.next);CK.timer=setInterval(ckTick,20);ckTick()}
+function ckTick(){const c=TP.ctx;while(CK.on&&CK.next<c.currentTime+.1){mSend([0xF8],CK.next);CK.next+=60/CK.bpm/24}}
+function ckStop(src){if(!CK.on||src&&CK.src!=src)return;CK.on=false;clearInterval(CK.timer);mSend([0xFC]);if(src=='click'&&AU.clkT&&TP.playing)ckStart(M.bpm,'tracks')}
+{const s0=tpStart,p0=tpPause;tpStart=function(at){s0(at);if(TP.playing&&AU.clkT)ckStart(M.bpm,'tracks')};tpPause=function(){p0();ckStop('tracks')}}
+/* per-song patch, kept on this device */
+const PT=lsGet('msp-patches',{});
+const patch=()=>PT[songKey()]||null;
+function sendPatch(p){if(!MI.out||!p||p.pc==null)return false;const ch=(AU.ch-1)&15;if(p.bank!=null){mSend([0xB0|ch,0,p.bank]);mSend([0xB0|ch,32,0])}mSend([0xC0|ch,(p.pc-1)&127]);return true}
+function midiSong(){if(!MIREADY)return;const p=patch();$('#ptPc').value=p&&p.pc!=null?p.pc:'';$('#ptBank').value=p&&p.bank!=null?p.bank:'';ptNote();if(AU.pc)sendPatch(p)}
+function ptNote(){$('#ptNote').textContent=!navigator.requestMIDIAccess?'Needs Chrome or Edge':!MI.out?'Choose a MIDI output under Outputs & MIDI':'Sent on channel '+AU.ch+(AU.pc?' when you open this song':'')}
+const ptIn=()=>{const k=songKey();if(!k)return;const pc=parseInt($('#ptPc').value),b=parseInt($('#ptBank').value);if(pc>=1&&pc<=128)PT[k]={pc,bank:b>=0&&b<=127?b:null};else delete PT[k];lsSet('msp-patches',PT)};
+$('#ptPc').onchange=ptIn;$('#ptBank').onchange=ptIn;
+$('#ptSend').onclick=()=>{ptIn();const p=patch();if(!p){toast('Enter a program number first');return}if(sendPatch(p))toast('Sent program '+p.pc+(p.bank!=null?' (bank '+p.bank+')':'')+' on channel '+AU.ch);else toast('Choose a MIDI output under Outputs & MIDI first',3000)};
+MIREADY=true;midiSong();if(!$('#v-settings').hidden)enterSettings();if(AU.midi)midiInit(true);
 
 /* ---------- sample ---------- */
 const SAMPLE={title:'Amazing Grace',artist:'John Newton (public domain)',key:7,bpm:'72',time:'3/4',sample:true,text:`Verse 1
