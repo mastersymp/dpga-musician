@@ -196,7 +196,7 @@ body.drag #empty,body.drag #paper{outline:3px dashed var(--acc);outline-offset:6
 <style>
 #paper{background:var(--paper);border-radius:6px;box-shadow:0 1px 2px #0001,0 12px 40px -12px #0003;padding:clamp(18px,4vw,48px) clamp(16px,4vw,56px);margin-top:12px}
 #paper,.pchart{position:relative}
-.plogo{display:none;position:absolute;top:0;right:0;gap:7px}.plogo .mlogo{width:70px;height:auto;display:block}.plogo .vbar{margin:4px 0}.plogo .aw{gap:3px}.plogo .aw b{font-size:12px;letter-spacing:3.5px;margin-right:-3.5px;color:#3f6f00}.plogo .aw span{font-size:5.5px;letter-spacing:.9px;color:#666}
+.plogo{display:none;position:absolute;top:0;right:0;flex-direction:column;align-items:center}.plogo img{width:76px;height:auto}.plogo .lrule{width:68px;height:2px;margin:2px 0 1px}.plogo span{font:900 8px Figtree,sans-serif;letter-spacing:3px;margin-right:-3px;color:#3f6f00;margin-top:2px}
 #paper h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.015em}
 #sub{margin:6px 0 22px;color:var(--mute);display:flex;gap:6px 16px;flex-wrap:wrap}
 #body,.cbody{font-size:var(--fs)}
@@ -255,8 +255,10 @@ body.stage .top,body.stage #lib,body.stage .knote,body.stage .tabbar{display:non
 body.stage #v-charts{grid-template-columns:minmax(0,1fr)}
 body.stage .tb{top:8px}
 body.stage #paper{box-shadow:none}
+#stClock{display:none;position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:25;font:700 clamp(22px,3.2vw,34px)/1 'IBM Plex Mono',monospace;color:var(--ink);background:color-mix(in srgb,var(--paper) 88%,transparent);border:1px solid var(--line);border-radius:12px;padding:8px 14px;box-shadow:0 4px 18px #0002;font-variant-numeric:tabular-nums;backdrop-filter:blur(6px)}
+body.stage #stClock{display:block}@media print{#stClock{display:none!important}}
 </style>
-      <article id="paper"><div class="plogo lockA" aria-hidden="true"><img class="mlogo" src="brand/msp-logo.png" alt="" width="70" height="44"><i class="vbar"></i><div class="aw"><b>MUSICIAN</b><span>CHARTS · SET LISTS · CLICK · TRAINER</span></div></div><h1 id="ttl"></h1><p id="sub"></p><div id="meta2"></div><div id="body"></div><p class="sample" id="sNote" hidden>Sample chart — public-domain hymn.</p></article>
+      <article id="paper"><div class="plogo" aria-hidden="true"><img src="brand/msp-logo.png" alt="" width="76" height="48"><i class="lrule"></i><span>MUSICIAN</span></div><h1 id="ttl"></h1><p id="sub"></p><div id="meta2"></div><div id="body"></div><p class="sample" id="sNote" hidden>Sample chart — public-domain hymn.</p></article>
     </div>
 
 <style>
@@ -729,6 +731,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
   <button data-v="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg>Guide</button>
 </nav>
 <button id="toTop" hidden aria-label="Back to top" title="Back to top (Home)">↑</button>
+<div id="stClock" aria-label="Current time"></div>
 <div id="toast" role="status" hidden></div>
 
 <script>
@@ -924,6 +927,8 @@ $('#minSeg').onclick=e=>{const b=e.target.closest('button');if(b){S.minus=b.data
 $('#cSeg').onclick=e=>{const b=e.target.closest('button');if(b){S.cols=+b.dataset.c;saveView();renderViewer()}};
 $('#fUp').onclick=()=>{S.size=Math.min(34,S.size+1);saveView();renderViewer()};$('#fDn').onclick=()=>{S.size=Math.max(11,S.size-1);saveView();renderViewer()};
 $('#bCopy').onclick=async()=>{const c=get(S.cur);if(!c)return;const r=renderChart(c);const head=c.title+(c.artist?' — '+c.artist:'')+'\n'+(S.mode=='num'?'Numbers, 1 = ':'Key: ')+KEYS[S.show]+'\n\n';try{await navigator.clipboard.writeText(head+r.txt.trim()+'\n');toast('Chart copied — paste it into WhatsApp or anywhere')}catch(e){toast('Copy was blocked by the browser')}};
+function stClock(){const el=$('#stClock');if(!el)return;el.textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
+stClock();setInterval(stClock,5000);
 $('#bStage').onclick=async()=>{const on=document.body.classList.toggle('stage');$('#bStage').textContent=on?'Exit stage':'Stage';try{if(on&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else if(!on&&document.fullscreenElement)await document.exitFullscreen()}catch(e){}};
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('stage')){document.body.classList.remove('stage');$('#bStage').textContent='Stage'}});
 $('#body').onclick=e=>{const b=e.target.closest('[data-c]');if(b){fromChart=true;setChordName(b.dataset.c);B.key=S.show;go('builder')}};
@@ -1204,7 +1209,7 @@ $('#tSave').onclick=async()=>{const c={...get(S.cur)};if(!c.id)return;c.bpm=Stri
 $('#bPrint').onclick=()=>{try{window.print()}catch(e){toast('Printing isn’t available here')}};
 $('#sPrint').onclick=()=>{if(!SE||!SE.items.length){toast('Add some songs first');return}const keep=S.show;let h='';
   SE.items.forEach((it,i)=>{const c=get(it.id);if(!c)return;S.show=itemKey(it);const r=renderChart(c);
-    h+=`<article class="pchart"><div class="plogo lockA" aria-hidden="true"><img class="mlogo" src="brand/msp-logo.png" alt="" width="70" height="44"><i class="vbar"></i><div class="aw"><b>MUSICIAN</b><span>CHARTS · SET LISTS · CLICK · TRAINER</span></div></div><h1>${i+1}. ${esc(c.title)}</h1><p id="sub" style="margin:6px 0 16px">${subHtml(c,S.show)}${it.note?`<span><i>${esc(it.note)}</i></span>`:''}</p>${metaHtml(c,S.show,false)?`<div style="display:grid;gap:8px;margin:0 0 16px">${metaHtml(c,S.show,false)}</div>`:''}<div class="cbody ${S.part=='drums'?'dr':S.cols==2?'c2':''}">${r.html}</div></article>`});
+    h+=`<article class="pchart"><div class="plogo" aria-hidden="true"><img src="brand/msp-logo.png" alt="" width="76" height="48"><i class="lrule"></i><span>MUSICIAN</span></div><h1>${i+1}. ${esc(c.title)}</h1><p id="sub" style="margin:6px 0 16px">${subHtml(c,S.show)}${it.note?`<span><i>${esc(it.note)}</i></span>`:''}</p>${metaHtml(c,S.show,false)?`<div style="display:grid;gap:8px;margin:0 0 16px">${metaHtml(c,S.show,false)}</div>`:''}<div class="cbody ${S.part=='drums'?'dr':S.cols==2?'c2':''}">${r.html}</div></article>`});
   S.show=keep;$('#printArea').innerHTML=h;document.body.classList.add('printset');
   const done=()=>{document.body.classList.remove('printset');$('#printArea').innerHTML=''};
   addEventListener('afterprint',done,{once:true});try{window.print()}catch(e){toast('Printing isn’t available here');done()}};
