@@ -39,17 +39,17 @@ button,input,select,textarea{font:inherit;color:inherit}
 .brand{font-weight:800;font-size:19px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
 .brand .dv{width:30px;height:35px;fill:#fff;flex:none}
 .bmark{display:flex;flex-direction:column;align-items:center;font-family:Nunito,Figtree,sans-serif}.bmark b{font-weight:900;font-size:21px;line-height:.9;letter-spacing:-.01em}.bmark span{font-weight:800;font-size:9px;line-height:1;letter-spacing:3px;margin:3px -3px 0 0;color:#d8f3e2}
-.tabs{display:flex;gap:4px;overflow-x:auto}.tabs button{flex:none}
+.tabs{display:flex;gap:4px;overflow-x:auto}.tabs .sm{display:none}@media(max-width:560px){.tabs .lg{display:none}.tabs .sm{display:inline}}.tabs button{flex:none}
 .tabs button{background:none;border:0;color:rgba(255,255,255,.85);padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600;min-height:40px}
 .tabs button.on{background:rgba(0,0,0,.22);color:#fff}
 #status{margin-left:auto;font-size:13px;color:rgba(255,255,255,.88);display:flex;align-items:center;gap:6px}
 @media(max-width:600px){.top{flex-wrap:nowrap;gap:10px}.tabs button{padding:8px 10px}#status>span{display:none}}
-@media(max-width:480px){.brand .bmark{display:none}.tabs button{padding:8px 8px;font-size:15px}}
+@media(max-width:480px){#status{display:none}.tabs{gap:0}.brand .bmark{display:none}.tabs button{padding:8px 8px;font-size:15px}}
 #status i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45)}#status.live i{background:#fff}
 </style>
 <header class="top">
   <div class="brand" aria-label="DPGA Musician"><svg class="dv" aria-hidden="true"><use href="#dove"/></svg><div class="bmark" aria-hidden="true"><b>DPGA</b><span>MUSICIAN</span></div></div>
-  <nav class="tabs"><button data-v="charts">Charts</button><button data-v="sets">Set lists</button><button data-v="builder">Chord builder</button></nav>
+  <nav class="tabs"><button data-v="charts">Charts</button><button data-v="sets">Set lists</button><button data-v="builder"><span class="lg">Chord builder</span><span class="sm">Chords</span></button><button data-v="guide">Guide</button></nav>
   <span id="status"><i></i><span>Saved on this device</span></span>
 </header>
 
@@ -88,8 +88,16 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 <style>
 #stage{padding:clamp(12px,2.4vw,28px);display:grid;align-content:start;gap:14px}
+.hello{margin:0;display:flex;gap:10px;align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--acc) 12%,var(--paper));border-radius:12px;padding:6px 6px 6px 16px;font-size:15px}.hello a{color:var(--ch);font-weight:700}
 .tb{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 10px;position:sticky;top:66px;z-index:10}
 .grp{display:flex;align-items:center;gap:4px}.end{margin-left:auto}
+.tnav{flex-basis:100%;display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:8px}
+.nv{font-size:22px;line-height:1}.nsecs{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:2px 0}
+.nsecs button{flex:none;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:0 12px;min-height:34px;font:600 14px Figtree,sans-serif;cursor:pointer;white-space:nowrap}
+.nsecs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.asSp{font:600 14px 'IBM Plex Mono',monospace;min-width:28px;text-align:center}#asGo.on{background:var(--acc);border-color:var(--acc);color:#fff}
+#toTop{position:fixed;right:18px;bottom:18px;z-index:20;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--paper);box-shadow:0 6px 20px #0003;font-size:20px;cursor:pointer}
+@media(max-width:600px){.tnav{flex-wrap:wrap}.nsecs{order:-1;flex-basis:100%}.tnav .grp{margin-right:auto}}
 @media(max-width:760px){#cSeg{display:none}}
 @media(max-width:600px){.tb{position:static;gap:6px}.tl{display:none}.end{margin-left:0}.grp.end{flex-wrap:wrap;gap:6px}.tb .btn{padding:0 11px}#addSet{max-width:128px}}
 .tl{font-size:13px;color:var(--mute);margin-right:4px}
@@ -105,6 +113,7 @@ select{min-height:40px;border:1px solid var(--line);border-radius:9px;background
 .linkb{background:none;border:0;color:var(--ch);font-weight:600;cursor:pointer;padding:4px 0;text-decoration:underline}
 </style>
   <section id="stage">
+    <p id="hello" class="hello" hidden><span>New to DPGA Musician? <a href="#guide">Read the guide</a> for a quick tour.</span><button class="ib" id="helloX" aria-label="Dismiss">✕</button></p>
 <style>
 #empty{background:var(--paper);border:2px dashed var(--line);border-radius:16px;padding:clamp(28px,6vw,64px);text-align:center;display:grid;gap:14px;justify-items:center}
 #empty h2{font-size:clamp(26px,4vw,40px);line-height:1.08;margin:0;text-wrap:balance}
@@ -142,6 +151,12 @@ body.drag #empty,body.drag #paper{outline:3px dashed var(--acc);outline-offset:6
         <div class="grp"><button class="ib" id="fDn" aria-label="Smaller text">A−</button><button class="ib" id="fUp" aria-label="Bigger text">A+</button></div>
         <div class="seg" id="cSeg"><button data-c="1">1 col</button><button data-c="2">2 col</button></div>
         <div class="grp end"><button class="btn" id="bClick" title="Count-in and click">♩ 72</button><button class="btn" id="bTrk" title="Click and stem tracks">Tracks</button><select id="addSet" aria-label="Add this song to a set list"></select><button class="btn" id="bCopy">Copy</button><button class="btn" id="bPrint">Print</button><button class="btn" id="bStage">Stage</button><button class="btn" id="bEdit">Edit</button></div>
+        <div class="tnav" aria-label="Song navigation">
+          <button class="ib nv" id="nPrev" aria-label="Previous song" title="Previous song (←)">‹</button>
+          <div class="nsecs" id="nSecs"></div>
+          <div class="grp"><button class="btn" id="asGo" title="Auto-scroll (A)">Auto-scroll</button><button class="ib" id="asDn" aria-label="Slower scroll">−</button><span id="asSp" class="asSp">20</span><button class="ib" id="asUp" aria-label="Faster scroll">+</button></div>
+          <button class="ib nv" id="nNext" aria-label="Next song" title="Next song (→)">›</button>
+        </div>
       </div>
       <div id="clk" class="clk" hidden>
         <div class="beats" id="beats" aria-hidden="true"></div>
@@ -387,6 +402,146 @@ body.stage #paper{box-shadow:none}
 </main>
 
 <style>
+#v-guide{padding:clamp(16px,3vw,40px) max(4vw,16px) 80px;display:grid;justify-items:center}
+.gd{width:100%;max-width:820px;background:var(--paper);border-radius:6px;box-shadow:0 1px 2px #0001,0 12px 40px -12px #0003;padding:clamp(20px,4vw,52px)}
+.gd h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+.gd .lede{font-size:18px;color:var(--mute);margin:0 0 20px}
+.gd .gtoc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 28px;padding:0;list-style:none}.gd .gtoc li{margin:0}
+.gtoc a{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.gtoc a:hover{border-color:var(--acc)}
+.gd section{border-top:1px solid var(--line);padding:22px 0 6px;scroll-margin-top:72px}
+.gd h2{font-size:24px;line-height:1.2;margin:0 0 10px;color:var(--ch)}
+.gd h3{font-size:17px;margin:16px 0 6px}
+.gd p,.gd li{font-size:16px;line-height:1.6;max-width:70ch}
+.gd ol,.gd ul{padding-left:22px;margin:6px 0 12px}.gd li{margin:4px 0}
+.gd b{font-weight:700}
+kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--soft);white-space:nowrap}
+.gtip{background:var(--soft);border-radius:10px;padding:12px 16px;margin:10px 0}
+.gkeys{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:baseline;margin:8px 0}
+.gkeys span:nth-child(odd){white-space:nowrap}
+</style>
+<main id="v-guide" class="view" hidden>
+<article class="gd">
+<h1>How to use DPGA Musician</h1>
+<p class="lede">Chord charts, Nashville numbers, set lists and your own practice tracks for the DPGA band. Everything works offline once you’ve opened the app.</p>
+<ul class="gtoc">
+<li><a href="#g-start">Getting started</a></li><li><a href="#g-read">Reading a chart</a></li><li><a href="#g-nav">Getting around</a></li><li><a href="#g-add">Adding songs</a></li><li><a href="#g-band">Band library and My charts</a></li><li><a href="#g-sets">Set lists</a></li><li><a href="#g-tracks">Click and stem tracks</a></li><li><a href="#g-chords">Chord builder</a></li><li><a href="#g-keys">Keyboard and pedals</a></li><li><a href="#g-lead">For the band leader</a></li><li><a href="#g-help">If something’s wrong</a></li>
+</ul>
+
+<section id="g-start"><h2>Getting started</h2>
+<ol>
+<li>Open the app’s link once while you’re online.</li>
+<li>Add it to your home screen. <b>iPhone (Safari):</b> Share → Add to Home Screen. <b>Android (Chrome):</b> ⋮ → Add to Home screen or Install app.</li>
+<li>From then on, open it from the home-screen icon. It works without internet, at church too, and picks up new songs whenever you’re online.</li>
+</ol>
+<p>The top bar has four tabs: <b>Charts</b>, <b>Set lists</b>, <b>Chord builder</b> and this <b>Guide</b>. On a phone, tap <b>Songs</b> to open the song list.</p>
+</section>
+
+<section id="g-read"><h2>Reading a chart</h2>
+<ul>
+<li><b>Key:</b> use <b>−</b> and <b>+</b> or the key menu to transpose. The note under the toolbar shows the key it’s written in and how far you’ve moved it.</li>
+<li><b>Chords / Numbers:</b> switch between chord names and Nashville numbers. In Numbers, pick how minors are written: <b>6m</b> or <b>6-</b>.</li>
+<li><b>Keys / Bass / Drums:</b> <b>Keys</b> is the full chart. <b>Bass</b> shows only the note to play (C/E shows as E, Am7 as A). <b>Drums</b> shows a card per section with its first line, cues like “(build)”, and the roadmap.</li>
+<li><b>Roadmap:</b> the buttons above the chart (Intro, V1, C…) are the order the band plays it. Tap one to jump there.</li>
+<li><b>Leads:</b> if a song lists singer keys, tap a name to switch to that person’s key.</li>
+<li><b>A− / A+</b> changes text size. <b>1 col / 2 col</b> puts the chart in two columns on wide screens.</li>
+<li><b>♩</b> opens the count-in and click: tap tempo, a one-bar count-in, or a steady click.</li>
+<li><b>Stage</b> goes full screen and hides everything but the chart. <b>Copy</b> copies the chart as text for WhatsApp. <b>Print</b> prints it with the DPGA logo.</li>
+<li>Tap any chord to see how it’s built in the Chord builder.</li>
+</ul>
+</section>
+
+<section id="g-nav"><h2>Getting around</h2>
+<ul>
+<li><b>‹ and ›</b> at either end of the navigation row go to the previous or next song. While you’re playing a set list, they move through the set instead.</li>
+<li><b>Section buttons</b> in the same row jump to Verse, Chorus, Bridge and so on. The one you’re in is highlighted as you scroll.</li>
+<li><b>Auto-scroll</b> scrolls the chart hands-free. Use <b>−</b> and <b>+</b> to set the speed; the app remembers it for each song. Tap again to stop.</li>
+<li><b>↑</b> at the bottom right takes you back to the top.</li>
+<li><b>Search:</b> type in the box above the song list, or press <kbd>/</kbd> on a keyboard.</li>
+</ul>
+</section>
+
+<section id="g-add"><h2>Adding songs</h2>
+<ul>
+<li><b>Import file:</b> PDFs from Ultimate Guitar and other sites, text files, or ChordPro files. Picture-only PDFs are read like a scan, which takes a few seconds a page.</li>
+<li><b>Paste:</b> copy the whole song from a website and paste it in.</li>
+<li><b>New:</b> type a chart from scratch.</li>
+</ul>
+<p>Every import opens in the editor first. Delete anything that isn’t the song (ratings, tuning notes), check the key, then <b>Save</b>.</p>
+<div class="gtip"><b>Writing your own charts:</b> put chords or numbers on the line <i>above</i> the words, lined up with the syllable. Put section names (Verse 1, Chorus, [Bridge]) on their own line. A line in brackets, like <b>(drums out)</b>, shows as a cue in the drummer view. In the editor you can also set the roadmap, singer keys (one per line, like <b>Marcia: Bb</b>), band notes, tempo and a reference link.</div>
+</section>
+
+<section id="g-band"><h2>Band library and My charts</h2>
+<p>The song list has two parts:</p>
+<ul>
+<li><b>Band library:</b> songs and set lists from the band leader. They update by themselves when you’re online, and they can’t be changed here.</li>
+<li><b>My charts:</b> everything you import, paste or create. It’s saved on your device only.</li>
+</ul>
+<p>To change a band song, tap <b>Edit a copy</b>. Your copy goes under My charts and the band’s version stays as it is; <b>See band version</b> takes you back to it. To play a band song in a different key just for you, change the key and tap <b>Make … my key</b>. No copy needed.</p>
+<p><b>Back up / publish → My charts backup</b> saves your own charts and set lists to a file. <b>Restore / import</b> brings them back, on this device or a new one.</p>
+</section>
+
+<section id="g-sets"><h2>Set lists</h2>
+<ol>
+<li>Open <b>Set lists</b> and tap <b>New set list</b>. It’s named “Sunday service” and dated this coming Sunday; change either.</li>
+<li>Add songs from the search box, or use <b>Add to set…</b> on any chart. Reorder with <b>↑ ↓</b>, set each song’s key, and add a note per song.</li>
+<li>Tap <b>Play set</b>. Each chart opens in its set key, with the song number, its note and a <b>Next</b> button at the top.</li>
+</ol>
+<p><b>Copy list</b> gives a WhatsApp-ready running order. <b>Copy all charts</b> copies every song in its set key. <b>Print set</b> prints one song per page. Band set lists are read-only; tap <b>Make my copy</b> to change one.</p>
+</section>
+
+<section id="g-tracks"><h2>Click and stem tracks</h2>
+<p>Tap <b>Tracks</b> on a song to add your own click, guide and stems (MP3, M4A or WAV). They stay on this device; they’re never uploaded and aren’t in backups, so keep your original files.</p>
+<ul>
+<li><b>Play / Pause</b>, <b>Stop</b> and the timeline control playback. Each track has a volume slider, <b>M</b> (mute) and <b>S</b> (solo).</li>
+<li><b>Markers:</b> play to the start of a section, pick its name and tap <b>Mark here</b>. Tap a marker, or the song’s roadmap button, to jump there. Tick <b>Loop section</b> to repeat the section you’re in.</li>
+<li><b>Outputs:</b> on a laptop in Chrome or Edge, plug in your interface, tap <b>Find interfaces</b>, allow the permission (it only reads the device names), then choose it under <b>Output</b>. With 4 or more outputs, send each track to Out 1–2, Out 3–4, or Out 1, 2, 3 or 4 on its own. <b>Test outputs</b> plays a tone on each output in turn. With 2 outputs, use Left / Right, for example click left and music right.</li>
+</ul>
+<div class="gtip">Export every stem from the very start of the song so they line up. MP3 or M4A take far less space than WAV. A laptop handles full multitracks; on a phone, stick to a click and a few stems.</div>
+</section>
+
+<section id="g-chords"><h2>Chord builder</h2>
+<ul>
+<li><b>Name → notes:</b> type a chord (like F#m7 or Bb/D), or pick a root and type. You’ll see the notes, the formula (1 3 5 b7), the Nashville number in your chosen key, and the keys lit on the piano. Try the inversions and tap <b>Play</b> to hear it.</li>
+<li><b>Notes → name:</b> tap keys on the piano and the app names the chord, including slash chords and other names for the same notes.</li>
+<li><b>Chords in the key of…</b> shows the seven chords of any key with their numbers. Tap one to build it.</li>
+</ul>
+</section>
+
+<section id="g-keys"><h2>Keyboard and pedals</h2>
+<p>Bluetooth page-turner pedals work too: set yours to send Page Down / Page Up, or arrow keys.</p>
+<div class="gkeys">
+<span><kbd>Page Down</kbd> <kbd>Page Up</kbd></span><span>Next / previous section (at the end of a song in a set, the next song)</span>
+<span><kbd>→</kbd> <kbd>←</kbd></span><span>Next / previous song (or the next / previous song in the set)</span>
+<span><kbd>↑</kbd> <kbd>↓</kbd></span><span>Transpose up / down a half step</span>
+<span><kbd>A</kbd></span><span>Start or stop auto-scroll</span>
+<span><kbd>Home</kbd></span><span>Back to the top</span>
+<span><kbd>/</kbd></span><span>Search songs</span>
+<span><kbd>Space</kbd></span><span>Play / pause tracks (when the Tracks panel is open)</span>
+</div>
+</section>
+
+<section id="g-lead"><h2>For the band leader</h2>
+<ol>
+<li>Import new songs (they go to My charts), or use <b>Edit a copy</b> on band songs. Set the band’s key in the editor under <b>DPGA plays it in</b>.</li>
+<li>Tap <b>Back up / publish → Publish band library → Download library.json</b>. Your copies replace the band versions (no duplicates) and your new charts are added.</li>
+<li>Upload that file to the GitHub repo, replacing the old <b>library.json</b>. Everyone gets the changes next time they open the app online.</li>
+</ol>
+</section>
+
+<section id="g-help"><h2>If something’s wrong</h2>
+<ul>
+<li><b>New songs aren’t showing:</b> open the app with internet, then close and reopen it.</li>
+<li><b>A scanned PDF came out messy:</b> fix it in the editor, or copy the text from the website and use <b>Paste</b>.</li>
+<li><b>Chords show as plain text, not coloured:</b> that line has something the app doesn’t read as a chord. Check the spelling in the editor.</li>
+<li><b>Your tracks disappeared:</b> the browser cleared its storage. Add the files again; using the app from the home-screen icon makes this less likely.</li>
+<li><b>No sound from your interface:</b> pick it under <b>Output</b>, run <b>Test outputs</b>, and check the browser is Chrome or Edge.</li>
+</ul>
+</section>
+</article>
+</main>
+
+<style>
 .ov{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:50;padding:16px}
 .ov[hidden]{display:none}
 .dlg{background:var(--paper);border-radius:14px;padding:22px;width:min(720px,100%);display:grid;gap:12px;max-height:90vh;overflow:auto}
@@ -413,6 +568,7 @@ body.stage #paper{box-shadow:none}
   <div class="row"><button class="btn pri" id="expDl">Download library.json</button><button class="btn" id="expCopy">Copy</button><button class="btn" id="expNo">Close</button></div>
 </div></div>
 <div id="printArea"></div>
+<button id="toTop" hidden aria-label="Back to top" title="Back to top (Home)">↑</button>
 <div id="toast" role="status" hidden></div>
 
 <script>
@@ -516,7 +672,7 @@ keyOpts($('#kSel'));keyOpts($('#fKey'));keyOpts($('#fBand'),true);
 
 /* ---------- views ---------- */
 function go(v){location.hash=v}
-function route(){const h=location.hash.slice(1),v=h=='builder'||h=='sets'?h:'charts';$('#v-charts').hidden=v!='charts';$('#v-builder').hidden=v!='builder';$('#v-sets').hidden=v!='sets';$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));if(v=='builder')renderBuilder();if(v=='sets')enterSets()}
+function route(){const h=location.hash.slice(1),v=['builder','sets','guide'].includes(h)?h:'charts';$('#v-charts').hidden=v!='charts';$('#v-builder').hidden=v!='builder';$('#v-sets').hidden=v!='sets';$('#v-guide').hidden=v!='guide';$('#toTop').hidden=true;if(v=='guide'){lsSet('dpga-guide-seen',1);$('#hello').hidden=true}if(typeof asStop=='function'&&v!='charts')asStop();$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));if(v=='builder')renderBuilder();if(v=='sets')enterSets()}
 $$('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 addEventListener('hashchange',route);
 
@@ -579,7 +735,7 @@ function renderViewer(){const c=get(S.cur);if(!c)return showEmpty();
   $$('#cSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.c==S.cols));
   document.documentElement.style.setProperty('--fs',S.size+'px');
   const r=renderChart(c);const body=$('#body');body.className=S.part=='drums'?'dr':S.cols==2?'c2':'';body.innerHTML=r.html||'<p class="hint">This chart is empty. Tap Edit to add the song.</p>';
-  $('#sNote').hidden=!c.sample;
+  $('#sNote').hidden=!c.sample;if(typeof navSecs=='function')navSecs();
   const d=md(S.show-wk),semi=d>6?d-12:d;
   let n=(db?'':band?'<span class="tag">Band library</span>':c.origin?`<span class="tag mine">My copy</span>${get(c.origin)?'<button class="linkb" id="seeBand">See band version</button>':''}`:'<span class="tag mine">My chart</span>')+`<span>Written in <b>${KEYS[wk]}</b>${semi?` · playing ${semi>0?'+':''}${semi}`:''}</span>`;
   if(S.show!=bk)n+=`<button class="linkb" id="setBand">Make ${KEYS[S.show]} ${band?'my':'our'} key</button>`;
@@ -612,7 +768,14 @@ $('#bStage').onclick=async()=>{const on=document.body.classList.toggle('stage');
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('stage')){document.body.classList.remove('stage');$('#bStage').textContent='Stage'}});
 $('#body').onclick=e=>{const b=e.target.closest('[data-c]');if(b){fromChart=true;setChordName(b.dataset.c);B.key=S.show;go('builder')}};
 $('#bLib').onclick=$('#eLib').onclick=()=>document.body.classList.toggle('libopen');
-addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')||$('#viewer').hidden||location.hash=='#builder')return;if(PS&&(e.key=='ArrowRight'||e.key=='ArrowLeft')){stepSet(e.key=='ArrowRight'?1:-1);e.preventDefault()}else if(e.key=='ArrowUp'){shift(1);e.preventDefault()}else if(e.key=='ArrowDown'){shift(-1);e.preventDefault()}});
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key=='/'&&!$('#v-charts').hidden){e.preventDefault();document.body.classList.add('libopen');$('#q').focus();return}
+  if($('#viewer').hidden||$('#v-charts').hidden)return;const k=e.key;
+  if(k=='ArrowRight'||k=='ArrowLeft'){songStep(k=='ArrowRight'?1:-1);e.preventDefault()}
+  else if(k=='PageDown'||k=='PageUp'){secStep(k=='PageDown'?1:-1);e.preventDefault()}
+  else if(k=='ArrowUp'){shift(1);e.preventDefault()}else if(k=='ArrowDown'){shift(-1);e.preventDefault()}
+  else if(k=='Home'){scrollTo({top:0});e.preventDefault()}
+  else if(k=='a'||k=='A'){asToggle();e.preventDefault()}});
 
 /* ---------- editor ---------- */
 let editing=null;
@@ -921,6 +1084,36 @@ async function syncBand(){let L=null;try{const r=await fetch('library.json',{cac
   const d=L.exported&&new Date(L.exported);setStatus('Band library'+(d&&!isNaN(d)?' · '+d.toLocaleDateString(undefined,{day:'numeric',month:'short'}):''),true);
   if(a||b){renderList();renderSetList();if(!$('#editor').hidden)return;if(S.cur&&get(S.cur))renderViewer();else if(all()[0])openChart([...all()].sort((x,y)=>x.title.localeCompare(y.title))[0].id);if(!$('#v-sets').hidden)enterSets()}}
 
+/* ---------- navigation ---------- */
+function songOrder(){const arr=[...all()].sort((a,b)=>a.title.localeCompare(b.title));return db||!arr.some(isBand)?arr:arr.filter(isBand).concat(arr.filter(c=>!isBand(c)))}
+function songStep(d){if(PS){stepSet(d);return}const o=songOrder(),i=o.findIndex(c=>c.id==S.cur);const n=o[i+d];if(!n){toast(d>0?'That’s the last song':'That’s the first song',1500);return}openChart(n.id);scrollTo({top:0})}
+const secEls=()=>$$('#body .sec');
+const topOff=()=>{const tb=$('.tb');if(!tb)return 12;const cs=getComputedStyle(tb);return cs.position=='sticky'?(parseFloat(cs.top)||0)+tb.offsetHeight+8:12};
+function curSec(){const off=topOff()+4,els=secEls();let i=0;els.forEach((el,j)=>{if(el.getBoundingClientRect().top<=off)i=j});return i}
+function secGo(i){const els=secEls();if(!els[i])return;const y=els[i].getBoundingClientRect().top+scrollY-topOff();scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function secStep(d){const els=secEls();if(!els.length)return;const i=curSec(),atBottom=innerHeight+scrollY>=document.documentElement.scrollHeight-4;
+  if(d>0&&(atBottom||i>=els.length-1)){if(PS)stepSet(1);else toast('End of the song',1200);return}
+  if(d<0&&scrollY<4){if(PS)stepSet(-1);return}
+  secGo(d>0?i+1:(els[i].getBoundingClientRect().top<topOff()-20?i:i-1))}
+function navSecs(){const els=secEls();$('#nSecs').innerHTML=els.map((el,i)=>{const h=el.querySelector('h3');return`<button data-n="${i}">${esc(h?h.textContent:'Start')}</button>`}).join('');
+  const o=songOrder(),i=o.findIndex(c=>c.id==S.cur);$('#nPrev').disabled=!PS&&i<=0;$('#nNext').disabled=!PS&&(i<0||i>=o.length-1);navMark();if(S.cur!=AS.song){AS.song=S.cur;asLoad()}}
+let lastSec=-1;function navMark(){const i=curSec();if(i==lastSec&&$('#nSecs .on'))return;lastSec=i;$$('#nSecs button').forEach(b=>b.classList.toggle('on',+b.dataset.n==i));const on=$('#nSecs .on');if(on){const p=on.parentElement;const x=on.offsetLeft-p.offsetLeft;if(x<p.scrollLeft||x+on.offsetWidth>p.scrollLeft+p.clientWidth)p.scrollTo({left:x-20})}}
+$('#nSecs').onclick=e=>{const b=e.target.closest('[data-n]');if(b)secGo(+b.dataset.n)};
+$('#nPrev').onclick=()=>songStep(-1);$('#nNext').onclick=()=>songStep(1);
+let navRaf=0;addEventListener('scroll',()=>{if(navRaf)return;navRaf=requestAnimationFrame(()=>{navRaf=0;if(!$('#viewer').hidden)navMark();$('#toTop').hidden=scrollY<600||$('#v-charts').hidden})},{passive:true});
+$('#toTop').onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+/* auto-scroll: speed in pixels a second, remembered per song */
+const AS={on:false,sp:20,raf:0,last:0,acc:0},asSpeeds=lsGet('dpga-scroll',{});
+function asLoad(){if(AS.on)asStop();AS.sp=asSpeeds[S.cur]||asSpeeds._||20;$('#asSp').textContent=AS.sp}
+function asSave(){asSpeeds[S.cur]=AS.sp;asSpeeds._=AS.sp;lsSet('dpga-scroll',asSpeeds)}
+function asFrame(t){if(!AS.on)return;const dt=Math.min(.1,(t-(AS.last||t))/1000);AS.last=t;AS.acc+=AS.sp*dt;const px=Math.floor(AS.acc);if(px>=1){AS.acc-=px;scrollBy(0,px)}
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-2){asStop();toast('Reached the end',1200);return}AS.raf=requestAnimationFrame(asFrame)}
+function asStart(){AS.on=true;AS.last=0;AS.acc=0;$('#asGo').classList.add('on');$('#asGo').textContent='Scrolling';AS.raf=requestAnimationFrame(asFrame)}
+function asStop(){AS.on=false;cancelAnimationFrame(AS.raf);$('#asGo').classList.remove('on');$('#asGo').textContent='Auto-scroll'}
+function asToggle(){AS.on?asStop():asStart()}
+$('#asGo').onclick=asToggle;
+$('#asUp').onclick=()=>{AS.sp=Math.min(150,AS.sp+5);$('#asSp').textContent=AS.sp;asSave()};$('#asDn').onclick=()=>{AS.sp=Math.max(5,AS.sp-5);$('#asSp').textContent=AS.sp;asSave()};
+
 /* ---------- tracks: click and stems, kept on this device only ---------- */
 const TP={ctx:null,key:null,tracks:[],marks:[],playing:false,startAt:0,offset:0,dur:0,loop:null,raf:0,chs:2,merger:null,srcs:[],gen:0,dev:lsGet('dpga-audio-dev',{id:'',label:''})};
 const hasIDB=(()=>{try{return !!window.indexedDB}catch(e){return false}})();
@@ -1052,6 +1245,8 @@ The hour I first believed`};
 $('#eSample').onclick=async()=>{const c={...SAMPLE,id:newId()};if(await persist(c))openChart(c.id)};
 
 /* ---------- start ---------- */
+if(!lsGet('dpga-guide-seen',0))$('#hello').hidden=false;$('#helloX').onclick=()=>{lsSet('dpga-guide-seen',1);$('#hello').hidden=true};
+$('#v-guide').onclick=e=>{const a=e.target.closest('.gtoc a');if(!a)return;e.preventDefault();const t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 if(inClaude())$('#bPrint').hidden=$('#sPrint').hidden=true;
 if(!inClaude()&&'serviceWorker' in navigator&&(location.protocol=='https:'||location.hostname=='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 route();renderClk();
