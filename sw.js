@@ -1,12 +1,12 @@
 // MSP Musician offline cache. Bump VERSION whenever you push a new index.html.
-const VERSION = 'musician-v26';
+const VERSION = 'musician-v28';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png', 'icons/icon-maskable-512.png', 'brand/msp-logo.png', 'brand/msp-letters.png', 'lib/pdf.min.js', 'lib/pdf.worker.min.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && !k.startsWith('msp-stems-')).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const req = e.request;
@@ -15,6 +15,11 @@ self.addEventListener('fetch', e => {
   // Google Fonts: keep a copy so charts look right offline.
   if (url.origin !== location.origin) {
     if (/^fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) e.respondWith(cacheFirst(req));
+    return;
+  }
+  // Stem engine: served from the copy saved by the Stems tab (msp-stems-engine-v1), never added to the app cache.
+  if (url.pathname.includes('/stems/')) {
+    e.respondWith(caches.match(req, { ignoreSearch: true }).then(r => r || fetch(req)));
     return;
   }
   // The page itself and the band library: try the network first so updates arrive, fall back to the saved copy.

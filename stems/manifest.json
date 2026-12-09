@@ -1,0 +1,41 @@
+{
+ "version": 1,
+ "name": "HTDemucs v4 (4 stems)",
+ "files": [
+  {
+   "path": "stems-worker.js",
+   "size": 1002370,
+   "type": "text/javascript"
+  },
+  {
+   "path": "ort-wasm-simd-threaded.jsep.mjs",
+   "size": 49998,
+   "type": "text/javascript"
+  },
+  {
+   "path": "ort-wasm-simd-threaded.jsep.wasm",
+   "size": 23696346,
+   "type": "application/wasm"
+  },
+  {
+   "path": "model/htdemucs.onnx.part0",
+   "size": 45000000,
+   "model": true
+  },
+  {
+   "path": "model/htdemucs.onnx.part1",
+   "size": 45000000,
+   "model": true
+  },
+  {
+   "path": "model/htdemucs.onnx.part2",
+   "size": 45000000,
+   "model": true
+  },
+  {
+   "path": "model/htdemucs.onnx.part3",
+   "size": 39263526,
+   "model": true
+  }
+ ]
+}
