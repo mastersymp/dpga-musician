@@ -48,8 +48,8 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
 
 <style>
 .top{background:var(--brand);color:var(--ink);border-bottom:4px solid;border-image:linear-gradient(90deg,var(--gold),#7d8f00 55%,#2e5000) 1;display:flex;align-items:center;gap:18px;padding:env(safe-area-inset-top) max(2vw,14px) 0;min-height:calc(58px + env(safe-area-inset-top));flex-wrap:wrap;position:sticky;top:0;z-index:30}
-.brand{display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 0}
-.brand .mlogo{height:34px;width:auto;display:block}.brand .lrule{width:64px;height:2px;margin:2px 0 3px}
+.brand{display:flex;align-items:center;padding:4px 0}
+.lockA{display:flex;align-items:center;gap:12px}.lockA .vbar{display:block;width:2px;align-self:stretch;margin:6px 0;border-radius:2px;background:linear-gradient(#d4a800,#2e5000);-webkit-print-color-adjust:exact;print-color-adjust:exact}.lockA .aw{display:flex;flex-direction:column;gap:4px}.lockA .aw b{font:800 17px/1 Figtree,sans-serif;letter-spacing:6px;margin-right:-6px;color:var(--ch)}.lockA .aw span{font:600 8px/1 Figtree,sans-serif;letter-spacing:1.6px;color:var(--mute);white-space:nowrap}.brand.lockA{gap:10px}.brand .mlogo{height:42px;width:auto;display:block}@media(max-width:480px){.brand .aw span{display:none}.brand .aw b{font-size:14px;letter-spacing:4px}}
 .lrule{display:block;border-radius:2px;-webkit-print-color-adjust:exact;print-color-adjust:exact;background:linear-gradient(90deg,#d4a800,#7d8f00 55%,#2e5000)}.mword{font:900 8.5px/1 Figtree,sans-serif;letter-spacing:3.2px;margin-right:-3.2px;color:var(--ch)}
 #status{margin-left:auto;font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
 @media(max-width:420px){#status>span{display:none}}
@@ -57,7 +57,7 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
 #status i{width:8px;height:8px;border-radius:50%;background:var(--line)}#status.live i{background:var(--acc)}
 </style>
 <header class="top">
-  <div class="brand" aria-label="MSP Musician"><picture><img class="mlogo" src="brand/msp-logo.png" alt="" width="54" height="34"></picture><i class="lrule"></i><span class="mword">MUSICIAN</span></div>
+  <div class="brand lockA" aria-label="MSP Musician"><img class="mlogo" src="brand/msp-logo.png" alt="" width="66" height="42"><i class="vbar"></i><div class="aw"><b>MUSICIAN</b><span>CHARTS · SET LISTS · CLICK · TRAINER</span></div></div>
   <span id="status"><i></i><span>Saved on this device</span></span>
   <button id="gear" class="gear" aria-label="Audio and MIDI settings" title="Audio and MIDI settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
@@ -127,11 +127,11 @@ select{min-height:40px;border:1px solid var(--line);border-radius:9px;background
 #empty{background:var(--paper);border:2px dashed var(--line);border-radius:16px;padding:clamp(28px,6vw,64px);text-align:center;display:grid;gap:14px;justify-items:center}
 #empty h2{font-size:clamp(26px,4vw,40px);line-height:1.08;margin:0;text-wrap:balance}
 #empty p{margin:0;color:var(--mute);max-width:52ch}
-.slogo{display:flex;flex-direction:column;align-items:center;margin-bottom:6px}.slogo img{width:220px;height:auto;display:block}.slogo .lrule{width:200px;height:4px;margin:6px 0 2px}.slogo span{font:900 17px Figtree,sans-serif;letter-spacing:9px;margin-right:-9px;color:var(--ch);margin-top:6px}
+.slogo{justify-content:center;margin-bottom:10px;gap:20px}.slogo .mlogo{width:190px;height:auto;display:block}.slogo .vbar{width:3px;margin:14px 0}.slogo .aw{gap:8px}.slogo .aw b{font-size:34px;letter-spacing:10px;margin-right:-10px}.slogo .aw span{font-size:12px;letter-spacing:2.4px}@media(max-width:560px){.slogo{gap:12px}.slogo .mlogo{width:120px}.slogo .vbar{margin:8px 0}.slogo .aw b{font-size:22px;letter-spacing:6px;margin-right:-6px}.slogo .aw span{font-size:8px;letter-spacing:1.2px;white-space:normal;max-width:130px;line-height:1.5;text-align:left}}
 body.drag #empty,body.drag #paper{outline:3px dashed var(--acc);outline-offset:6px}
 </style>
     <div id="empty" hidden>
-      <div class="slogo" aria-hidden="true"><picture><img src="brand/msp-logo.png" alt="" width="220" height="139"></picture><i class="lrule"></i><span>MUSICIAN</span></div>
+      <div class="slogo lockA" aria-hidden="true"><img class="mlogo" src="brand/msp-logo.png" alt="" width="200" height="126"><i class="vbar"></i><div class="aw"><b>MUSICIAN</b><span>CHARTS · SET LISTS · CLICK · TRAINER</span></div></div>
       <h2>Drop a chord chart here</h2>
       <p>PDFs from Ultimate Guitar and similar sites, plain text you copy from a song page, or ChordPro files. Then transpose it and flip between chords and Nashville numbers.</p>
       <div class="row" style="justify-content:center">
