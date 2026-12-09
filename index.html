@@ -481,7 +481,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <ol>
 <li>Open the app’s link once while you’re online.</li>
 <li><b>Updates:</b> the app checks by itself whenever it opens online. To check now, tap the round-arrow button at the top right: it pulls the newest version of the app and the band’s songs. A gold dot on it means an update is ready; tap it to refresh.</li>
-<li><b>Install:</b> tap <b>Install</b> at the top right (it disappears once the app is installed).</li>
+<li><b>Install:</b> tap <b>Install</b> at the top right. Once the app is installed, the update button (round arrow) takes its place.</li>
 <li>Add it to your home screen. <b>iPhone (Safari):</b> Share → Add to Home Screen. <b>Android (Chrome):</b> ⋮ → Add to Home screen or Install app.</li>
 <li>From then on, open it from the home-screen icon. It works without internet, at church too, and picks up new songs whenever you’re online.</li>
 </ol>
@@ -1819,7 +1819,7 @@ $('#stAdd').onclick=async()=>{const c=get($('#stChart').value);if(!c||!ST.stems)
 let instEvt=null;
 const isInstalled=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
-function instShow(){$('#inst').hidden=inClaude()||isInstalled()||!(instEvt||isIOS)}
+function instShow(){const show=!(inClaude()||isInstalled()||!(instEvt||isIOS));$('#inst').hidden=!show;$('#upd').hidden=show}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;instShow()});
 addEventListener('appinstalled',()=>{instEvt=null;instShow();toast('Installed. Open it from your home screen.')});
 instShow();
