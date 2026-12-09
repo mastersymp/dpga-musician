@@ -1,7 +1,7 @@
 {
  "app": "dpga-chart-room",
  "version": 1,
- "exported": "2026-12-09T23:13:40Z",
+ "exported": "2026-12-09T23:50:43.576400Z",
  "songs": [
   {
    "id": "cmxds8ijgh1683",
@@ -159,9 +159,9 @@
    "notes": "Words: John Newton, 1779 (verse 5 anonymous, added by E. O. Excell, 1910). Music: NEW BRITAIN, traditional American melody, 1829. Public domain. Chords arranged for MSP Musician.",
    "singers": "",
    "link": "",
-   "ccli": "Public domain",
+   "ccli": "",
    "text": "[Verse 1]\n G                 G7        C\nAmazing grace! how sweet the sound\n     G                   D\nthat saved a wretch like me!\n  G                  G7     C\nI once was lost, but now am found,\n    G          D     G\nwas blind, but now I see.\n\n[Verse 2]\n      G                    G7       C\n'Twas grace that taught my heart to fear,\n    G                D\nand grace my fears relieved;\n    G                 G7      C\nhow precious did that grace appear\n    G      D       G\nthe hour I first believed.\n\n[Verse 3]\n        G             G7         C\nThrough many dangers, toils, and snares,\n  G            D\nI have already come;\n     G                     G7        C\n'tis grace hath brought me safe thus far,\n    G          D       G\nand grace will lead me home.\n\n[Verse 4]\n    G                 G7      C\nThe Lord has promised good to me,\n    G              D\nHis word my hope secures;\n   G                  G7      C\nHe will my shield and portion be,\n   G       D      G\nas long as life endures.\n\n[Verse 5]\n     G                    G7       C\nWhen we've been there ten thousand years,\n       G              D\nbright shining as the sun,\n      G               G7         C\nwe've no less days to sing God's praise\n     G         D       G\nthan when we'd first begun.\n",
-   "updated": 1796858020110
+   "check": ""
   },
   {
    "id": "hymn-amazing-grace-full",
@@ -175,9 +175,9 @@
    "notes": "Words: John Newton, 1779 (verse 5 anonymous, added by E. O. Excell, 1910). Music: NEW BRITAIN, traditional American melody, 1829. Public domain. Full version: passing and gospel chords; the plain version is \"Amazing Grace\".",
    "singers": "",
    "link": "",
-   "ccli": "Public domain",
+   "ccli": "",
    "text": "[Verse 1]\n G      G/B        G7        C\nAmazing grace! how sweet the sound\nCm6  G/D     Em     A7   D\nthat saved a wretch like me!\n  G        G/B       G7     C\nI once was lost, but now am found,\nCm6 G/D        D7    G\nwas blind, but now I see.\n\n[Verse 2]\n      G          G/B       G7       C\n'Twas grace that taught my heart to fear,\nCm6 G/D      Em    A7 D\nand grace my fears relieved;\n    G        G/B      G7      C\nhow precious did that grace appear\nCm6 G/D    D7      G\nthe hour I first believed.\n\n[Verse 3]\n        G    G/B      G7         C\nThrough many dangers, toils, and snares,\nCm6 G/D  Em  A7 D\nI have already come;\n     G          G/B        G7        C\n'tis grace hath brought me safe thus far,\nCm6 G/D        D7      G\nand grace will lead me home.\n\n[Verse 4]\n    G        G/B      G7      C\nThe Lord has promised good to me,\nCm6 G/D     Em   A7 D\nHis word my hope secures;\n   G       G/B        G7      C\nHe will my shield and portion be,\nCm6 G/D    D7     G\nas long as life endures.\n\n[Verse 5]\n     G          G/B       G7       C\nWhen we've been there ten thousand years,\nCm6    G/D     Em A7  D\nbright shining as the sun,\n      G       G/B     G7         C\nwe've no less days to sing God's praise\nCm6  G/D       D7      G\nthan when we'd first begun.\n",
-   "updated": 1796858020110
+   "check": "The chords are MSP Musician's own arrangement of this hymn tune, with gospel passing chords, and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-blessed-assurance",
@@ -191,9 +191,9 @@
    "notes": "Words: Fanny J. Crosby, 1873. Music: ASSURANCE, Phoebe P. Knapp, 1873. Public domain. Chords arranged for MSP Musician.",
    "singers": "",
    "link": "",
-   "ccli": "Public domain",
+   "ccli": "",
    "text": "[Verse 1]\nD                  G        D\nBlessed assurance, Jesus is mine!\nD                     E7      A\nO what a foretaste of glory divine!\nD                  G           D\nHeir of salvation, purchase of God,\nD           G       D         A7  D\nborn of His Spirit, washed in His blood.\n\n[Chorus]\nA                 A7         D\nThis is my story, this is my song,\nD                  E7          A\npraising my Savior all the day long;\nD                 G          D\nthis is my story, this is my song,\nD           G      D       A7  D\npraising my Savior all the day long.\n\n[Verse 2]\nD                   G         D\nPerfect submission, perfect delight,\nD                      E7          A\nvisions of rapture now burst on my sight;\nD                 G           D\nangels descending bring from above\nD         G      D        A7 D\nechoes of mercy, whispers of love.\n\n[Verse 3]\nD                   G         D\nPerfect submission, all is at rest;\nD                 E7        A\nI in my Savior am happy and blest,\nD                     G        D\nwatching and waiting, looking above,\nD               G         D       A7  D\nfilled with His goodness, lost in His love.\n",
-   "updated": 1796858020110
+   "check": ""
   },
   {
    "id": "hymn-blessed-assurance-full",
@@ -207,9 +207,9 @@
    "notes": "Words: Fanny J. Crosby, 1873. Music: ASSURANCE, Phoebe P. Knapp, 1873. Public domain. Full version: passing and gospel chords; the plain version is \"Blessed Assurance\".",
    "singers": "",
    "link": "",
-   "ccli": "Public domain",
+   "ccli": "",
    "text": "[Verse 1]\nD         D/F#     G        D\nBlessed assurance, Jesus is mine!\nBm       F#m          E7      A7\nO what a foretaste of glory divine!\nD          D7      G        Gm D\nHeir of salvation, purchase of God,\nD/A     B7  Em7     D/A       A7  D\nborn of His Spirit, washed in His blood.\n\n[Chorus]\nA          A7     D          D7\nThis is my story, this is my song,\nG           D/A    E7          A7\npraising my Savior all the day long;\nD          D7     G       Gm D\nthis is my story, this is my song,\nD/A      B7 Em7    D/A     A7  D\npraising my Savior all the day long.\n\n[Verse 2]\nD          D/F#     G         D\nPerfect submission, perfect delight,\nBm         F#m         E7          A7\nvisions of rapture now burst on my sight;\nD        D7       G          Gm D\nangels descending bring from above\nD/A    B7 Em7    D/A      A7 D\nechoes of mercy, whispers of love.\n\n[Verse 3]\nD          D/F#     G         D\nPerfect submission, all is at rest;\nBm      F#m       E7        A7\nI in my Savior am happy and blest,\nD            D7       G       Gm D\nwatching and waiting, looking above,\nD/A         B7  Em7       D/A     A7  D\nfilled with His goodness, lost in His love.\n",
-   "updated": 1796858020110
+   "check": "The chords are MSP Musician's own arrangement of this hymn tune, with gospel passing chords, and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-it-is-well",
@@ -223,9 +223,9 @@
    "notes": "Words: Horatio G. Spafford, 1873. Music: VILLE DU HAVRE, Philip P. Bliss, 1876. Public domain. Chords arranged for MSP Musician.",
    "singers": "",
    "link": "",
-   "ccli": "Public domain",
+   "ccli": "",
    "text": "[Verse 1]\n     C                    F          C\nWhen peace like a river attendeth my way,\n                              G\nwhen sorrows like sea billows roll;\n    C                      F            C\nwhatever my lot, Thou hast taught me to say,\n      G           G7           C\nIt is well, it is well with my soul.\n\n[Chorus]\n      G                         C\nIt is well (it is well) with my soul (with my soul),\n      F           C         G7 C\nIt is well, it is well with my soul.\n\n[Verse 2]\n       C                           F             C\nThough Satan should buffet, though trials should come,\n                            G\nlet this blest assurance control,\n     C                      F          C\nthat Christ has regarded my helpless estate,\n         G            G7           C\nand hath shed His own blood for my soul.\n\n[Verse 3]\n   C                          F        C\nMy sin— oh, the bliss of this glorious thought!—\n                            G\nmy sin, not in part but the whole,\n   C                          F          C\nis nailed to the cross, and I bear it no more,\n           G                G7         C\npraise the Lord, praise the Lord, O my soul!\n\n[Verse 4]\n    C                           F              C\nAnd Lord, haste the day when my faith shall be sight,\n                               G\nthe clouds be rolled back as a scroll;\n    C                            F            C\nthe trump shall resound, and the Lord shall descend,\n     G         G7           C\neven so, it is well with my soul.\n",
-   "updated": 1796858020110
+   "check": ""
   },
   {
    "id": "hymn-it-is-well-full",
@@ -239,9 +239,9 @@
    "notes": "Words: Horatio G. Spafford, 1873. Music: VILLE DU HAVRE, Philip P. Bliss, 1876. Public domain. Full version: passing and gospel chords; the plain version is \"It Is Well with My Soul\".",
    "singers": "",
    "link": "",
-   "ccli": "Public domain",
+   "ccli": "",
    "text": "[Verse 1]\n     C            C/E     F       G7 C\nWhen peace like a river attendeth my way,\n     Am      D7/F#            G\nwhen sorrows like sea billows roll;\n    C       C7/E           F         Fm C/G\nwhatever my lot, Thou hast taught me to say,\n   Am D7          G7           C\nIt is well, it is well with my soul.\n\n[Chorus]\n      G           G7            C             C7\nIt is well (it is well) with my soul (with my soul),\n      F     Fm    C/E  Am   D7 G7 C\nIt is well, it is well with my soul.\n\n[Verse 2]\n       C            C/E            F      G7     C\nThough Satan should buffet, though trials should come,\n    Am         D7/F#        G\nlet this blest assurance control,\n     C            C7/E      F        Fm C/G\nthat Christ has regarded my helpless estate,\n    Am   D7           G7           C\nand hath shed His own blood for my soul.\n\n[Verse 3]\n   C            C/E           F    G7  C\nMy sin— oh, the bliss of this glorious thought!—\n   Am       D7/F#           G\nmy sin, not in part but the whole,\n   C             C7/E         F       Fm C/G\nis nailed to the cross, and I bear it no more,\n       Am  D7               G7         C\npraise the Lord, praise the Lord, O my soul!\n\n[Verse 4]\n    C               C/E         F           G7 C\nAnd Lord, haste the day when my faith shall be sight,\n    Am        D7/F#            G\nthe clouds be rolled back as a scroll;\n    C             C7/E           F          Fm C/G\nthe trump shall resound, and the Lord shall descend,\n Am  D7        G7           C\neven so, it is well with my soul.\n",
-   "updated": 1796858020110
+   "check": "The chords are MSP Musician's own arrangement of this hymn tune, with gospel passing chords, and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-what-a-friend",
@@ -255,9 +255,9 @@
    "notes": "Words: Joseph M. Scriven, c. 1855. Music: CONVERSE, Charles C. Converse, 1868. Public domain. Chords arranged for MSP Musician.",
    "singers": "",
    "link": "",
-   "ccli": "Public domain",
+   "ccli": "",
    "text": "[Verse 1]\nF                        Bb\nWhat a friend we have in Jesus,\nF                C\nall our sins and griefs to bear!\nF                   Bb\nWhat a privilege to carry\nF             C7     F\neverything to God in prayer!\nC7              F\nO what peace we often forfeit,\nBb     F                C\nO what needless pain we bear,\nF                     Bb\nall because we do not carry\nF             C7     F\neverything to God in prayer!\n\n[Verse 2]\nF                      Bb\nHave we trials and temptations?\nF                C\nIs there trouble anywhere?\nF                     Bb\nWe should never be discouraged;\nF              C7      F\ntake it to the Lord in prayer.\nC7            F\nCan we find a friend so faithful\nBb       F               C\nwho will all our sorrows share?\nF                     Bb\nJesus knows our every weakness;\nF              C7      F\ntake it to the Lord in prayer.\n\n[Verse 3]\nF                     Bb\nAre we weak and heavy laden,\nF               C\ncumbered with a load of care?\nF                          Bb\nPrecious Savior, still our refuge;\nF              C7      F\ntake it to the Lord in prayer.\nC7               F\nDo thy friends despise, forsake thee?\nBb      F              C\nTake it to the Lord in prayer!\nF                          Bb\nIn His arms He'll take and shield thee;\nF                C7     F\nthou wilt find a solace there.\n",
-   "updated": 1796858020110
+   "check": ""
   },
   {
    "id": "hymn-what-a-friend-full",
@@ -271,9 +271,9 @@
    "notes": "Words: Joseph M. Scriven, c. 1855. Music: CONVERSE, Charles C. Converse, 1868. Public domain. Full version: passing and gospel chords; the plain version is \"What a Friend We Have in Jesus\".",
    "singers": "",
    "link": "",
-   "ccli": "Public domain",
+   "ccli": "",
    "text": "[Verse 1]\nF             F7/A Bb Bbm F/C\nWhat a friend we have in Jesus,\nF       Dm       G7        C\nall our sins and griefs to bear!\nF          F7/A Bb Bbm F/C\nWhat a privilege to carry\nDm   Gm7      C7     F\neverything to God in prayer!\nC      C7       F     F7\nO what peace we often forfeit,\nBb     F/A      G7      C\nO what needless pain we bear,\nF           F7/A Bb Bbm F/C\nall because we do not carry\nDm   Gm7      C7     F\neverything to God in prayer!\n\n[Verse 2]\nF          F7/A Bb Bbm F/C\nHave we trials and temptations?\nF        Dm      G7 C\nIs there trouble anywhere?\nF            F7/A Bb Bbm F/C\nWe should never be discouraged;\nDm      Gm7    C7      F\ntake it to the Lord in prayer.\nC      C7     F         F7\nCan we find a friend so faithful\nBb       F/A     G7      C\nwho will all our sorrows share?\nF           F7/A Bb Bbm F/C\nJesus knows our every weakness;\nDm      Gm7    C7      F\ntake it to the Lord in prayer.\n\n[Verse 3]\nF           F7/A Bb Bbm F/C\nAre we weak and heavy laden,\nF        Dm     G7      C\ncumbered with a load of care?\nF           F7/A Bb    Bbm F/C\nPrecious Savior, still our refuge;\nDm      Gm7    C7      F\ntake it to the Lord in prayer.\nC      C7        F         F7\nDo thy friends despise, forsake thee?\nBb      F/A    G7      C\nTake it to the Lord in prayer!\nF           F7/A  Bb   Bbm F/C\nIn His arms He'll take and shield thee;\nDm        Gm7    C7     F\nthou wilt find a solace there.\n",
-   "updated": 1796858020110
+   "check": "The chords are MSP Musician's own arrangement of this hymn tune, with gospel passing chords, and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-rock-of-ages",
@@ -287,9 +287,9 @@
    "notes": "Words: Augustus M. Toplady, 1776. Music: TOPLADY, Thomas Hastings, 1830. Public domain. Chords arranged for MSP Musician.",
    "singers": "",
    "link": "",
-   "ccli": "Public domain",
+   "ccli": "",
    "text": "[Verse 1]\nC             G7        C\nRock of Ages, cleft for me,\nC      G7             C\nlet me hide myself in Thee;\nC       F     C       G\nlet the water and the blood,\nC        F       C          G\nfrom Thy wounded side which flowed,\nC             G7     C\nbe of sin the double cure;\nC         G7                C\nsave from wrath and make me pure.\n\n[Verse 2]\nC              G7    C\nNot the labors of my hands\nC      G7               C\ncan fulfill Thy law's demands;\nC        F       C       G\ncould my zeal no respite know,\nC        F        C    G\ncould my tears forever flow,\nC                 G7   C\nall for sin could not atone;\nC         G7              C\nThou must save, and Thou alone.\n\n[Verse 3]\nC             G7     C\nNothing in my hand I bring,\nC      G7             C\nsimply to the cross I cling;\nC      F       C        G\nnaked, come to Thee for dress;\nC         F       C        G\nhelpless, look to Thee for grace;\nC              G7       C\nfoul, I to the fountain fly;\nC        G7           C\nwash me, Savior, or I die.\n\n[Verse 4]\nC                 G7       C\nWhile I draw this fleeting breath,\nC         G7                  C\nwhen mine eyes shall close in death,\nC      F       C        G\nwhen I soar to worlds unknown,\nC        F      C        G\nsee Thee on Thy judgment throne,\nC             G7        C\nRock of Ages, cleft for me,\nC      G7             C\nlet me hide myself in Thee.\n",
-   "updated": 1796858020110
+   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-nearer-my-god",
@@ -303,9 +303,9 @@
    "notes": "Words: Sarah F. Adams, 1841. Music: BETHANY, Lowell Mason, 1856. Public domain. Chords arranged for MSP Musician.",
    "singers": "",
    "link": "",
-   "ccli": "Public domain",
+   "ccli": "",
    "text": "[Verse 1]\nG               C  G\nNearer, my God, to Thee,\nG      D  G\nnearer to Thee!\nG                 C G\nE'en though it be a cross\nG        D   G\nthat raiseth me;\nD                 D7    G\nstill all my song shall be\nG               C  G\nnearer, my God, to Thee;\nG               C  G\nnearer, my God, to Thee,\nG      D7 G\nnearer to Thee!\n\n[Verse 2]\nG                  C  G\nThough like the wanderer,\nG       D    G\nthe sun gone down,\nG            C   G\ndarkness be over me,\nG       D G\nmy rest a stone;\nD                D7  G\nyet in my dreams I'd be\nG               C  G\nnearer, my God, to Thee;\nG               C  G\nnearer, my God, to Thee,\nG      D7 G\nnearer to Thee!\n\n[Verse 3]\nG                 C G\nThere let the way appear,\nG       D  G\nsteps unto heav'n;\nG                 C   G\nall that Thou sendest me,\nG     D  G\nin mercy giv'n;\nD             D7 G\nangels to beckon me\nG               C  G\nnearer, my God, to Thee;\nG               C  G\nnearer, my God, to Thee,\nG      D7 G\nnearer to Thee!\n\n[Verse 4]\nG                C   G\nThen, with my waking thoughts\nG           D   G\nbright with Thy praise,\nG             C G\nout of my stony griefs\nG      D    G\nBethel I'll raise;\nD             D7 G\nso by my woes to be\nG               C  G\nnearer, my God, to Thee;\nG               C  G\nnearer, my God, to Thee,\nG      D7 G\nnearer to Thee!\n\n[Verse 5]\nG            C   G\nOr if, on joyful wing\nG        D   G\ncleaving the sky,\nG                    C  G\nsun, moon, and stars forgot,\nG      D G\nupward I fly,\nD                 D7    G\nstill all my song shall be\nG               C  G\nnearer, my God, to Thee;\nG               C  G\nnearer, my God, to Thee,\nG      D7 G\nnearer to Thee!\n",
-   "updated": 1796858020110
+   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-jesus-paid-it-all",
@@ -319,9 +319,9 @@
    "notes": "Words: Elvina M. Hall, 1865. Music: ALL TO CHRIST, John T. Grape, 1868. Public domain. Chords arranged for MSP Musician.",
    "singers": "",
    "link": "",
-   "ccli": "Public domain",
+   "ccli": "",
    "text": "[Verse 1]\n  D               G\nI hear the Savior say,\n     D                  A\n“Thy strength indeed is small;\nD                  G         D\nchild of weakness, watch and pray,\n        A               D\nfind in Me thine all in all.”\n\n[Chorus]\nD             G\nJesus paid it all,\nD            A\nall to Him I owe;\nD              G       D\nsin had left a crimson stain,\n   A                  D\nHe washed it white as snow.\n\n[Verse 2]\n      D            G\nLord, now indeed I find\n    D                 A\nThy pow'r, and Thine alone,\nD              G       D\ncan change the leper's spots\n         A            D\nand melt the heart of stone.\n\n[Verse 3]\n    D                 G\nFor nothing good have I\n     D               A\nwhereby Thy grace to claim;\nD            G        D\nI'll wash my garments white\n       A                  D\nin the blood of Calv'ry's Lamb.\n\n[Verse 4]\n    D                G\nAnd when, before the throne,\n  D               A\nI stand in Him complete,\n D             G       D\n“Jesus died my soul to save,”\n        A             D\nmy lips shall still repeat.\n",
-   "updated": 1796858020110
+   "check": "Verse 2, Verse 3, Verse 4 have lines with a different number of syllables from verse 1, so a few chords there were fitted as a best guess: check where they land. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-come-thou-fount",
@@ -335,9 +335,9 @@
    "notes": "Words: Robert Robinson, 1758. Music: NETTLETON, Wyeth's Repository of Sacred Music, 1813. Public domain. Chords arranged for MSP Musician.",
    "singers": "",
    "link": "",
-   "ccli": "Public domain",
+   "ccli": "",
    "text": "[Verse 1]\nD          A7    D             A\nCome, Thou Fount of every blessing,\nD             G  D    A7  D\ntune my heart to sing Thy grace;\nD       A7    D             A\nstreams of mercy, never ceasing,\nD        G     D  A7      D\ncall for songs of loudest praise.\nD             A         D\nTeach me some melodious sonnet,\nA7      D       G        A\nsung by flaming tongues above.\nD      A7         D              A\nPraise the mount! I'm fixed upon it,\nD        G   D A7      D\nmount of Thy redeeming love.\n\n[Verse 2]\nD      A7    D       A\nHere I raise my Ebenezer;\nD         G   D    A7   D\nhither by Thy help I've come;\nD   A7      D               A\nand I hope, by Thy good pleasure,\nD      G  D A7      D\nsafely to arrive at home.\nD            A         D\nJesus sought me when a stranger,\nA7        D        G       A\nwand'ring from the fold of God;\nD   A7    D              A\nHe, to rescue me from danger,\nD    G     D   A7       D\ninterposed His precious blood.\n\n[Verse 3]\nD    A7    D               A\nO to grace how great a debtor\nD         G  D        A7 D\ndaily I'm constrained to be!\nD   A7      D               A\nLet Thy goodness, like a fetter,\nD       G  D      A7       D\nbind my wand'ring heart to Thee.\nD           A            D\nProne to wander, Lord, I feel it,\nA7       D         G     A\nprone to leave the God I love;\nD      A7        D               A\nhere's my heart, O take and seal it;\nD       G   D   A7      D\nseal it for Thy courts above.\n",
-   "updated": 1796858020110
+   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-all-hail-the-power",
@@ -351,9 +351,9 @@
    "notes": "Words: Edward Perronet, 1779; altered by John Rippon, 1787. Music: CORONATION, Oliver Holden, 1793. Public domain. Chords arranged for MSP Musician.",
    "singers": "",
    "link": "",
-   "ccli": "Public domain",
+   "ccli": "",
    "text": "[Verse 1]\n    G        C        G      D\nAll hail the pow'r of Jesus' name!\n    G      A7        D\nLet angels prostrate fall;\n      G         D     G  D\nbring forth the royal diadem,\n    G         C    D7 G\nand crown Him Lord of all.\n      G         C     G  D\nBring forth the royal diadem,\n    G         C    D7 G\nand crown Him Lord of all.\n\n[Verse 2]\n   G      C       G        D\nYe chosen seed of Israel's race,\n   G        A7       D\nye ransomed from the fall,\n     G       D         G      D\nhail Him who saves you by His grace,\n    G         C    D7 G\nand crown Him Lord of all.\n     G       C         G      D\nHail Him who saves you by His grace,\n    G         C    D7 G\nand crown Him Lord of all.\n\n[Verse 3]\n    G     C        G     D\nLet every kindred, every tribe\n   G       A7       D\non this terrestrial ball,\n   G       D    G   D\nto Him all majesty ascribe,\n    G         C    D7 G\nand crown Him Lord of all.\n   G       C    G   D\nTo Him all majesty ascribe,\n    G         C    D7 G\nand crown Him Lord of all.\n\n[Verse 4]\n  G         C      G      D\nO that with yonder sacred throng\n   G      A7       D\nwe at His feet may fall!\n      G        D   G       D\nWe'll join the everlasting song,\n    G         C    D7 G\nand crown Him Lord of all.\n      G        C   G       D\nWe'll join the everlasting song,\n    G         C    D7 G\nand crown Him Lord of all.\n",
-   "updated": 1796858020110
+   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-standing-on-the-promises",
@@ -367,9 +367,9 @@
    "notes": "Words and music: R. Kelso Carter, 1886. Public domain. Chords arranged for MSP Musician.",
    "singers": "",
    "link": "",
-   "ccli": "Public domain",
+   "ccli": "",
    "text": "[Verse 1]\nC\nStanding on the promises of Christ my King,\nC                            G\nthrough eternal ages let His praises ring;\nC                            F         C\nglory in the highest, I will shout and sing,\nC               G7          C\nstanding on the promises of God.\n\n[Chorus]\nC\nStanding, standing,\nG                                  C\nstanding on the promises of God my Savior;\nC         F\nstanding, standing,\n    G7                          C\nI'm standing on the promises of God.\n\n[Verse 2]\nC\nStanding on the promises that cannot fail,\nC                                    G\nwhen the howling storms of doubt and fear assail,\nC                           F        C\nby the living Word of God I shall prevail,\nC               G7          C\nstanding on the promises of God.\n\n[Verse 3]\nC\nStanding on the promises I now can see\nC                                 G\nperfect, present cleansing in the blood for me;\nC                             F            C\nstanding in the liberty where Christ makes free,\nC               G7          C\nstanding on the promises of God.\n\n[Verse 4]\nC\nStanding on the promises of Christ the Lord,\nC                         G\nbound to Him eternally by love's strong cord,\nC                         F        C\novercoming daily with the Spirit's sword,\nC               G7          C\nstanding on the promises of God.\n\n[Verse 5]\nC\nStanding on the promises I cannot fall,\nC                             G\nlist'ning every moment to the Spirit's call,\nC                          F      C\nresting in my Savior as my all in all,\nC               G7          C\nstanding on the promises of God.\n",
-   "updated": 1796858020110
+   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-nothing-but-the-blood",
@@ -383,9 +383,9 @@
    "notes": "Words and music: Robert Lowry, 1876. Public domain. Chords arranged for MSP Musician.",
    "singers": "",
    "link": "",
-   "ccli": "Public domain",
+   "ccli": "",
    "text": "[Verse 1]\nG                     C\nWhat can wash away my sin?\nG               D        G\nNothing but the blood of jesus;\nG                       C\nwhat can make me whole again?\nG               D        G\nNothing but the blood of jesus.\n\n[Chorus]\n    G               C\nOh! precious is the flow\n              G\nthat makes me white as snow;\n         C       G\nno other fount I know,\nG               D        G\nnothing but the blood of Jesus.\n\n[Verse 2]\nG                    C\nFor my pardon this I see:\nG               D        G\nnothing but the blood of Jesus;\nG                        C\nfor my cleansing this my plea:\nG               D        G\nnothing but the blood of Jesus.\n\n[Verse 3]\nG                    C\nNothing can for sin atone:\nG               D        G\nnothing but the blood of Jesus;\nG                          C\nnaught of good that I have done:\nG               D        G\nnothing but the blood of Jesus.\n\n[Verse 4]\nG                       C\nThis is all my hope and peace:\nG               D        G\nnothing but the blood of Jesus;\nG                       C\nthis is all my righteousness:\nG               D        G\nnothing but the blood of Jesus.\n",
-   "updated": 1796858020110
+   "check": ""
   },
   {
    "id": "hymn-nothing-but-the-blood-full",
@@ -399,9 +399,9 @@
    "notes": "Words and music: Robert Lowry, 1876. Public domain. Full version: passing and gospel chords; the plain version is \"Nothing but the Blood\".",
    "singers": "",
    "link": "",
-   "ccli": "Public domain",
+   "ccli": "",
    "text": "[Verse 1]\nG              G7     C\nWhat can wash away my sin?\nG/D     Em      A7    D7 G\nNothing but the blood of jesus;\nG                G7     C\nwhat can make me whole again?\nG/D     Em      A7    D7 G\nNothing but the blood of jesus.\n\n[Chorus]\n    G        G7     C\nOh! precious is the flow\n     Cm       G        E7\nthat makes me white as snow;\n   Am7   D7      G\nno other fount I know,\nG/D     Em      A7    D7 G\nnothing but the blood of Jesus.\n\n[Verse 2]\nG             G7     C\nFor my pardon this I see:\nG/D     Em      A7    D7 G\nnothing but the blood of Jesus;\nG                G7      C\nfor my cleansing this my plea:\nG/D     Em      A7    D7 G\nnothing but the blood of Jesus.\n\n[Verse 3]\nG               G7   C\nNothing can for sin atone:\nG/D     Em      A7    D7 G\nnothing but the blood of Jesus;\nG                   G7     C\nnaught of good that I have done:\nG/D     Em      A7    D7 G\nnothing but the blood of Jesus.\n\n[Verse 4]\nG              G7       C\nThis is all my hope and peace:\nG/D     Em      A7    D7 G\nnothing but the blood of Jesus;\nG              G7       C\nthis is all my righteousness:\nG/D     Em      A7    D7 G\nnothing but the blood of Jesus.\n",
-   "updated": 1796858020110
+   "check": "The chords are MSP Musician's own arrangement of this hymn tune, with gospel passing chords, and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-power-in-the-blood",
@@ -415,9 +415,9 @@
    "notes": "Words and music: Lewis E. Jones, 1899. Public domain. Chords arranged for MSP Musician.",
    "singers": "",
    "link": "",
-   "ccli": "Public domain",
+   "ccli": "",
    "text": "[Verse 1]\n             Bb\nWould you be free from the burden of sin?\n                     Eb                  Bb\nThere's pow'r in the blood, pow'r in the blood;\n               Bb             F\nWould you o'er evil a victory win?\n        F         F7           Bb\nThere's wonderful pow'r in the blood.\n\n[Chorus]\n         Bb            Eb            Bb\nThere is pow'r, pow'r, wonderworking pow'r\n                    F\nin the blood of the Lamb;\n         Bb            Eb            Bb\nthere is pow'r, pow'r, wonderworking pow'r\n       F                     Bb\nin the precious blood of the Lamb.\n\n[Verse 2]\n             Bb\nWould you be free from your passion and pride?\n                     Eb                  Bb\nThere's pow'r in the blood, pow'r in the blood;\n           Bb                     F\nCome for a cleansing to Calvary's tide;\n        F         F7           Bb\nThere's wonderful pow'r in the blood.\n\n[Verse 3]\n             Bb\nWould you be whiter, much whiter than snow?\n                     Eb                  Bb\nThere's pow'r in the blood, pow'r in the blood;\n               Bb                     F\nSin stains are lost in its lifegiving flow;\n        F         F7           Bb\nThere's wonderful pow'r in the blood.\n\n[Verse 4]\n             Bb\nWould you do service for Jesus your King?\n                     Eb                  Bb\nThere's pow'r in the blood, pow'r in the blood;\n               Bb                   F\nWould you live daily His praises to sing?\n        F         F7           Bb\nThere's wonderful pow'r in the blood.\n",
-   "updated": 1796858020110
+   "check": ""
   },
   {
    "id": "hymn-leaning-on-the-everlasting-arms",
@@ -431,9 +431,9 @@
    "notes": "Words: Elisha A. Hoffman, 1887. Music: Anthony J. Showalter, 1887. Public domain. Chords arranged for MSP Musician.",
    "singers": "",
    "link": "",
-   "ccli": "Public domain",
+   "ccli": "",
    "text": "[Verse 1]\n       G\nWhat a fellowship, what a joy divine,\nC              G           D\nleaning on the everlasting arms;\n       G\nwhat a blessedness, what a peace is mine,\nC              G       D   G\nleaning on the everlasting arms.\n\n[Chorus]\nG        C\nLeaning, leaning,\nG                         D\nsafe and secure from all alarms;\nG        C\nleaning, leaning,\nG              D           G\nLeaning on the everlasting arms.\n\n[Verse 2]\n        G\nOh, how sweet to walk in this pilgrim way,\nC              G           D\nleaning on the everlasting arms;\n        G\noh, how bright the path grows from day to day,\nC              G       D   G\nleaning on the everlasting arms.\n\n[Verse 3]\n          G\nWhat have I to dread, what have I to fear,\nC              G           D\nleaning on the everlasting arms?\n       G\nI have blessed peace with my Lord so near,\nC              G       D   G\nleaning on the everlasting arms.\n",
-   "updated": 1796858020110
+   "check": ""
   },
   {
    "id": "hymn-leaning-on-the-everlasting-arms-full",
@@ -447,9 +447,9 @@
    "notes": "Words: Elisha A. Hoffman, 1887. Music: Anthony J. Showalter, 1887. Public domain. Full version: passing and gospel chords; the plain version is \"Leaning on the Everlasting Arms\".",
    "singers": "",
    "link": "",
-   "ccli": "Public domain",
+   "ccli": "",
    "text": "[Verse 1]\n       G           G/B    C     G\nWhat a fellowship, what a joy divine,\nC       Cm     G/D E7  A7  D7\nleaning on the everlasting arms;\n       G            G7/B   C        E7\nwhat a blessedness, what a peace is mine,\nAm      Cm     G/D D7      G\nleaning on the everlasting arms.\n\n[Chorus]\nG        C\nLeaning, leaning,\nG/D      B7     Em       A7 D7\nsafe and secure from all alarms;\nG   G7   C   C#dim\nleaning, leaning,\nG/D     E7     Am7 D7      G\nLeaning on the everlasting arms.\n\n[Verse 2]\n        G             G/B     C       G\nOh, how sweet to walk in this pilgrim way,\nC       Cm     G/D E7  A7  D7\nleaning on the everlasting arms;\n        G               G7/B       C      E7\noh, how bright the path grows from day to day,\nAm      Cm     G/D D7      G\nleaning on the everlasting arms.\n\n[Verse 3]\n          G           G/B       C    G\nWhat have I to dread, what have I to fear,\nC       Cm     G/D E7  A7  D7\nleaning on the everlasting arms?\n       G             G7/B    C       E7\nI have blessed peace with my Lord so near,\nAm      Cm     G/D D7      G\nleaning on the everlasting arms.\n",
-   "updated": 1796858020110
+   "check": "The chords are MSP Musician's own arrangement of this hymn tune, with gospel passing chords, and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-count-your-blessings",
@@ -463,9 +463,9 @@
    "notes": "Words: Johnson Oatman Jr., 1897. Music: Edwin O. Excell, 1897. Public domain. Chords arranged for MSP Musician.",
    "singers": "",
    "link": "",
-   "ccli": "Public domain",
+   "ccli": "",
    "text": "[Verse 1]\nD                D\nWhen upon life's billows you are tempesttossed,\n                A                         D\nwhen you are discouraged, thinking all is lost,\n                G                    D\ncount your many blessings, name them one by one,\n               A                            D\nand it will surprise you what the Lord hath done.\n\n[Chorus]\nD                     G                D\nCount your blessings, name them one by one;\n                      E7                A\ncount your blessings, see what God hath done!\nD                     G                D\nCount your blessings, name them one by one;\n                G          D        A7       D\ncount your many blessings, see what God hath done.\n\n[Verse 2]\nD            D\nAre you ever burdened with a load of care?\n                    A                       D\nDoes the cross seem heavy you are called to bear?\n                G                D\nCount your many blessings, every doubt will fly,\n                  A                      D\nand you will keep singing as the days go by.\n\n[Verse 3]\nD                D\nWhen you look at others with their lands and gold,\n                      A                         D\nthink that Christ has promised you His wealth untold;\n                G                D\ncount your many blessings, money cannot buy\n               A                       D\nyour reward in heaven nor your home on high.\n\n[Verse 4]\nD           D\nSo amid the conflict, whether great or small,\n             A                     D\ndo not be discouraged, God is over all;\n                G                 D\ncount your many blessings, angels will attend,\n                 A                          D\nhelp and comfort give you to your journey's end.\n",
-   "updated": 1796858020110
+   "check": ""
   },
   {
    "id": "hymn-just-as-i-am",
@@ -479,9 +479,9 @@
    "notes": "Words: Charlotte Elliott, 1835. Music: WOODWORTH, William B. Bradbury, 1849. Public domain. Chords arranged for MSP Musician.",
    "singers": "",
    "link": "",
-   "ccli": "Public domain",
+   "ccli": "",
    "text": "[Verse 1]\nD         G       D\nJust as I am, without one plea,\n             A                  D\nbut that Thy blood was shed for me,\n              G          D       A\nand that Thou bidd'st me come to Thee,\n  D       G      D     A7 D\nO Lamb of God, I come! I come!\n\n[Verse 2]\nD         G       D\nJust as I am, and waiting not\n          A                D\nto rid my soul of one dark blot,\n              G         D            A\nto Thee whose blood can cleanse each spot,\n  D       G      D     A7 D\nO Lamb of God, I come! I come!\n\n[Verse 3]\nD         G          D\nJust as I am, though tossed about\n            A                D\nwith many a conflict, many a doubt,\n              G         D       A\nfightings and fears within, without,\n  D       G      D     A7 D\nO Lamb of God, I come! I come!\n\n[Verse 4]\nD         G         D\nJust as I am, poor, wretched, blind;\n               A              D\nsight, riches, healing of the mind,\n           G       D       A\nyea, all I need in Thee to find,\n  D       G      D     A7 D\nO Lamb of God, I come! I come!\n\n[Verse 5]\nD         G        D\nJust as I am, Thou wilt receive,\n              A                  D\nwilt welcome, pardon, cleanse, relieve;\n            G       D   A\nbecause Thy promise I believe,\n  D       G      D     A7 D\nO Lamb of God, I come! I come!\n",
-   "updated": 1796858020110
+   "check": "Verse 3 has lines with a different number of syllables from verse 1, so a few chords there were fitted as a best guess: check where they land. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-trust-and-obey",
@@ -495,9 +495,9 @@
    "notes": "Words: John H. Sammis, 1887. Music: Daniel B. Towner, 1887. Public domain. Chords arranged for MSP Musician.",
    "singers": "",
    "link": "",
-   "ccli": "Public domain",
+   "ccli": "",
    "text": "[Verse 1]\n        F\nWhen we walk with the Lord\n\nin the light of His Word,\n       C7                    F\nwhat a glory He sheds on our way!\n         F\nWhile we do His good will,\n    Bb\nHe abides with us still,\n         F            C7         F\nand with all who will trust and obey.\n\n[Chorus]\nF          Bb\nTrust and obey,\n            F\nfor there's no other way\n      C7\nto be happy in Jesus,\n       F         C7 F\nbut to trust and obey.\n\n[Verse 2]\n      F\nNot a shadow can rise,\n\nnot a cloud in the skies,\n        C7                       F\nbut His smile quickly drives it away;\n      F\nnot a doubt or a fear,\n      Bb\nnot a sigh or a tear,\n     F             C7         F\ncan abide while we trust and obey.\n\n[Verse 3]\n      F\nNot a burden we bear,\n\nnot a sorrow we share,\n        C7                    F\nbut our toil He doth richly repay;\n      F\nnot a grief or a loss,\n      Bb\nnot a frown or a cross,\n       F           C7         F\nbut is blest if we trust and obey.\n\n[Verse 4]\n       F\nBut we never can prove\n\nthe delights of His love\n      C7                  F\nuntil all on the altar we lay;\n        F\nfor the favor He shows,\n        Bb\nfor the joy He bestows,\n        F             C7         F\nare for them who will trust and obey.\n\n[Verse 5]\n        F\nThen in fellowship sweet\n\nwe will sit at His feet,\n         C7                      F\nor we'll walk by His side in the way;\n        F\nwhat He says we will do,\n         Bb\nwhere He sends we will go;\n      F          C7         F\nnever fear, only trust and obey.\n",
-   "updated": 1796858020110
+   "check": ""
   },
   {
    "id": "hymn-sweet-hour-of-prayer",
@@ -511,9 +511,9 @@
    "notes": "Words: William W. Walford, 1845. Music: SWEET HOUR, William B. Bradbury, 1861. Public domain. Chords arranged for MSP Musician.",
    "singers": "",
    "link": "",
-   "ccli": "Public domain",
+   "ccli": "",
    "text": "[Verse 1]\nD                           G       D\nSweet hour of prayer! sweet hour of prayer!\n                     A\nthat calls me from a world of care,\n    D             G        D\nand bids me at my Father's throne\n                      A      D\nmake all my wants and wishes known.\n   D                       A\nIn seasons of distress and grief,\n   A7                     D\nmy soul has often found relief,\n    D               G         D\nand oft escaped the tempter's snare\n                     A       D\nby thy return, sweet hour of prayer!\n\n[Verse 2]\nD                           G       D\nSweet hour of prayer! sweet hour of prayer!\n                     A\nthe joys I feel, the bliss I share\n   D                   G       D\nof those whose anxious spirits burn\n                        A     D\nwith strong desires for thy return!\n     D                    A\nWith such I hasten to the place\n      A7                      D\nwhere God my Savior shows His face,\n    D              G       D\nand gladly take my station there,\n                         A       D\nand wait for thee, sweet hour of prayer!\n\n[Verse 3]\nD                           G       D\nSweet hour of prayer! sweet hour of prayer!\n                     A\nthy wings shall my petition bear\n   D                   G       D\nto Him whose truth and faithfulness\n                   A       D\nengage the waiting soul to bless.\n    D                         A\nAnd since He bids me seek His face,\n  A7                            D\nbelieve His word, and trust His grace,\n     D              G     D\nI'll cast on Him my every care,\n                         A       D\nand wait for thee, sweet hour of prayer!\n",
-   "updated": 1796858020110
+   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
   },
   {
    "id": "hymn-to-god-be-the-glory",
@@ -527,9 +527,9 @@
    "notes": "Words: Fanny J. Crosby, 1875. Music: William H. Doane, 1875. Public domain. Chords arranged for MSP Musician.",
    "singers": "",
    "link": "",
-   "ccli": "Public domain",
+   "ccli": "",
    "text": "[Verse 1]\n   G                                      D\nTo God be the glory, great things He hath done;\n   G                          C           D\nso loved He the world that He gave us His Son,\n    G                    C            G\nwho yielded His life an atonement for sin,\n    D                        D7         G\nand opened the lifegate that all may go in.\n\n[Chorus]\nD\nPraise the Lord, praise the Lord,\n                       G\nlet the earth hear His voice!\nD\nPraise the Lord, praise the Lord,\n                 G\nlet the people rejoice!\n                             C         G\nO come to the Father through Jesus the Son,\n    D                   D7                   G\nand give Him the glory, great things He hath done.\n\n[Verse 2]\n  G                                   D\nO perfect redemption, the purchase of blood,\n   G                  C          D\nto every believer the promise of God;\n    G                   C       G\nthe vilest offender who truly believes,\n     D                   D7       G\nthat moment from Jesus a pardon receives.\n\n[Verse 3]\n      G                                              D\nGreat things He hath taught us, great things He hath done,\n    G                           C         D\nand great our rejoicing through Jesus the Son;\n    G                      C            G\nbut purer, and higher, and greater will be\n    D                           D7       G\nour wonder, our transport, when Jesus we see.\n",
-   "updated": 1796858020110
+   "check": ""
   },
   {
    "id": "hymn-jesus-keep-me-near-the-cross",
@@ -543,9 +543,9 @@
    "notes": "Words: Fanny J. Crosby, 1869. Music: NEAR THE CROSS, William H. Doane, 1869. Public domain. Chords arranged for MSP Musician.",
    "singers": "",
    "link": "",
-   "ccli": "Public domain",
+   "ccli": "",
    "text": "[Verse 1]\nF              Bb       F\nJesus, keep me near the cross;\n                 C\nthere a precious fountain,\nF              Bb      F\nfree to all, a healing stream,\n           C7        F\nflows from Calv'ry's mountain.\n\n[Chorus]\n       F             Bb\nIn the cross, in the cross,\n      F     C\nbe my glory ever;\n        F             Bb    F\ntill my raptured soul shall find\n     C7         F\nrest beyond the river.\n\n[Verse 2]\nF                 Bb        F\nNear the cross, a trembling soul,\n               C\nlove and mercy found me;\nF                    Bb      F\nthere the bright and morning star\n          C7     F\nsheds its beams around me.\n\n[Verse 3]\nF                 Bb      F\nNear the cross! O Lamb of God,\n                   C\nbring its scenes before me;\nF                 Bb     F\nhelp me walk from day to day\n         C7      F\nwith its shadows o'er me.\n\n[Verse 4]\nF                   Bb        F\nNear the cross I'll watch and wait,\n                 C\nhoping, trusting ever,\nF                Bb     F\ntill I reach the golden strand\n       C7       F\njust beyond the river.\n",
-   "updated": 1796858020110
+   "check": ""
   },
   {
    "id": "hymn-sweet-by-and-by",
@@ -559,9 +559,329 @@
    "notes": "Words: Sanford F. Bennett, 1868. Music: Joseph P. Webster, 1868. Public domain. Chords arranged for MSP Musician.",
    "singers": "",
    "link": "",
-   "ccli": "Public domain",
+   "ccli": "",
    "text": "[Verse 1]\n          G\nThere's a land that is fairer than day,\n                    D       D7\nand by faith we can see it afar;\n        G            C        G\nfor the Father waits over the way\n      D         D7             G\nto prepare us a dwelling place there.\n\n[Chorus]\n       G\nIn the sweet by and by,\n                      D         G\nwe shall meet on that beautiful shore;\n       G            C\nin the sweet by and by,\n         G            D         G\nwe shall meet on that beautiful shore.\n\n[Verse 2]\n         G\nWe shall sing on that beautiful shore\n              D            D7\nthe melodious songs of the blest;\n        G             C         G\nand our spirits shall sorrow no more,\n      D            D7          G\nnot a sigh for the blessing of rest.\n\n[Verse 3]\n       G\nTo our bountiful Father above,\n                  D          D7\nwe will offer our tribute of praise\n        G        C           G\nfor the glorious gift of His love\n        D              D7         G\nand the blessings that hallow our days.\n",
-   "updated": 1796858020110
+   "check": ""
+  },
+  {
+   "id": "hymn-holy-holy-holy",
+   "title": "Holy, Holy, Holy",
+   "artist": "Reginald Heber & John B. Dykes (public domain)",
+   "key": 2,
+   "bandKey": null,
+   "bpm": "",
+   "time": "4/4",
+   "map": "V1, V2, V3, V4",
+   "notes": "Words: Reginald Heber, 1826. Music: NICAEA, John B. Dykes, 1861. Public domain. Chords arranged for MSP Musician.",
+   "singers": "",
+   "link": "",
+   "ccli": "",
+   "text": "[Verse 1]\nD           Bm    A        D\nHoly, holy, holy! Lord God Almighty!\nG            D           Em         A       D\nEarly in the morning our song shall rise to Thee;\nD           Bm    A    D       E7   A\nHoly, holy, holy, merciful and mighty!\nBm     D        G     D7   G  A7   D\nGod in three Persons, blessed Trinity!\n\n[Verse 2]\nD           Bm        A          D\nHoly, holy, holy! All the saints adore Thee,\nG                  D              Em        A      D\ncasting down their golden crowns around the glassy sea;\nD            Bm       A       D      E7   A\ncherubim and seraphim falling down before Thee,\nBm          D        G   D7 G A7        D\nwhich wert, and art, and evermore shalt be.\n\n[Verse 3]\nD           Bm           A       D\nHoly, holy, holy! though the darkness hide Thee,\nG                 D              Em    A       D\nthough the eye of sinful man Thy glory may not see;\nD             Bm    A        D      E7   A\nonly Thou art holy; there is none beside Thee,\nBm      D         G  D7    G   A7  D\nperfect in pow'r, in love, and purity.\n\n[Verse 4]\nD           Bm    A        D\nHoly, holy, holy! Lord God Almighty!\nG                   D                   Em         A        D\nAll Thy works shall praise Thy name, in earth, and sky, and sea;\nD           Bm    A    D       E7   A\nHoly, holy, holy, merciful and mighty!\nBm     D        G     D7   G  A7   D\nGod in three Persons, blessed Trinity!\n",
+   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Verse 2, Verse 3, Verse 4 have lines with a different number of syllables from verse 1, so a few chords there were fitted as a best guess: check where they land. Send any fixes with Suggest a correction."
+  },
+  {
+   "id": "hymn-crown-him",
+   "title": "Crown Him with Many Crowns",
+   "artist": "Matthew Bridges, Godfrey Thring & George J. Elvey (public domain)",
+   "key": 2,
+   "bandKey": null,
+   "bpm": "",
+   "time": "4/4",
+   "map": "V1, V2, V3, V4",
+   "notes": "Words: Matthew Bridges, 1851 (verses 1, 3); Godfrey Thring, 1874 (verses 2, 4). Music: DIADEMATA, George J. Elvey, 1868. Public domain. Chords arranged for MSP Musician.",
+   "singers": "",
+   "link": "",
+   "ccli": "",
+   "text": "[Verse 1]\nD              A    D\nCrown Him with many crowns,\n    G         A   D\nthe Lamb upon His throne;\nD             G               D\nhark! how the heav'nly anthem drowns\n    E7            A\nall music but its own.\n D                  A\nAwake, my soul, and sing\n   D                A\nof Him who died for thee,\n    D               G         D\nand hail Him as thy matchless King\n        A    A7   D\nthrough all eternity.\n\n[Verse 2]\nD             A       D\nCrown Him the Lord of life,\n    G              A   D\nwho triumphed o'er the grave,\nD           G              D\nwho rose victorious to the strife\n    E7               A\nfor those He came to save.\n    D              A\nHis glories now we sing,\n    D                 A\nwho died, and rose on high,\n    D            G       D\nwho died eternal life to bring,\n    A          A7        D\nand lives that death may die.\n\n[Verse 3]\nD             A       D\nCrown Him the Lord of love;\n  G              A   D\nbehold His hands and side,\nD                 G        D\nthose wounds, yet visible above,\n   E7          A\nin beauty glorified.\n   D            A\nNo angel in the sky\n    D               A\ncan fully bear that sight,\n    D                  G       D\nbut downward bends his burning eye\n   A     A7     D\nat mysteries so bright.\n\n[Verse 4]\nD             A       D\nCrown Him the Lord of heav'n,\n    G          A    D\none with the Father known,\nD            G                  D\none with the Spirit through Him giv'n\n     E7              A\nfrom yonder glorious throne.\n   D               A\nTo Thee be endless praise,\n    D                A\nfor Thou for us hast died;\n   D                     G       D\nbe Thou, O Lord, through endless days\n A         A7   D\nadored and magnified.\n",
+   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+  },
+  {
+   "id": "hymn-o-for-a-thousand-tongues",
+   "title": "O for a Thousand Tongues to Sing",
+   "artist": "Charles Wesley & Carl G. Gläser (public domain)",
+   "key": 7,
+   "bandKey": null,
+   "bpm": "",
+   "time": "3/4",
+   "map": "V1, V2, V3, V4",
+   "notes": "Words: Charles Wesley, 1739. Music: AZMON, Carl G. Gläser, 1828; arr. Lowell Mason, 1839. Public domain. Chords arranged for MSP Musician.",
+   "singers": "",
+   "link": "",
+   "ccli": "",
+   "text": "[Verse 1]\nG       C        G          D\nO for a thousand tongues to sing\n   G       D        G\nmy great Redeemer's praise,\n    D       A7            D\nthe glories of my God and King,\n    G        D7     G\nthe triumphs of His grace!\n\n[Verse 2]\nG           C      G      D\nMy gracious Master and my God,\n  G       D     G\nassist me to proclaim,\n   D              A7             D\nto spread through all the earth abroad\n    G      D7     G\nthe honors of Thy name.\n\n[Verse 3]\nG          C         G          D\nJesus! the name that charms our fears,\n     G        D       G\nthat bids our sorrows cease;\n     D     A7              D\n'tis music in the sinner's ears,\n     G         D7          G\n'tis life, and health, and peace.\n\n[Verse 4]\nG             C        G        D\nHe breaks the pow'r of canceled sin,\n   G        D        G\nHe sets the pris'ner free;\n    D         A7               D\nHis blood can make the foulest clean;\n    G      D7         G\nHis blood availed for me.\n",
+   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+  },
+  {
+   "id": "hymn-abide-with-me",
+   "title": "Abide with Me",
+   "artist": "Henry F. Lyte & William H. Monk (public domain)",
+   "key": 2,
+   "bandKey": null,
+   "bpm": "",
+   "time": "4/4",
+   "map": "V1, V2, V3, V4, V5",
+   "notes": "Words: Henry F. Lyte, 1847. Music: EVENTIDE, William H. Monk, 1861. Public domain. Chords arranged for MSP Musician.",
+   "singers": "",
+   "link": "",
+   "ccli": "",
+   "text": "[Verse 1]\n D             A              G   D\nAbide with me; fast falls the eventide;\n    D        A                   E7  A\nthe darkness deepens; Lord, with me abide.\n     D             G        D        A\nWhen other helpers fail and comforts flee,\nD           A         D  A7        D\nHelp of the helpless, O abide with me.\n\n[Verse 2]\n      D            A               G      D\nSwift to its close ebbs out life's little day;\n        D         A                E7    A\nearth's joys grow dim; its glories pass away;\n       D            G    D       A\nchange and decay in all around I see;\nD          A        D     A7        D\nO Thou who changest not, abide with me.\n\n[Verse 3]\n  D            A          G       D\nI need Thy presence every passing hour;\n     D       A                  E7        A\nwhat but Thy grace can foil the tempter's pow'r?\n     D                G         D        A\nWho, like Thyself, my guide and stay can be?\nD                 A         D  A7        D\nThrough cloud and sunshine, O abide with me.\n\n[Verse 4]\n  D            A            G       D\nI fear no foe, with Thee at hand to bless;\n     D       A                    E7    A\nills have no weight, and tears no bitterness.\n      D                        G          D    A\nWhere is death's sting? Where, grave, thy victory?\nD         A         D     A7        D\nI triumph still, if Thou abide with me.\n\n[Verse 5]\n     D              A         G       D\nHold Thou Thy cross before my closing eyes;\n      D           A                  E7     A\nshine through the gloom and point me to the skies.\n         D                   G            D       A\nHeav'n's morning breaks, and earth's vain shadows flee;\nD           A        D      A7        D\nin life, in death, O Lord, abide with me.\n",
+   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+  },
+  {
+   "id": "hymn-showers-of-blessing",
+   "title": "Showers of Blessing",
+   "artist": "Daniel W. Whittle & James McGranahan (public domain)",
+   "key": 0,
+   "bandKey": null,
+   "bpm": "",
+   "time": "4/4",
+   "map": "V1, Chorus, V2, Chorus, V3, Chorus, V4, Chorus",
+   "notes": "Words: Daniel W. Whittle, 1883. Music: James McGranahan, 1883. Public domain. Chords arranged for MSP Musician.",
+   "singers": "",
+   "link": "",
+   "ccli": "",
+   "text": "[Verse 1]\n C                         F\n“There shall be showers of blessing:”\nC                      G\nthis is the promise of love;\nC                        F\nthere shall be seasons refreshing,\nC             G7      C\nsent from the Savior above.\n\n[Chorus]\nC          F\nShowers of blessing,\nC                      G\nshowers of blessing we need:\nC                       F\nmercydrops round us are falling,\nC           G7         C\nbut for the showers we plead.\n\n[Verse 2]\n C                         F\n“There shall be showers of blessing”—\nC                  G\nprecious reviving again;\nC                      F\nover the hills and the valleys,\nC         G7          C\nsound of abundance of rain.\n\n[Verse 3]\n C                         F\n“There shall be showers of blessing;”\nC                    G\nsend them upon us, O Lord;\nC                   F\ngrant to us now a refreshing,\nC             G7        C\ncome, and now honor Thy Word.\n\n[Verse 4]\n C                         F\n“There shall be showers of blessing:”\nC                       G\nO that today they might fall,\nC                      F\nnow as to God we're confessing,\nC         G7       C\nnow as on Jesus we call!\n",
+   "check": ""
+  },
+  {
+   "id": "hymn-tell-me-the-old-old-story",
+   "title": "Tell Me the Old, Old Story",
+   "artist": "A. Katherine Hankey & William H. Doane (public domain)",
+   "key": 7,
+   "bandKey": null,
+   "bpm": "",
+   "time": "4/4",
+   "map": "V1, Chorus, V2, Chorus, V3, Chorus, V4, Chorus",
+   "notes": "Words: A. Katherine Hankey, 1866. Music: EVANGEL, William H. Doane, 1867. Public domain. Chords arranged for MSP Musician.",
+   "singers": "",
+   "link": "",
+   "ccli": "",
+   "text": "[Verse 1]\nG                C   G\nTell me the old, old story\nG                 D\nof unseen things above,\nG            C      G\nof Jesus and His glory,\nG    D7          G\nof Jesus and His love.\nC       G            D\nTell me the story simply,\nG              D\nas to a little child;\nG             C      G\nfor I am weak and weary,\nG       D7         G\nand helpless and defiled.\n\n[Chorus]\nG                C   G\nTell me the old, old story,\nG                    D\ntell me the old, old story,\nG                C   G\ntell me the old, old story\nG    D7          G\nof Jesus and His love.\n\n[Verse 2]\nG              C  G\nTell me the story slowly,\nG                  D\nthat I may take it in—\nG              C     G\nthat wonderful redemption,\nG        D7      G\nGod's remedy for sin.\nC       G            D\nTell me the story often,\nG               D\nfor I forget so soon;\nG               C      G\nthe “early dew” of morning\nG          D7      G\nhas passed away at noon.\n\n[Verse 3]\nG              C  G\nTell me the story softly,\nG                      D\nwith earnest tones and grave;\nG            C      G\nremember I'm the sinner\nG      D7          G\nwhom Jesus came to save.\nC       G           D\nTell me the story always,\nG                   D\nif you would really be,\nG           C      G\nin any time of trouble,\nG    D7        G\na comforter to me.\n\n[Verse 4]\nG                C   G\nTell me the same old story\nG                      D\nwhen you have cause to fear\nG                    C     G\nthat this world's empty glory\nG      D7         G\nis costing me too dear.\nC        G                    D\nYes, and when that world's glory\nG                D\nis dawning on my soul,\nG                C      G\ntell me the old, old story:\n G        D7             G\n“Christ Jesus makes thee whole.”\n",
+   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+  },
+  {
+   "id": "hymn-pass-me-not",
+   "title": "Pass Me Not, O Gentle Savior",
+   "artist": "Fanny J. Crosby & William H. Doane (public domain)",
+   "key": 5,
+   "bandKey": null,
+   "bpm": "",
+   "time": "4/4",
+   "map": "V1, Chorus, V2, Chorus, V3, Chorus, V4, Chorus",
+   "notes": "Words: Fanny J. Crosby, 1868. Music: PASS ME NOT, William H. Doane, 1870. Public domain. Chords arranged for MSP Musician.",
+   "singers": "",
+   "link": "",
+   "ccli": "",
+   "text": "[Verse 1]\nF              Bb     F\nPass me not, O gentle Savior,\n               C\nhear my humble cry;\nF               Bb       F\nwhile on others Thou art calling,\nC      C7      F\ndo not pass me by.\n\n[Chorus]\nF       Bb\nSavior, Savior,\nF              C\nhear my humble cry;\nF               Bb       F\nwhile on others Thou art calling,\nC      C7      F\ndo not pass me by.\n\n[Verse 2]\nF           Bb        F\nLet me at a throne of mercy\n               C\nfind a sweet relief;\nF                 Bb      F\nkneeling there in deep contrition,\nC       C7  F\nhelp my unbelief.\n\n[Verse 3]\nF             Bb     F\nTrusting only in Thy merit,\n                 C\nwould I seek Thy face;\nF                Bb     F\nheal my wounded, broken spirit,\nC       C7     F\nsave me by Thy grace.\n\n[Verse 4]\nF                  Bb     F\nThou the spring of all my comfort,\n                  C\nmore than life to me,\nF              Bb      F\nwhom have I on earth beside Thee?\nC       C7         F\nWhom in heav'n but Thee?\n",
+   "check": ""
+  },
+  {
+   "id": "hymn-revive-us-again",
+   "title": "Revive Us Again",
+   "artist": "William P. Mackay & John J. Husband (public domain)",
+   "key": 7,
+   "bandKey": null,
+   "bpm": "",
+   "time": "3/4",
+   "map": "V1, Chorus, V2, Chorus, V3, Chorus, V4, Chorus",
+   "notes": "Words: William P. Mackay, 1863. Music: REVIVE US AGAIN, John J. Husband, c. 1815. Public domain. Chords arranged for MSP Musician.",
+   "singers": "",
+   "link": "",
+   "ccli": "",
+   "text": "[Verse 1]\n   G                           C          G\nWe praise Thee, O God, for the Son of Thy love,\n    G                      D         G\nfor Jesus who died, and is now gone above.\n\n[Chorus]\nG                     C\nHallelujah! Thine the glory.\nG           D\nHallelujah! Amen.\nG                     C\nHallelujah! Thine the glory.\n  G       D7 G\nRevive us again.\n\n[Verse 2]\n   G                           C         G\nWe praise Thee, O God, for Thy Spirit of light,\n    G                            D             G\nwho has shown us our Savior, and scattered our night.\n\n[Verse 3]\n    G                       C             G\nAll glory and praise to the Lamb that was slain,\n    G                               D              G\nwho has borne all our sins, and has cleansed every stain.\n\n[Verse 4]\n  G                        C              G\nRevive us again; fill each heart with Thy love;\n    G                           D          G\nmay each soul be rekindled with fire from above.\n",
+   "check": "Verse 2, Verse 3, Verse 4 have lines with a different number of syllables from verse 1, so a few chords there were fitted as a best guess: check where they land. Send any fixes with Suggest a correction."
+  },
+  {
+   "id": "hymn-jesus-loves-me",
+   "title": "Jesus Loves Me",
+   "artist": "Anna B. Warner & William B. Bradbury (public domain)",
+   "key": 0,
+   "bandKey": null,
+   "bpm": "",
+   "time": "4/4",
+   "map": "V1, Chorus, V2, Chorus, V3, Chorus",
+   "notes": "Words: Anna B. Warner, 1860. Music: JESUS LOVES ME, William B. Bradbury, 1862. Public domain. Chords arranged for MSP Musician.",
+   "singers": "",
+   "link": "",
+   "ccli": "",
+   "text": "[Verse 1]\nC\nJesus loves me! this I know,\n        F              C\nfor the Bible tells me so;\n               F     C\nlittle ones to Him belong;\n                   G7    C\nthey are weak, but He is strong.\n\n[Chorus]\n     C\nYes, Jesus loves me!\n     F           C\nYes, Jesus loves me!\n     C\nYes, Jesus loves me!\n    G7             C\nthe Bible tells me so.\n\n[Verse 2]\nC\nJesus loves me! He who died\n         F            C\nheaven's gate to open wide;\n              F      C\nHe will wash away my sin,\n               G7         C\nlet His little child come in.\n\n[Verse 3]\nC\nJesus loves me! He will stay\n        F               C\nclose beside me all the way;\n              F      C\nif I love Him when I die\n                G7      C\nHe will take me home on high.\n",
+   "check": ""
+  },
+  {
+   "id": "hymn-blest-be-the-tie",
+   "title": "Blest Be the Tie That Binds",
+   "artist": "John Fawcett & Hans G. Nägeli (public domain)",
+   "key": 5,
+   "bandKey": null,
+   "bpm": "",
+   "time": "3/4",
+   "map": "V1, V2, V3, V4",
+   "notes": "Words: John Fawcett, 1782. Music: DENNIS, Hans G. Nägeli; arr. Lowell Mason, 1845. Public domain. Chords arranged for MSP Musician.",
+   "singers": "",
+   "link": "",
+   "ccli": "",
+   "text": "[Verse 1]\nF            C        F\nBlest be the tie that binds\n    Bb        F         C\nour hearts in Christian love;\n    F             Bb      F\nthe fellowship of kindred minds\n   F       C7    F\nis like to that above.\n\n[Verse 2]\nF          C        F\nBefore our Father's throne\n   Bb       F      C\nwe pour our ardent prayers;\n    F                     Bb       F\nour fears, our hopes, our aims are one,\n    F        C7      F\nour comforts and our cares.\n\n[Verse 3]\nF            C      F\nWe share our mutual woes,\n    Bb     F       C\nour mutual burdens bear,\n    F              Bb    F\nand often for each other flows\n    F    C7      F\nthe sympathizing tear.\n\n[Verse 4]\nF        C      F\nWhen we asunder part,\n   Bb       F      C\nit gives us inward pain;\n    F                 Bb        F\nbut we shall still be joined in heart,\n    F       C7    F\nand hope to meet again.\n",
+   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+  },
+  {
+   "id": "hymn-onward-christian-soldiers",
+   "title": "Onward, Christian Soldiers",
+   "artist": "Sabine Baring-Gould & Arthur S. Sullivan (public domain)",
+   "key": 0,
+   "bandKey": null,
+   "bpm": "",
+   "time": "4/4",
+   "map": "V1, Chorus, V2, Chorus, V3, Chorus, V4, Chorus",
+   "notes": "Words: Sabine Baring-Gould, 1865. Music: ST. GERTRUDE, Arthur S. Sullivan, 1871. Public domain. Chords arranged for MSP Musician.",
+   "singers": "",
+   "link": "",
+   "ccli": "",
+   "text": "[Verse 1]\nC\nOnward, Christian soldiers,\nC              G\nmarching as to war,\nC        F        C\nwith the cross of Jesus\nG     D7   G\ngoing on before.\nC                 G\nChrist, the royal Master,\nC      F          C\nleads against the foe;\nC            Dm\nforward into battle,\nC       G7      C\nsee His banners go!\n\n[Chorus]\nF                 C\nOnward, Christian soldiers,\nG        C     G\nmarching as to war,\nC        F        C\nwith the cross of Jesus\nC     G7   C\ngoing on before.\n\n[Verse 2]\nC\nAt the sign of triumph\nC                 G\nSatan's host doth flee;\nC         F         C\non, then, Christian soldiers,\nG     D7   G\non to victory!\nC                  G\nHell's foundations quiver\nC      F        C\nat the shout of praise;\nC                   Dm\nbrothers, lift your voices,\nC         G7      C\nloud your anthems raise.\n\n[Verse 3]\nC\nLike a mighty army\nC                   G\nmoves the church of God;\nC         F      C\nbrothers, we are treading\nG         D7          G\nwhere the saints have trod.\nC            G\nWe are not divided,\nC       F    C\nall one body we,\nC               Dm\none in hope and doctrine,\nC      G7   C\none in charity.\n\n[Verse 4]\nC\nOnward, then, ye people,\nC              G\njoin our happy throng,\nC          F         C\nblend with ours your voices\nG      D7      G\nin the triumph song;\nC                G\nglory, laud, and honor\nC    F          C\nunto Christ the King;\nC                      Dm\nthis through countless ages\nC       G7     C\nmen and angels sing.\n",
+   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+  },
+  {
+   "id": "hymn-are-you-washed-in-the-blood",
+   "title": "Are You Washed in the Blood?",
+   "artist": "Elisha A. Hoffman (public domain)",
+   "key": 7,
+   "bandKey": null,
+   "bpm": "",
+   "time": "4/4",
+   "map": "V1, Chorus, V2, Chorus, V3, Chorus, V4, Chorus",
+   "notes": "Words and music: Elisha A. Hoffman, 1878. Public domain. Chords arranged for MSP Musician.",
+   "singers": "",
+   "link": "",
+   "ccli": "",
+   "text": "[Verse 1]\n                 G             C         G\nHave you been to Jesus for the cleansing pow'r?\n                                   D\nAre you washed in the blood of the Lamb?\nG                             C          G\nAre you fully trusting in His grace this hour?\n        D                          G\nAre you washed in the blood of the Lamb?\n\n[Chorus]\n        G\nAre you washed in the blood,\n       C             G            D\nin the soulcleansing blood of the Lamb?\nG                                    C        G\nAre your garments spotless? Are they white as snow?\n        D                          G\nAre you washed in the blood of the Lamb?\n\n[Verse 2]\n                G            C        G\nAre you walking daily by the Savior's side?\n                                   D\nAre you washed in the blood of the Lamb?\nG                              C    G\nDo you rest each moment in the Crucified?\n        D                          G\nAre you washed in the blood of the Lamb?\n\n[Verse 3]\n                    G                C        G\nWhen the Bridegroom cometh will your robes be white?\n                                   D\nAre you washed in the blood of the Lamb?\nG                               C        G\nWill your soul be ready for the mansions bright,\n       D                          G\nand be washed in the blood of the Lamb?\n\n[Verse 4]\n              G                 C            G\nLay aside the garments that are stained with sin,\n                                  D\nand be washed in the blood of the Lamb;\nG                                  C      G\nthere's a fountain flowing for the soul unclean,\n     D                          G\nO be washed in the blood of the Lamb!\n",
+   "check": ""
+  },
+  {
+   "id": "hymn-doxology",
+   "title": "Doxology (Praise God, from Whom All Blessings Flow)",
+   "artist": "Thomas Ken (public domain)",
+   "key": 7,
+   "bandKey": null,
+   "bpm": "",
+   "time": "4/4",
+   "map": "V1",
+   "notes": "Words: Thomas Ken, 1674. Music: OLD 100TH, Genevan Psalter, 1551. Public domain. Chords arranged for MSP Musician.",
+   "singers": "",
+   "link": "",
+   "ccli": "",
+   "text": "[Verse 1]\nG                D        Em        D\nPraise God, from whom all blessings flow;\nG               C         D      G\npraise Him, all creatures here below;\nG           D        Em       D\npraise Him above, ye heav'nly host;\nG              C        D    G\npraise Father, Son, and Holy Ghost.\nC G\nAmen.\n",
+   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+  },
+  {
+   "id": "hymn-when-i-survey",
+   "title": "When I Survey the Wondrous Cross",
+   "artist": "Isaac Watts & Lowell Mason (public domain)",
+   "key": 2,
+   "bandKey": null,
+   "bpm": "",
+   "time": "4/4",
+   "map": "V1, V2, V3, V4",
+   "notes": "Words: Isaac Watts, 1707. Music: HAMBURG, Lowell Mason, 1824. Public domain. Chords arranged for MSP Musician.",
+   "singers": "",
+   "link": "",
+   "ccli": "",
+   "text": "[Verse 1]\nD                 G        D\nWhen I survey the wondrous cross\n   A                   A7    D\non which the Prince of glory died,\n   D              G         D\nmy richest gain I count but loss,\n    A                A7     D\nand pour contempt on all my pride.\n\n[Verse 2]\nD                     G        D\nForbid it, Lord, that I should boast,\n     A               A7        D\nsave in the death of Christ my God;\n    D                    G        D\nall the vain things that charm me most,\n  A              A7     D\nI sacrifice them to His blood.\n\n[Verse 3]\nD                       G          D\nSee, from His head, His hands, His feet,\n   A                 A7      D\nsorrow and love flow mingled down;\n    D                  G      D\ndid e'er such love and sorrow meet,\n   A                 A7     D\nor thorns compose so rich a crown?\n\n[Verse 4]\nD                       G      D\nWere the whole realm of nature mine,\n     A              A7      D\nthat were a present far too small;\n     D           G    D\nlove so amazing, so divine,\n  A                 A7       D\ndemands my soul, my life, my all.\n",
+   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+  },
+  {
+   "id": "hymn-savior-like-a-shepherd",
+   "title": "Savior, Like a Shepherd Lead Us",
+   "artist": "Dorothy A. Thrupp (attr.) & William B. Bradbury (public domain)",
+   "key": 2,
+   "bandKey": null,
+   "bpm": "",
+   "time": "4/4",
+   "map": "V1, V2, V3, V4",
+   "notes": "Words: attributed to Dorothy A. Thrupp, 1836. Music: BRADBURY, William B. Bradbury, 1859. Public domain. Chords arranged for MSP Musician.",
+   "singers": "",
+   "link": "",
+   "ccli": "",
+   "text": "[Verse 1]\nD              G        D\nSavior, like a shepherd lead us,\nD                E7     A\nmuch we need Thy tender care;\nD               G        D\nin Thy pleasant pastures feed us,\nD               A7       D\nfor our use Thy folds prepare.\nG              D\nBlessed Jesus, blessed Jesus!\nD                    A        D\nThou hast bought us, Thine we are;\nG              D\nblessed Jesus, blessed Jesus!\nD                    A7       D\nThou hast bought us, Thine we are.\n\n[Verse 2]\nD                  G      D\nWe are Thine, Thou dost befriend us,\nD               E7     A\nbe the guardian of our way;\nD                    G     D\nkeep Thy flock, from sin defend us,\nD               A7  D\nseek us when we go astray.\nG              D\nBlessed Jesus, blessed Jesus!\nD               A       D\nhear, O hear us when we pray;\nG              D\nblessed Jesus, blessed Jesus!\nD               A7      D\nhear, O hear us when we pray.\n\n[Verse 3]\nD                  G    D\nThou hast promised to receive us,\nD               E7        A\npoor and sinful though we be;\nD               G    D\nThou hast mercy to relieve us,\nD                    A7       D\ngrace to cleanse and pow'r to free.\nG              D\nBlessed Jesus, blessed Jesus!\nD            A       D\nearly let us turn to Thee;\nG              D\nblessed Jesus, blessed Jesus!\nD            A7      D\nearly let us turn to Thee.\n\n[Verse 4]\nD            G        D\nEarly let us seek Thy favor,\nD            E7     A\nearly let us do Thy will;\nD                G    D\nblessed Lord and only Savior,\nD                 A7     D\nwith Thy love our bosoms fill.\nG              D\nBlessed Jesus, blessed Jesus!\nD                   A       D\nThou hast loved us, love us still;\nG              D\nblessed Jesus, blessed Jesus!\nD                   A7      D\nThou hast loved us, love us still.\n",
+   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+  },
+  {
+   "id": "hymn-joy-to-the-world",
+   "title": "Joy to the World",
+   "artist": "Isaac Watts & Lowell Mason (public domain)",
+   "key": 2,
+   "bandKey": null,
+   "bpm": "",
+   "time": "2/4",
+   "map": "V1, V2, V3, V4",
+   "notes": "Words: Isaac Watts, 1719. Music: ANTIOCH, arr. Lowell Mason, 1836. Public domain. Chords arranged for MSP Musician.",
+   "singers": "",
+   "link": "",
+   "ccli": "",
+   "text": "[Verse 1]\nD          G          A       D\nJoy to the world! the Lord is come;\n          G       A   D\nlet earth receive her King;\n    D\nlet every heart prepare Him room,\nD\nand heav'n and nature sing,\n    A                 D\nand heav'n and nature sing,\n    D           G          D A    D\nand heav'n, and heav'n and nature sing.\n\n[Verse 2]\nD          G          A      D\nJoy to the earth! the Savior reigns;\n        G           A D\nlet men their songs employ;\n      D\nwhile fields and floods, rocks, hills, and plains\nD\nrepeat the sounding joy,\n  A                 D\nrepeat the sounding joy,\n  D       G        D    A   D\nrepeat, repeat the sounding joy.\n\n[Verse 3]\nD           G        A       D\nNo more let sins and sorrows grow,\n           G      A   D\nnor thorns infest the ground;\n   D\nHe comes to make His blessings flow\nD\nfar as the curse is found,\n    A               D\nfar as the curse is found,\n    D       G      D     A  D\nfar as, far as the curse is found.\n\n[Verse 4]\nD            G          A         D\nHe rules the world with truth and grace,\n          G     A     D\nand makes the nations prove\n    D\nthe glories of His righteousness,\nD\nand wonders of His love,\n    A              D\nand wonders of His love,\n    D        G       D  A   D\nand wonders, wonders of His love.\n",
+   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+  },
+  {
+   "id": "hymn-o-come-all-ye-faithful",
+   "title": "O Come, All Ye Faithful",
+   "artist": "John F. Wade (attr.), tr. Frederick Oakeley (public domain)",
+   "key": 7,
+   "bandKey": null,
+   "bpm": "",
+   "time": "4/4",
+   "map": "V1, Chorus, V2, Chorus, V3, Chorus",
+   "notes": "Words: Latin, attributed to John F. Wade, c. 1743; tr. Frederick Oakeley, 1841. Music: ADESTE FIDELES, attributed to John F. Wade. Public domain. Chords arranged for MSP Musician.",
+   "singers": "",
+   "link": "",
+   "ccli": "",
+   "text": "[Verse 1]\n  G            D\nO come, all ye faithful,\nG          D    G\njoyful and triumphant,\n  Em         D          A7    D\nO come ye, O come ye to Bethlehem!\nG          C    G\nCome and behold Him,\nAm       D       G D\nborn the King of angels;\n\n[Chorus]\n  G\nO come, let us adore Him,\n                D\nO come, let us adore Him,\n  G             C    G\nO come, let us adore Him,\nAm     D7  G\nChrist the Lord.\n\n[Verse 2]\n      G         D\nSing, choirs of angels,\nG         D   G\nsing in exultation;\n      Em        D        A7      D\nsing, all ye citizens of heav'n above!\nG     C  G\nGlory to God,\nAm     D         G   D\nall glory in the highest;\n\n[Verse 3]\n     G        D\nYea, Lord, we greet Thee,\nG            D      G\nborn this happy morning;\n  Em           D      A7    D\nJesus, to Thee be all glory giv'n;\nG           C G\nWord of the Father,\nAm     D       G   D\nnow in flesh appearing:\n",
+   "check": "Verse 2, Verse 3 have lines with a different number of syllables from verse 1, so a few chords there were fitted as a best guess: check where they land. Send any fixes with Suggest a correction."
+  },
+  {
+   "id": "hymn-silent-night",
+   "title": "Silent Night",
+   "artist": "Joseph Mohr & Franz X. Gruber (public domain)",
+   "key": 0,
+   "bandKey": null,
+   "bpm": "",
+   "time": "6/8",
+   "map": "V1, V2, V3",
+   "notes": "Words: Joseph Mohr, 1818; tr. John F. Young, 1863. Music: STILLE NACHT, Franz X. Gruber, 1818. Public domain. Chords arranged for MSP Musician.",
+   "singers": "",
+   "link": "",
+   "ccli": "",
+   "text": "[Verse 1]\nC\nSilent night, holy night,\nG            C\nall is calm, all is bright\nF                C\nround yon virgin mother and Child.\nF              C\nHoly Infant so tender and mild,\nG        G7       C\nsleep in heavenly peace;\nC        G        C\nsleep in heavenly peace.\n\n[Verse 2]\nC\nSilent night, holy night,\nG               C\nshepherds quake at the sight;\nF                   C\nglories stream from heaven afar,\nF                   C\nheav'nly hosts sing Alleluia!\nG          G7        C\nChrist the Savior is born,\nC          G         C\nChrist the Savior is born!\n\n[Verse 3]\nC\nSilent night, holy night,\nG           C\nSon of God, love's pure light;\nF                  C\nradiant beams from Thy holy face\nF                C\nwith the dawn of redeeming grace,\nG      G7           C\nJesus, Lord, at Thy birth,\nC      G            C\nJesus, Lord, at Thy birth.\n",
+   "check": "Verse 2, Verse 3 have lines with a different number of syllables from verse 1, so a few chords there were fitted as a best guess: check where they land. Send any fixes with Suggest a correction."
+  },
+  {
+   "id": "hymn-hark-the-herald",
+   "title": "Hark! The Herald Angels Sing",
+   "artist": "Charles Wesley & Felix Mendelssohn (public domain)",
+   "key": 7,
+   "bandKey": null,
+   "bpm": "",
+   "time": "4/4",
+   "map": "V1, Chorus, V2, Chorus, V3, Chorus",
+   "notes": "Words: Charles Wesley, 1739; altered by George Whitefield, 1753. Music: MENDELSSOHN, Felix Mendelssohn, 1840; arr. William H. Cummings, 1856. Public domain. Chords arranged for MSP Musician.",
+   "singers": "",
+   "link": "",
+   "ccli": "",
+   "text": "[Verse 1]\nG                D      G\nHark! the herald angels sing,\n G            D       G\n“Glory to the newborn King;\nG                   C     D\npeace on earth, and mercy mild,\nD       G       A    D\nGod and sinners reconciled!”\nG              D        G\nJoyful, all ye nations, rise,\nG                D      G\njoin the triumph of the skies;\nC               A       D\nwith th'angelic host proclaim,\n G         D       A     D\n“Christ is born in Bethlehem!”\n\n[Chorus]\nC                G      C\nHark! the herald angels sing,\n G     D      G  D    G\n“Glory to the newborn King!”\n\n[Verse 2]\nG                  D       G\nChrist, by highest heav'n adored;\nG               D       G\nChrist, the everlasting Lord;\nG              C        D\nlate in time behold Him come,\nD         G      A        D\noffspring of the Virgin's womb:\nG                   D       G\nveiled in flesh the Godhead see;\nG                 D  G\nhail th'incarnate Deity,\nC                   A      D\npleased as man with men to dwell,\nG      D     A   D\nJesus, our Emmanuel.\n\n[Verse 3]\nG                   D         G\nHail the heav'nborn Prince of Peace!\nG               D        G\nHail the Sun of Righteousness!\nG                 C      D\nLight and life to all He brings,\nD          G       A      D\nris'n with healing in His wings.\nG                D     G\nMild He lays His glory by,\nG                D        G\nborn that man no more may die,\nC                 A       D\nborn to raise the sons of earth,\nG       D         A      D\nborn to give them second birth.\n",
+   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Send any fixes with Suggest a correction."
+  },
+  {
+   "id": "hymn-o-little-town",
+   "title": "O Little Town of Bethlehem",
+   "artist": "Phillips Brooks & Lewis H. Redner (public domain)",
+   "key": 5,
+   "bandKey": null,
+   "bpm": "",
+   "time": "4/4",
+   "map": "V1, V2, V3, V4",
+   "notes": "Words: Phillips Brooks, 1868. Music: ST. LOUIS, Lewis H. Redner, 1868. Public domain. Chords arranged for MSP Musician.",
+   "singers": "",
+   "link": "",
+   "ccli": "",
+   "text": "[Verse 1]\n  F              Dm    Gm\nO little town of Bethlehem,\n    F        C7       F\nhow still we see thee lie!\n F                 Dm        Gm\nAbove thy deep and dreamless sleep\n    F      C7       F\nthe silent stars go by.\n    Dm                  A\nYet in thy dark streets shineth\n    Dm          A7\nthe everlasting Light;\n    F         Bb       Bbm     F\nthe hopes and fears of all the years\n    Gm     C7     F\nare met in thee tonight.\n\n[Verse 2]\n    F              Dm   Gm\nFor Christ is born of Mary,\n    F        C7   F\nand gathered all above,\n      F                  Dm     Gm\nwhile mortals sleep, the angels keep\n      F        C7        F\ntheir watch of wond'ring love.\n  Dm               A\nO morning stars, together\n   Dm             A7\nproclaim the holy birth!\n    F       Bb      Bbm     F\nAnd praises sing to God the King,\n    Gm       C7     F\nand peace to men on earth.\n\n[Verse 3]\n    F             Dm    Gm\nHow silently, how silently,\n    F        C7      F\nthe wondrous gift is giv'n!\n   F              Dm    Gm\nSo God imparts to human hearts\n    F         C7     F\nthe blessings of His heav'n.\n   Dm               A\nNo ear may hear His coming,\n    Dm               A7\nbut in this world of sin,\n      F          Bb     Bbm       F\nwhere meek souls will receive Him still,\n    Gm          C7     F\nthe dear Christ enters in.\n\n[Verse 4]\n  F             Dm    Gm\nO holy Child of Bethlehem,\n  F        C7     F\ndescend to us, we pray;\n     F                Dm    Gm\ncast out our sin, and enter in,\n   F       C7   F\nbe born in us today.\n   Dm                 A\nWe hear the Christmas angels\n    Dm                 A7\nthe great glad tidings tell;\n  F       Bb   Bbm       F\nO come to us, abide with us,\n    Gm     C7  F\nour Lord Emmanuel!\n",
+   "check": "The chords are MSP Musician's own arrangement of this hymn tune and haven't been checked against a hymnal yet: play it through once. Verse 2 has lines with a different number of syllables from verse 1, so a few chords there were fitted as a best guess: check where they land. Send any fixes with Suggest a correction."
   }
  ],
  "sets": []

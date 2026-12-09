@@ -10,6 +10,18 @@
 <meta name="theme-color" content="#141410">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Chord charts in Nashville numbers, set lists, click, stems and ear training for the band. Works offline.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MSP Musician">
+<meta property="og:title" content="MSP Musician">
+<meta property="og:description" content="Chord charts in Nashville numbers, set lists, click, stems and ear training for the band. Works offline.">
+<meta property="og:url" content="https://mastersymp.github.io/msp-musician/">
+<meta property="og:image" content="https://mastersymp.github.io/msp-musician/brand/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MSP Musician logo">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
@@ -292,6 +304,7 @@ body.stage #stClock{display:block}@media print{#stClock{display:none!important}}
         <label class="fld" style="grid-column:1/-1">Roadmap <span class="hint">The order you play it, e.g. Intro, V1, C, V2, C, B x3, C x2, Tag</span><input id="fMap" autocomplete="off"></label>
         <label class="fld">Singer keys <span class="hint">One per line, e.g. Marcia: Bb</span><textarea id="fSing" rows="3" class="small"></textarea></label>
         <label class="fld">Band notes <span class="hint">Feel, dynamics, who starts</span><textarea id="fNotes" rows="3" class="small"></textarea></label>
+        <label class="fld">Footnote <span class="hint">Shown at the bottom of the chart, e.g. things to check</span><textarea id="fCheck" rows="2" class="small"></textarea></label>
         <label class="fld">Reference link <span class="hint">YouTube or similar</span><input id="fLink" type="url" placeholder="https://" autocomplete="off"></label>
         <label class="fld">CCLI song number <span class="hint">For licence reporting</span><input id="fCcli" inputmode="numeric" autocomplete="off"></label>
       </div>
@@ -807,6 +820,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 .dlg h3{margin:0;font-size:22px}
 .shdlg{width:min(520px,100%)}.dlg.shdlg textarea{min-height:84px;height:auto;white-space:pre-wrap;font:15px/1.4 Figtree,sans-serif;background:var(--paper)}.shdlg input,.shdlg select{min-height:42px}.shopt{display:grid;gap:3px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:14px 16px;cursor:pointer;color:var(--ink)}.shopt:hover{border-color:var(--acc)}.shopt b{font-size:17px;color:var(--ch)}.shopt span{font-size:14px;color:var(--mute)}
 .nbtn{margin-left:8px;border:1px dashed var(--line);background:none;color:var(--mute);border-radius:6px;font:600 12px Figtree,sans-serif;padding:2px 8px;cursor:pointer;vertical-align:middle}.nbtn:hover{color:var(--ch);border-color:var(--ch)}
+.chkfoot{display:grid;gap:3px;margin:1.6em 0 .4em;padding:10px 14px;border-radius:10px;border:1px solid var(--gold);border-left-width:5px;background:color-mix(in srgb,var(--gold) 10%,var(--paper));font:500 .78em/1.45 Figtree,sans-serif;white-space:pre-wrap;max-width:75ch}.chkfoot b{color:color-mix(in srgb,var(--gold) 70%,var(--ink));font-weight:800}@media print{.chkfoot{border:1px solid #999;background:none}}
 .mynote{margin:0 0 .6em;padding:8px 12px;border-radius:8px;border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--paper));font:600 .82em/1.4 Figtree,sans-serif;white-space:pre-wrap;cursor:pointer;max-width:70ch}.mynote small{display:block;font-weight:600;font-size:.8em;color:var(--mute);margin-bottom:2px;letter-spacing:.03em}
 .nedit{display:grid;gap:6px;margin:0 0 .8em;max-width:70ch}.nedit textarea{width:100%;min-height:64px;border:1px solid var(--gold);border-radius:8px;background:var(--paper);color:var(--ink);padding:8px 10px;font:15px/1.4 Figtree,sans-serif}
 @media print{.nbtn,.nedit{display:none!important}.mynote{border:1px solid #bbb;border-left:4px solid #999;background:none}}
@@ -988,7 +1002,7 @@ const copyOf=id=>local.find(x=>x.src!='band'&&x.origin==id);
 // older versions kept edits to band songs in place: turn those into the person's own copies
 local=local.map(x=>x.src=='band'&&x.edited?{...x,origin:x.id,id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),src:'mine',edited:true}:x.src=='band'?x:{...x,src:'mine'});lsSet(LS,local);
 const newId=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const clean=d=>({title:String(d.title||'Untitled'),artist:String(d.artist||''),key:md(+d.key||0),bandKey:d.bandKey==null||d.bandKey===''?null:md(+d.bandKey),bpm:String(d.bpm??''),time:String(d.time??''),text:String(d.text||''),map:String(d.map||'').slice(0,300),notes:String(d.notes||'').slice(0,2000),singers:String(d.singers||'').slice(0,600),link:httpsUrl(d.link),ccli:String(d.ccli||'').replace(/[^\d]/g,'').slice(0,12),origin:String(d.origin||''),updated:+d.updated||0});
+const clean=d=>({title:String(d.title||'Untitled'),artist:String(d.artist||''),key:md(+d.key||0),bandKey:d.bandKey==null||d.bandKey===''?null:md(+d.bandKey),bpm:String(d.bpm??''),time:String(d.time??''),text:String(d.text||''),map:String(d.map||'').slice(0,300),notes:String(d.notes||'').slice(0,2000),check:String(d.check||'').slice(0,2000),singers:String(d.singers||'').slice(0,600),link:httpsUrl(d.link),ccli:String(d.ccli||'').replace(/[^\d]/g,'').slice(0,12),origin:String(d.origin||''),updated:+d.updated||0});
 const upsert=(arr,c)=>{const i=arr.findIndex(x=>x.id==c.id);if(i<0)arr.push(c);else arr[i]=c};
 async function persist(c,keep){if(!keep)c.updated=Date.now();const body=clean(c);
   if(shared&&db){try{await db.collection('charts').doc(c.id).set(body);upsert(shared,{id:c.id,...body});return true}
@@ -1120,7 +1134,7 @@ addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')||e.c
 /* ---------- editor ---------- */
 let editing=null;
 function openEditor(c,msg){editing=c;$('#eTtl').textContent=c.id?'Edit chart':'New chart';$('#eMsg').textContent=msg||'';
-  $('#fTitle').value=c.title||'';$('#fArtist').value=c.artist||'';$('#fKey').value=md(c.key||0);$('#fBand').value=c.bandKey==null?'':c.bandKey;$('#fBpm').value=c.bpm||'';$('#fTime').value=c.time||'';$('#fText').value=c.text||'';$('#fMap').value=c.map||'';$('#fSing').value=c.singers||'';$('#fNotes').value=c.notes||'';$('#fLink').value=c.link||'';$('#fCcli').value=c.ccli||'';
+  $('#fCheck').value=c.check||'';$('#fTitle').value=c.title||'';$('#fArtist').value=c.artist||'';$('#fKey').value=md(c.key||0);$('#fBand').value=c.bandKey==null?'':c.bandKey;$('#fBpm').value=c.bpm||'';$('#fTime').value=c.time||'';$('#fText').value=c.text||'';$('#fMap').value=c.map||'';$('#fSing').value=c.singers||'';$('#fNotes').value=c.notes||'';$('#fLink').value=c.link||'';$('#fCcli').value=c.ccli||'';
   $('#fDel').hidden=!c.id;$('#viewer').hidden=true;$('#empty').hidden=true;$('#editor').hidden=false;$('#fTitle').focus();document.body.classList.remove('libopen')}
 $('#bEdit').onclick=()=>{const c=get(S.cur);if(!c)return;if(!isBand(c))return openEditor({...c});const cp=copyOf(c.id);
   if(cp){openChart(cp.id);openEditor({...cp},'You already have your own copy of this song, so you’re editing that. The band’s version stays as it is.');return}
@@ -1129,7 +1143,7 @@ $('#fDetect').onclick=()=>{const k=guessKey($('#fText').value);$('#fKey').value=
 $('#fCancel').onclick=()=>{editing=null;S.cur&&get(S.cur)?openChart(S.cur):showEmpty()};
 $('#fDel').onclick=async()=>{if(!editing||!editing.id)return;if(!await confirmBox('Delete “'+$('#fTitle').value+'”?',shared?'It will be removed from the band library for everyone.':'It will be removed from this device.'))return;if(await remove(editing.id)){editing=null;toast('Song deleted');const f=all()[0];f?openChart(f.id):showEmpty()}};
 $('#editor').onsubmit=async e=>{e.preventDefault();const{text,meta}=normalize($('#fText').value);
-  const c={...editing,id:editing.id||newId(),title:$('#fTitle').value.trim()||meta.title||'Untitled',artist:$('#fArtist').value.trim()||meta.artist||'',key:+$('#fKey').value,bandKey:$('#fBand').value===''?null:+$('#fBand').value,bpm:$('#fBpm').value.trim()||meta.bpm||'',time:$('#fTime').value.trim()||meta.time||'',text,map:$('#fMap').value.trim(),singers:$('#fSing').value.trim(),notes:$('#fNotes').value.trim(),link:$('#fLink').value.trim(),ccli:$('#fCcli').value.trim()};
+  const c={...editing,id:editing.id||newId(),title:$('#fTitle').value.trim()||meta.title||'Untitled',artist:$('#fArtist').value.trim()||meta.artist||'',key:+$('#fKey').value,bandKey:$('#fBand').value===''?null:+$('#fBand').value,bpm:$('#fBpm').value.trim()||meta.bpm||'',time:$('#fTime').value.trim()||meta.time||'',text,map:$('#fMap').value.trim(),singers:$('#fSing').value.trim(),check:$('#fCheck').value.trim(),notes:$('#fNotes').value.trim(),link:$('#fLink').value.trim(),ccli:$('#fCcli').value.trim()};
   if(c.link&&!httpsUrl(c.link)){toast('The reference link needs to start with https://');return}
   delete c.sample;if(await persist(c)){editing=null;toast('Saved');openChart(c.id)}};
 $('#bNew').onclick=()=>openEditor({title:'',key:7,text:''},'Type or paste the chart below.');
@@ -1757,7 +1771,7 @@ $('#shFile').onclick=async()=>{const ids=[...new Set(SE.items.map(it=>it.id))],s
 /* ---------- my notes on charts (this device only, survive band updates) ---------- */
 const NT=lsGet('msp-notes',{});let NE=null;
 const ntSave=()=>lsSet('msp-notes',NT);
-function decorateNotes(){const k=songKey(),body=$('#body');if(!k||!body)return;const mine=NT[k]||{},secs=[...body.querySelectorAll('section.sec')],seen=new Set();
+function decorateNotes(){const body=$('#body'),cc=get(S.cur);if(body&&cc&&cc.check&&!body.querySelector('.chkfoot'))body.insertAdjacentHTML('beforeend',`<aside class="chkfoot"><b>⚠ Please check</b><span>${esc(cc.check)}</span></aside>`);const k=songKey();if(!k||!body)return;const mine=NT[k]||{},secs=[...body.querySelectorAll('section.sec')],seen=new Set();
   const noteEl=(q,n,label)=>`<div class="mynote" data-nq="${esc(q)}" title="Tap to edit"><small>MY NOTE${label?' · '+esc(label):''}</small>${esc(n.t)}</div>`;
   const editEl=(q,t)=>`<div class="nedit" data-nq="${esc(q)}"><textarea aria-label="My note" placeholder="e.g. Drop out here, piano only on verse 2">${esc(t||'')}</textarea><div class="row"><button class="btn pri" data-na="save">Save note</button><button class="btn" data-na="cancel">Cancel</button>${t?'<button class="btn danger" data-na="del">Delete</button>':''}</div></div>`;
   for(const sec of secs){const q=sec.dataset.k||'',h=sec.querySelector('h3');if(!h)continue;seen.add(q);
