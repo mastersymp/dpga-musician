@@ -62,6 +62,7 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
 <header class="top">
   <div class="brand" aria-label="MSP Musician"><img class="mlogo" src="brand/msp-logo.png" alt="" width="54" height="34"><i class="lrule"></i><span class="mword">MUSICIAN</span></div>
   <span id="status"><i></i><span>Saved on this device</span></span>
+  <button id="inst" class="btn pri inst" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Install</button>
   <button id="upd" class="gear upd" aria-label="Check for updates" title="Check for updates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><i class="updDot" hidden></i></button>
   <button id="gear" class="gear" aria-label="Audio and MIDI settings" title="Audio and MIDI settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
@@ -445,6 +446,7 @@ body.stage #stClock{display:block}@media print{#stClock{display:none!important}}
 .trendc{text-align:center;justify-items:center}.trscore{font:800 56px Figtree,sans-serif;color:var(--ch)}#trMsg{margin:0;font-size:17px}
 .trkeys{margin-top:10px}@media(max-width:600px){.trkeys{display:none}.trans{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
 #v-guide,#v-settings{padding:clamp(16px,3vw,40px) max(4vw,16px) 80px;display:grid;justify-items:center}
+.inst{min-height:40px;padding:0 12px;margin-left:4px}.inst svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}@media(max-width:380px){.inst{padding:0 9px;font-size:14px}}
 .upd{position:relative}.upd.spin svg{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.updDot{position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--brand)}
 .gear{margin-left:4px;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer}.gear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.gear.on{color:var(--ch);border-color:var(--ch)}
 .st .srow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.st .sgrid{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:10px 0}.st .tchk{margin:10px 0;white-space:normal;align-items:flex-start}.st .tchk input{flex:none;margin-top:2px}.st input[type=range]{width:150px;accent-color:var(--acc)}
@@ -479,6 +481,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <ol>
 <li>Open the app’s link once while you’re online.</li>
 <li><b>Updates:</b> the app checks by itself whenever it opens online. To check now, tap the round-arrow button at the top right: it pulls the newest version of the app and the band’s songs. A gold dot on it means an update is ready; tap it to refresh.</li>
+<li><b>Install:</b> tap <b>Install</b> at the top right (it disappears once the app is installed).</li>
 <li>Add it to your home screen. <b>iPhone (Safari):</b> Share → Add to Home Screen. <b>Android (Chrome):</b> ⋮ → Add to Home screen or Install app.</li>
 <li>From then on, open it from the home-screen icon. It works without internet, at church too, and picks up new songs whenever you’re online.</li>
 </ol>
@@ -818,6 +821,13 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
   <button class="shopt" id="shFile"><b>As a file for MSP Musician</b><span>Includes the charts, so they can open it in the app: <i>Charts → Restore / import</i>. Good for players who don’t have your songs yet.</span></button>
   <p class="hint" id="shNote" style="margin:0"></p>
   <div class="row"><button class="btn" id="shNo">Close</button></div>
+</div></div>
+<div class="ov" id="instDlg" hidden><div class="dlg shdlg">
+  <h3>Install MSP Musician</h3>
+  <p id="instTxt" style="margin:0"></p>
+  <ol id="instSteps" class="stlist"></ol>
+  <p class="hint" style="margin:0">Once installed, it opens from your home screen like any app and works offline.</p>
+  <div class="row"><button class="btn" id="instNo">Close</button></div>
 </div></div>
 <div id="printArea"></div>
 <nav class="tabbar" id="tabbar" aria-label="Sections">
@@ -1803,6 +1813,22 @@ $('#stAdd').onclick=async()=>{const c=get($('#stChart').value);if(!c||!ST.stems)
   if(TP.key==key){TP.key=null;await trkSong();if(!$('#trk').hidden)loadTracks()}else if(S.cur&&songKey()==key){TP.key=null;trkSong()}
   toast('Added '+(ST.outs.length==1?'1 track':ST.outs.length+' stems')+' to “'+c.title+'”. Open the chart and tap Tracks.',4000)};
 
+
+
+/* ---------- install button ---------- */
+let instEvt=null;
+const isInstalled=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
+function instShow(){$('#inst').hidden=inClaude()||isInstalled()||!(instEvt||isIOS)}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;instShow()});
+addEventListener('appinstalled',()=>{instEvt=null;instShow();toast('Installed. Open it from your home screen.')});
+instShow();
+$('#inst').onclick=async()=>{if(instEvt){instEvt.prompt();try{const r=await instEvt.userChoice;if(r.outcome=='accepted')instEvt=null}catch(e){}instShow();return}
+  const safari=/safari/i.test(navigator.userAgent)&&!/crios|fxios|edgios/i.test(navigator.userAgent);
+  $('#instTxt').textContent=safari?'On iPhone and iPad, install it from Safari’s Share menu:':'On iPhone and iPad, apps can only be installed from Safari. Open this page in Safari, then:';
+  $('#instSteps').innerHTML='<li>Tap the <b>Share</b> button (the square with an arrow pointing up).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li>';
+  $('#instDlg').hidden=false};
+$('#instNo').onclick=()=>$('#instDlg').hidden=true;$('#instDlg').onclick=e=>{if(e.target.id=='instDlg')$('#instDlg').hidden=true};
 
 /* ---------- check for updates (app + band library) ---------- */
 let updBusy=false,updReady=false;
