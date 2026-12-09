@@ -1,12 +1,12 @@
 {
-  "name": "DPGA Musician",
-  "short_name": "DPGA Musician",
-  "description": "Chord charts, Nashville numbers, set lists and a chord builder for the DPGA band.",
+  "name": "MSP Musician",
+  "short_name": "MSP Musician",
+  "description": "Chord charts, Nashville numbers, set lists and a chord builder for your band.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0B9444",
-  "theme_color": "#087a38",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "icons/icon-192.png",

@@ -1,4 +1,4 @@
-# DPGA Musician
+# MSP Musician
 
 Chord charts, Nashville numbers, set lists and a chord builder for the Duhaney Park Gospel Assembly band. It runs in any phone, tablet or laptop browser and keeps working with no internet once it has been opened.
 
@@ -23,7 +23,7 @@ Tapping **Edit a copy** on a band song makes the musician's own copy under My ch
 
 ## For MSP: updating the band library
 
-1. Make your changes in the app: import songs (they go to My charts), or **Edit a copy** of band songs. To set the key DPGA plays a song in, use the **DPGA plays it in** field in the editor.
+1. Make your changes in the app: import songs (they go to My charts), or **Edit a copy** of band songs. To set the key the band plays a song in, use the **Band plays it in** field in the editor.
 2. Tap **Back up / publish** (bottom of the song list) → **Publish band library** → **Download library.json**. It merges your copies into the band versions (same songs, no duplicates) and adds your new charts.
 3. In this repo on GitHub, replace `library.json` with the new file and commit.
 4. Everyone's app picks it up the next time they open it online.
