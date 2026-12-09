@@ -125,7 +125,7 @@ select{min-height:40px;border:1px solid var(--line);border-radius:9px;background
 .knote{font-size:14px;color:var(--mute);display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:24px}
 .knote b{color:var(--ink)}
 .tag{font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--acc) 14%,var(--paper));color:var(--ch)}.tag.mine{background:color-mix(in srgb,var(--num) 14%,var(--paper));color:var(--num)}
-.donwrap{display:contents}.don{color:var(--gold)!important;text-decoration:none}a.btn.don{border-color:var(--gold)}
+.donwrap{display:contents}.gfb{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}span.gfb{display:contents}.gfb a.btn.don{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--paper));font-weight:700}.don{color:var(--gold)!important;text-decoration:none}a.btn.don{border-color:var(--gold)}
 .linkb{background:none;border:0;color:var(--ch);font-weight:600;cursor:pointer;padding:4px 0;text-decoration:underline}
 </style>
   <section id="stage">
@@ -476,7 +476,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <h1>How to use MSP Musician</h1>
 <p class="lede">Chord charts, Nashville numbers, set lists and your own practice tracks for your band. Everything works offline once you’ve opened the app.</p>
 <ul class="gtoc">
-<li><a href="#g-start">Getting started</a></li><li><a href="#g-read">Reading a chart</a></li><li><a href="#g-nav">Getting around</a></li><li><a href="#g-add">Adding songs</a></li><li><a href="#g-band">Band library and My charts</a></li><li><a href="#g-sets">Set lists</a></li><li><a href="#g-tracks">Click and stem tracks</a></li><li><a href="#g-chords">Chord builder</a></li><li><a href="#g-suggest">Suggestions and feedback</a></li><li><a href="#g-notes">My notes</a></li><li><a href="#g-stems">Stem splitter</a></li><li><a href="#g-train">Training</a></li><li><a href="#g-audio">Audio &amp; MIDI</a></li><li><a href="#g-keys">Keyboard and pedals</a></li><li><a href="#g-lead">For the band leader</a></li><li><a href="#g-help">If something’s wrong</a></li>
+<li><a href="#g-start">Getting started</a></li><li><a href="#g-read">Reading a chart</a></li><li><a href="#g-nav">Getting around</a></li><li><a href="#g-add">Adding songs</a></li><li><a href="#g-band">Band library and My charts</a></li><li><a href="#g-sets">Set lists</a></li><li><a href="#g-tracks">Click and stem tracks</a></li><li><a href="#g-chords">Chord builder</a></li><li><a href="#g-suggest">Feedback and support</a></li><li><a href="#g-notes">My notes</a></li><li><a href="#g-stems">Stem splitter</a></li><li><a href="#g-train">Training</a></li><li><a href="#g-audio">Audio &amp; MIDI</a></li><li><a href="#g-keys">Keyboard and pedals</a></li><li><a href="#g-lead">For the band leader</a></li><li><a href="#g-help">If something’s wrong</a></li>
 </ul>
 
 <section id="g-start"><h2>Getting started</h2>
@@ -562,7 +562,9 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 </ul>
 </section>
 
-<section id="g-suggest"><h2>Suggestions, corrections and feedback</h2>
+<section id="g-suggest"><h2>Feedback and support</h2>
+<div class="gfb"><button class="btn" id="gReq">Request a song</button><button class="btn" id="gFb">Send feedback</button><span id="gDon" class="gfb" hidden></span></div>
+<p class="hint" id="gDonTxt" hidden>MSP Musician is free. If it helps you and your band, you can support its upkeep through PayPal.</p>
 <p>Everything goes to MSP by email (<b class="sugTo">MSP’s email</b>), and MSP reviews it before the band library changes.</p>
 <ul>
 <li><b>Request a song:</b> tap <b>Request a song</b> under the search box, fill in the title (and anything else you know), then <b>Open email</b> and send. Only request songs your church is allowed to use, for example under a CCLI license.</li>
@@ -1881,7 +1883,8 @@ let DON=lsGet('msp-donate2',[]);
 const donPaint=()=>{const L=(Array.isArray(DON)?DON:[]).filter(d=>d&&/^https:\/\/\S+$/i.test(d.url||''));const ok=L.length>0;
   $('#bDonate').innerHTML=L.map(d=>`<a class="linkb don" href="${esc(d.url)}" target="_blank" rel="noopener">♥ Support${L.length>1&&d.label?' ('+esc(d.label)+')':' MSP Musician'}</a>`).join('');
   $('#stDon').innerHTML=L.map(d=>`<a class="btn don" href="${esc(d.url)}" target="_blank" rel="noopener">♥ Support${d.label?' in '+esc(d.label):''}</a>`).join('');
-  $('#bDonate').hidden=$('#stDon').hidden=$('#stDonTxt').hidden=!ok};donPaint();
+  $('#gDon').innerHTML=L.map(d=>`<a class="btn don" href="${esc(d.url)}" target="_blank" rel="noopener">♥ Support${d.label?' in '+esc(d.label):''}</a>`).join('');
+  $('#bDonate').hidden=$('#stDon').hidden=$('#stDonTxt').hidden=$('#gDon').hidden=$('#gDonTxt').hidden=!ok};donPaint();
 fetch('contact.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j){const d=Array.isArray(j.donate)?j.donate:typeof j.donateUrl=='string'&&j.donateUrl.trim()?[{label:'',url:j.donateUrl.trim()}]:[];DON=d;lsSet('msp-donate2',DON);donPaint()}if(j&&typeof j.suggestEmail=='string'&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(j.suggestEmail.trim())){SUG_TO=j.suggestEmail.trim();lsSet('msp-contact',SUG_TO)}sugPaint()}).catch(()=>sugPaint());
 const sugReady=()=>{if(SUG_TO)return true;toast('MSP hasn’t set up the suggestions email yet. Try again later.',4000);return false};
 const mailto=(subj,body)=>{let b=body;if(b.length>1700)b=b.slice(0,1700)+'\n…(cut short; the full chart is in the attached file)';location.href='mailto:'+SUG_TO+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(b)};
@@ -1923,7 +1926,7 @@ $('#fbType').onclick=e=>{const b=e.target.closest('button');if(!b)return;fbT=b.d
 const fbText=()=>{const dev=$('#fbDev').checked?'\n\nDevice: '+navigator.userAgent+' · screen '+screen.width+'×'+screen.height+(isInstalled()?' · installed app':' · browser')+(navigator.onLine?'':' · offline'):'';return'Feedback ('+fbT+') for MSP Musician\n\n'+$('#fbMsg').value.trim()+'\n\nFrom: '+($('#fbName').value.trim()||'–')+dev};
 $('#fbSend').onclick=()=>{if(!$('#fbMsg').value.trim()){toast('Write your feedback first');$('#fbMsg').focus();return}if(!sugReady())return;lsSet('msp-myname',$('#fbName').value.trim());mailto('MSP Musician feedback: '+fbT,fbText());$('#fbDlg').hidden=true;toast('Your email app should open. Check it and tap Send.',4000)};
 $('#fbCopy').onclick=async()=>{if(!sugReady())return;try{await navigator.clipboard.writeText('To: '+SUG_TO+'\n\n'+fbText());toast('Copied. Paste it into an email to '+SUG_TO,4000)}catch(e){toast('Copy was blocked')}};
-$('#stFb').onclick=()=>$('#bFeedback').click();$('#stSug').onclick=()=>$('#bSuggest').click();
+$('#stFb').onclick=()=>$('#bFeedback').click();$('#gFb').onclick=()=>$('#bFeedback').click();$('#gReq').onclick=()=>$('#bSuggest').click();$('#stSug').onclick=()=>$('#bSuggest').click();
 $('#fbNo').onclick=()=>$('#fbDlg').hidden=true;$('#fbDlg').addEventListener('click',e=>{if(e.target.id=='fbDlg')$('#fbDlg').hidden=true});
 
 /* ---------- install button ---------- */
