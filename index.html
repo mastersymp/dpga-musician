@@ -104,12 +104,12 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
 .tb{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 10px;position:sticky;top:calc(66px + env(safe-area-inset-top));z-index:10}
 .grp{display:flex;align-items:center;gap:4px}.end{margin-left:auto}
 .tnav{flex-basis:100%;display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:8px}
-.nv{font-size:22px;line-height:1}.nsecs{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:2px 0}
+.nv{font-size:15px}.nsecs{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:2px 0}
 .nsecs button{flex:none;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:0 12px;min-height:34px;font:600 14px Figtree,sans-serif;cursor:pointer;white-space:nowrap}
 .nsecs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .asSp{font:600 14px 'IBM Plex Mono',monospace;min-width:28px;text-align:center}#asGo.on{background:var(--acc);border-color:var(--acc);color:#fff}
 #toTop{position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:20;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--paper);box-shadow:0 6px 20px #0003;font-size:20px;cursor:pointer}
-@media(max-width:600px){.tnav{flex-wrap:wrap}.nsecs{order:-1;flex-basis:100%}.tnav .grp{margin-right:auto}}
+@media(max-width:600px){.tnav{flex-wrap:wrap}.nsecs{order:-1;flex-basis:100%}.tnav .nv{flex:1 1 40%;justify-content:center;text-align:center}#nPrev{order:1}#nNext{order:2}.tnav .grp{order:3;flex-basis:100%;margin-right:auto}}
 @media(max-width:760px){#cSeg{display:none}}
 @media(max-width:600px){.tb{position:static;gap:6px}.tl{display:none}.end{margin-left:0}.grp.end{flex-wrap:wrap;gap:6px}.tb .btn{padding:0 11px}#addSet{max-width:128px}}
 .tl{font-size:13px;color:var(--mute);margin-right:4px}
@@ -164,10 +164,10 @@ body.drag #empty,body.drag #paper{outline:3px dashed var(--acc);outline-offset:6
         <div class="seg" id="cSeg"><button data-c="1">1 col</button><button data-c="2">2 col</button></div>
         <div class="grp end"><button class="btn" id="bClick" title="Count-in and click">♩ 72</button><button class="btn" id="bTrk" title="Click and stem tracks">Tracks</button><select id="addSet" aria-label="Add this song to a set list"></select><button class="btn" id="bCopy">Copy</button><button class="btn" id="bPrint">Print</button><button class="btn" id="bStage">Stage</button><button class="btn" id="bEdit">Edit</button></div>
         <div class="tnav" aria-label="Song navigation">
-          <button class="ib nv" id="nPrev" aria-label="Previous song" title="Previous song (←)">‹</button>
+          <button class="btn nv" id="nPrev" title="Previous song (←)">Previous</button>
           <div class="nsecs" id="nSecs"></div>
           <div class="grp"><button class="btn" id="asGo" title="Auto-scroll (A)">Auto-scroll</button><button class="ib" id="asDn" aria-label="Slower scroll">−</button><span id="asSp" class="asSp">20</span><button class="ib" id="asUp" aria-label="Faster scroll">+</button></div>
-          <button class="ib nv" id="nNext" aria-label="Next song" title="Next song (→)">›</button>
+          <button class="btn nv" id="nNext" title="Next song (→)">Next</button>
         </div>
       </div>
       <div id="clk" class="clk" hidden>
@@ -496,7 +496,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 
 <section id="g-nav"><h2>Getting around</h2>
 <ul>
-<li><b>‹ and ›</b> at either end of the navigation row go to the previous or next song. While you’re playing a set list, they move through the set instead.</li>
+<li><b>Previous</b> and <b>Next</b> at either end of the navigation row go to the previous or next song. While you’re playing a set list, they move through the set instead.</li>
 <li><b>Section buttons</b> in the same row jump to Verse, Chorus, Bridge and so on. The one you’re in is highlighted as you scroll.</li>
 <li><b>Auto-scroll</b> scrolls the chart hands-free. Use <b>−</b> and <b>+</b> to set the speed; the app remembers it for each song. Tap again to stop.</li>
 <li><b>↑</b> at the bottom right takes you back to the top.</li>
