@@ -93,11 +93,12 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
         <label class="btn pri" tabindex="0">Import file<input type="file" id="file" accept=".pdf,.txt,.cho,.chopro,.chordpro,.pro,application/pdf,text/plain" hidden></label>
         <button class="btn" id="bPaste">Paste</button>
         <button class="btn" id="bNew">New</button>
+        <button class="btn" id="bReq">Request a song</button>
       </div>
     </div>
     <ul id="list"></ul>
     <div id="libnote"></div>
-    <div class="row" style="padding:0 14px 12px;font-size:14px;gap:4px 12px"><button class="linkb" id="bExport">Back up / publish</button><button class="linkb" id="bImport">Restore / import</button><button class="linkb" id="bSuggest">Suggest a song</button><button class="linkb" id="bFeedback">Send feedback</button><a class="linkb don" id="bDonate" href="#" target="_blank" rel="noopener" hidden>♥ Support MSP Musician</a><input type="file" id="impFile" accept=".json,application/json" hidden></div>
+    <div class="row" style="padding:0 14px 12px;font-size:14px;gap:4px 12px"><button class="linkb" id="bExport">Back up / publish</button><button class="linkb" id="bImport">Restore / import</button><button class="linkb" id="bSuggest" hidden>Request a song</button><button class="linkb" id="bFeedback">Send feedback</button><a class="linkb don" id="bDonate" href="#" target="_blank" rel="noopener" hidden>♥ Support MSP Musician</a><input type="file" id="impFile" accept=".json,application/json" hidden></div>
   </aside>
 
 <style>
@@ -564,7 +565,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <section id="g-suggest"><h2>Suggestions, corrections and feedback</h2>
 <p>Everything goes to MSP by email (<b class="sugTo">MSP’s email</b>), and MSP reviews it before the band library changes.</p>
 <ul>
-<li><b>Suggest a song:</b> tap <b>Suggest a song</b> under the song list, fill in the title (and anything else you know), then <b>Open email</b> and send.</li>
+<li><b>Request a song:</b> tap <b>Request a song</b> under the search box, fill in the title (and anything else you know), then <b>Open email</b> and send. Only request songs your church is allowed to use, for example under a CCLI license.</li>
 <li><b>Fix a band song:</b> tap <b>Suggest a correction</b> under the toolbar, then <b>Make my copy</b>. Fix it in the editor and save. On your copy, tap <b>Send correction to MSP</b>, say what you changed, and attach the file it saves (on a phone, <b>Share file to email</b> attaches it for you).</li>
 <li><b>Send your own chart:</b> on any chart under My charts, tap <b>Send to MSP</b> the same way.</li>
 <li><b>Feedback:</b> tap <b>Send feedback</b> under the song list (or under the gear), pick Idea, Problem or Other, write it, and send.</li>
@@ -783,7 +784,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 </div>
 </section>
 
-<section><h2>Feedback</h2><p class="hint">Ideas, problems or song requests go to MSP by email.</p><div class="srow"><button class="btn" id="stFb">Send feedback</button><button class="btn" id="stSug">Suggest a song</button><a class="btn don" id="stDon" href="#" target="_blank" rel="noopener" hidden>♥ Support MSP Musician</a></div><p class="hint" id="stDonTxt" hidden>MSP Musician is free. If it helps you and your band, you can support its upkeep.</p></section>
+<section><h2>Feedback</h2><p class="hint">Ideas, problems or song requests go to MSP by email.</p><div class="srow"><button class="btn" id="stFb">Send feedback</button><button class="btn" id="stSug">Request a song</button><a class="btn don" id="stDon" href="#" target="_blank" rel="noopener" hidden>♥ Support MSP Musician</a></div><p class="hint" id="stDonTxt" hidden>MSP Musician is free. If it helps you and your band, you can support its upkeep.</p></section>
 
 <section><h2>Page-turner pedal</h2>
 <label class="tchk"><input type="checkbox" id="auPedal"> My pedal sends Up / Down arrows: use them to move between sections</label>
@@ -797,7 +798,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 .ov[hidden]{display:none}
 .dlg{background:var(--paper);border-radius:14px;padding:22px;width:min(720px,100%);display:grid;gap:12px;max-height:90vh;overflow:auto}
 .dlg h3{margin:0;font-size:22px}
-.shdlg{width:min(520px,100%)}.shopt{display:grid;gap:3px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:14px 16px;cursor:pointer;color:var(--ink)}.shopt:hover{border-color:var(--acc)}.shopt b{font-size:17px;color:var(--ch)}.shopt span{font-size:14px;color:var(--mute)}
+.shdlg{width:min(520px,100%)}.dlg.shdlg textarea{min-height:84px;height:auto;white-space:pre-wrap;font:15px/1.4 Figtree,sans-serif;background:var(--paper)}.shdlg input,.shdlg select{min-height:42px}.shopt{display:grid;gap:3px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:14px 16px;cursor:pointer;color:var(--ink)}.shopt:hover{border-color:var(--acc)}.shopt b{font-size:17px;color:var(--ch)}.shopt span{font-size:14px;color:var(--mute)}
 .nbtn{margin-left:8px;border:1px dashed var(--line);background:none;color:var(--mute);border-radius:6px;font:600 12px Figtree,sans-serif;padding:2px 8px;cursor:pointer;vertical-align:middle}.nbtn:hover{color:var(--ch);border-color:var(--ch)}
 .mynote{margin:0 0 .6em;padding:8px 12px;border-radius:8px;border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--paper));font:600 .82em/1.4 Figtree,sans-serif;white-space:pre-wrap;cursor:pointer;max-width:70ch}.mynote small{display:block;font-weight:600;font-size:.8em;color:var(--mute);margin-bottom:2px;letter-spacing:.03em}
 .nedit{display:grid;gap:6px;margin:0 0 .8em;max-width:70ch}.nedit textarea{width:100%;min-height:64px;border:1px solid var(--gold);border-radius:8px;background:var(--paper);color:var(--ink);padding:8px 10px;font:15px/1.4 Figtree,sans-serif}
@@ -845,16 +846,16 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
   <div class="row"><button class="btn" id="instNo">Close</button></div>
 </div></div>
 <div class="ov" id="sugDlg" hidden><div class="dlg shdlg">
-  <h3>Suggest a song</h3>
-  <p class="hint" style="margin:0">Tell MSP which song you’d like in the band library. This opens an email to <b class="sugTo">MSP’s email</b> for you to send.</p>
+  <h3>Request a song</h3>
+  <p class="hint" style="margin:0">Ask for a song to be added to the library for everyone. Requests go to <b class="sugTo">MSP’s email</b>.</p>
   <label class="fld">Song title<input id="sgTitle" autocomplete="off"></label>
-  <label class="fld">Artist<input id="sgArtist" autocomplete="off"></label>
-  <label class="fld">Key you sing or play it in (optional)<input id="sgKey" autocomplete="off" placeholder="e.g. G"></label>
-  <label class="fld">Link to a recording or chart (optional)<input id="sgLink" autocomplete="off" placeholder="YouTube, Ultimate Guitar…"></label>
-  <label class="fld">Your name<input id="sgName" autocomplete="name"></label>
-  <label class="fld">Anything else<textarea id="sgMsg" rows="3" placeholder="e.g. We’d like it for Easter Sunday"></textarea></label>
-  <p class="hint" style="margin:0">Have a chart already (PDF or text)? Attach it to the email. Or import it here first, then tap <b>Send to MSP</b> on it.</p>
-  <div class="row"><button class="btn pri" id="sgSend">Open email</button><button class="btn" id="sgCopy">Copy instead</button><button class="btn" id="sgNo">Close</button></div>
+  <label class="fld">Artist or writer<input id="sgArtist" autocomplete="off"></label>
+  <label class="fld">Key you play it in<select id="sgKey" style="justify-self:start"><option value="">Not sure</option></select></label>
+  <label class="fld">Where to find the chords (link or songbook)<input id="sgLink" autocomplete="off"></label>
+  <label class="fld">Your name and church<input id="sgName" autocomplete="name"></label>
+  <label class="fld">Anything else<textarea id="sgMsg" rows="3"></textarea></label>
+  <p class="hint" style="margin:0">Only request songs your church is allowed to use, for example under a CCLI license.</p>
+  <div class="row"><button class="btn pri" id="sgSend">Open email</button><button class="btn" id="sgCopy">Copy request</button><button class="btn" id="sgNo">Cancel</button></div>
 </div></div>
 <div class="ov" id="fbDlg" hidden><div class="dlg shdlg">
   <h3>Send feedback</h3>
@@ -1882,10 +1883,12 @@ fetch('contact.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if
 const sugReady=()=>{if(SUG_TO)return true;toast('MSP hasn’t set up the suggestions email yet. Try again later.',4000);return false};
 const mailto=(subj,body)=>{let b=body;if(b.length>1700)b=b.slice(0,1700)+'\n…(cut short; the full chart is in the attached file)';location.href='mailto:'+SUG_TO+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(b)};
 const sgName=()=>lsGet('msp-myname','');
+$('#bReq').onclick=()=>$('#bSuggest').click();
+if(!$('#sgKey').options[1])$('#sgKey').insertAdjacentHTML('beforeend',KEYS.map((k,i)=>`<option value="${i}">${pretty(k)}</option>`).join(''));
 $('#bSuggest').onclick=()=>{sugPaint();$('#sgName').value=$('#sgName').value||sgName();$('#sugDlg').hidden=false;$('#sgTitle').focus()};
-const sgText=()=>{const v=id=>$(id).value.trim();return['Song suggestion for MSP Musician','','Song: '+v('#sgTitle'),'Artist: '+(v('#sgArtist')||'–'),v('#sgKey')&&'Key: '+v('#sgKey'),v('#sgLink')&&'Link: '+v('#sgLink'),v('#sgMsg')&&'\n'+v('#sgMsg'),'','From: '+(v('#sgName')||'–')].filter(x=>x!==''&&x!==false).join('\n')};
-$('#sgSend').onclick=()=>{if(!$('#sgTitle').value.trim()){toast('Add the song title first');$('#sgTitle').focus();return}if(!sugReady())return;lsSet('msp-myname',$('#sgName').value.trim());mailto('Song suggestion: '+$('#sgTitle').value.trim(),sgText());$('#sugDlg').hidden=true;toast('Your email app should open. Check it and tap Send.',4000)};
-$('#sgCopy').onclick=async()=>{if(!sugReady())return;try{await navigator.clipboard.writeText('To: '+SUG_TO+'\n\n'+sgText());toast('Copied. Paste it into an email to '+SUG_TO,4000)}catch(e){toast('Copy was blocked')}};
+const sgText=()=>{const v=id=>$(id).value.trim();return['Song request for MSP Musician','','Song: '+v('#sgTitle'),'Artist or writer: '+(v('#sgArtist')||'–'),'Key: '+(v('#sgKey')?KEYS[+v('#sgKey')]:'Not sure'),'Chords: '+(v('#sgLink')||'–'),v('#sgMsg')&&'\n'+v('#sgMsg'),'','From: '+(v('#sgName')||'–')].filter(x=>x!==''&&x!==false).join('\n')};
+$('#sgSend').onclick=()=>{if(!$('#sgTitle').value.trim()){toast('Add the song title first');$('#sgTitle').focus();return}if(!sugReady())return;lsSet('msp-myname',$('#sgName').value.trim());mailto('Song request: '+$('#sgTitle').value.trim(),sgText());$('#sugDlg').hidden=true;toast('Your email app should open. Check it and tap Send.',4000)};
+$('#sgCopy').onclick=async()=>{if(!sugReady())return;try{await navigator.clipboard.writeText('To: '+SUG_TO+'\n\n'+sgText());toast('Request copied. Paste it into an email to '+SUG_TO,4000)}catch(e){toast('Copy was blocked')}};
 $('#sgNo').onclick=()=>$('#sugDlg').hidden=true;
 $('#fixNo').onclick=()=>$('#fixDlg').hidden=true;
 $('#fixGo').onclick=()=>{$('#fixDlg').hidden=true;$('#bEdit').click()};
