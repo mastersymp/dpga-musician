@@ -30,6 +30,16 @@ Tapping **Edit a copy** on a band song makes the musician's own copy under My ch
 
 Each musician can use **Back up / publish → My charts backup** to save their own charts, and **Restore / import** to bring them back on another device.
 
+## Click and stem tracks (your own device only)
+
+Tap **Tracks** on any song to add your click, guide and stems (MP3, M4A or WAV). They're stored on that device only. They're never uploaded and aren't in `library.json` or backups.
+
+- Play / Pause, Stop, a timeline to scrub, and volume, mute and solo per track.
+- **Markers:** play to a spot, pick a section name, **Mark here**. Tap a marker (or the song's roadmap button) to jump there; tick **Loop section** to repeat the section you're in.
+- **Outputs:** in Chrome or Edge on a Mac or Windows laptop, tap **Find interfaces**, then pick your interface under **Output**. If it has 4 or more outputs, each track can go to Out 1–2, Out 3–4, or Out 1, 2, 3 or 4 on its own. Use **Test outputs** to hear a tone on each one in turn. With 2 outputs, use Left / Right (for example click left, music right). Safari and Firefox play through whatever output is chosen in the system's sound settings.
+- Use the same start point for every file (export stems from the top of the song), and prefer MP3/M4A over WAV to save space. A laptop handles full multitracks; on phones keep it to a click and a few stems.
+- Keep your original files: if the browser ever clears its storage, add them again.
+
 ## Updating the app itself
 
 When `index.html` changes, also change `VERSION` at the top of `sw.js` (for example `musician-v2`). That tells phones to download the new version instead of using the saved one.
