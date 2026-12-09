@@ -560,7 +560,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <p>The <b>Stems</b> tab splits a recording into vocals, drums, bass and everything else, on your own device. Nothing is uploaded.</p>
 <ul>
 <li>The first time, read and agree to the notes on quality and personal use, then download the engine once (about 200 MB). After that it works offline.</li>
-<li>Choose an audio file, tap <b>Split into stems</b>, and wait. With Chrome or Edge on a laptop a song takes a few minutes; phones and other browsers can be much slower.</li>
+<li>Choose an audio file, tap <b>Split into stems</b>, and wait. With Chrome or Edge on a laptop a song takes a few minutes. On a phone it takes longer: download the engine on Wi-Fi, keep the app open and the screen on until it finishes, and very long songs may be too big for some phones.</li>
 <li>Listen to each part, <b>Download</b> it as an MP3, or pick a chart and tap <b>Add to its Tracks</b> to practise with it in the Tracks panel (mute the bass to play along, for example).</li>
 <li>Expect some bleed between parts. Stems are for your own practice only, not for commercial use or sharing.</li>
 </ul>
@@ -658,7 +658,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
       <li><b>Quality:</b> this uses AI to pull the parts apart. Expect some bleed and artifacts: you may hear faint drums in the bass, or a little of the band in the vocals. Results vary from song to song, and it won’t sound like the original studio stems.</li>
       <li><b>Personal practice only:</b> use the parts for your own rehearsal and learning. They are <b>not for commercial use</b>: don’t sell, publish, stream or share stems of recordings you don’t own the rights to.</li>
       <li><b>The engine:</b> it is built on Meta’s Demucs model, whose weights are licensed for personal and research use only.</li>
-      <li><b>Your device does the work:</b> it needs a one-time download of about 200 MB, and works best on a laptop in Chrome or Edge. On a phone it can be very slow.</li>
+      <li><b>Your device does the work:</b> it needs a one-time download of about 200 MB (use Wi-Fi). It’s fastest on a laptop in Chrome or Edge. Phones work too, but take longer, and the app must stay open until it finishes.</li>
     </ul>
     <label class="tchk"><input type="checkbox" id="stAgreeBox"> I understand the quality to expect, and I’ll only use the stems for personal, non-commercial practice.</label>
     <div class="row"><button class="btn pri" id="stAgree" disabled>Agree and continue</button></div>
@@ -1705,7 +1705,8 @@ $('#stAgree').onclick=()=>{lsSet('msp-stems-ok',{at:new Date().toISOString()});e
 let stGpu=null;async function stRender(){const have=await stHave();if(stGpu==null){try{stGpu=!!(navigator.gpu&&await navigator.gpu.requestAdapter())}catch(e){stGpu=false}}const gpu=stGpu;
   $('#stEng').innerHTML=have?'<b>Ready.</b> The engine is saved on this device and works offline.':'Not downloaded yet. It’s a one-time download, saved for offline use.';
   $('#stDl').hidden=have;$('#stRm').hidden=!have;$('#stGo').disabled=!have||!ST.input||ST.busy;
-  $('#stSpeed').textContent=gpu?'This browser can use the graphics chip, so a 5-minute song should take about 2–5 minutes on a laptop.':'This browser can’t use the graphics chip, so splitting will be slow (a 5-minute song could take 20–30 minutes). Chrome or Edge on a laptop is much faster.';
+  if(stPhone&&!ST.qSet){$('#stQ').value='0.1';ST.qSet=1}
+  $('#stSpeed').textContent=stPhone?(gpu?'On a phone, a 5-minute song takes roughly 5–15 minutes. Keep the app open and the screen on until it finishes; switching apps stops it.':'This phone’s browser can’t use its graphics chip, so a 5-minute song could take 30 minutes or more. Keep the app open until it finishes; switching apps stops it. A laptop with Chrome or Edge is much faster.'):gpu?'This browser can use the graphics chip, so a 5-minute song should take about 2–5 minutes on a laptop.':'This browser can’t use the graphics chip, so splitting will be slow (a 5-minute song could take 20–30 minutes). Chrome or Edge on a laptop is much faster.';
   const sel=$('#stChart'),cur=sel.value||S.cur;sel.innerHTML=[...all()].sort((a,b)=>a.title.localeCompare(b.title)).map(c=>`<option value="${esc(c.id)}"${c.id==cur?' selected':''}>${esc(c.title)}</option>`).join('')}
 $('#stDl').onclick=async()=>{if(ST.busy)return;ST.busy=true;$('#stDl').disabled=true;const bar=$('#stDlBar');bar.hidden=false;
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -1719,26 +1720,29 @@ $('#stDl').onclick=async()=>{if(ST.busy)return;ST.busy=true;$('#stDl').disabled=
 $('#stRm').onclick=async()=>{if(!confirm('Remove the stem engine from this device? You can download it again later.'))return;stKill();await caches.delete(STC);toast('Stem engine removed');stRender()};
 $('#stPick').onclick=()=>$('#stIn').click();
 $('#stIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('#stFile').textContent='Reading '+f.name+'…';
-  try{const raw=await f.arrayBuffer(),tmp=new(window.AudioContext||window.webkitAudioContext)();const d=await tmp.decodeAudioData(raw);tmp.close&&tmp.close();
-    const len=Math.ceil(d.duration*44100),oc=new OfflineAudioContext(2,len,44100),src=oc.createBufferSource();src.buffer=d;src.connect(oc.destination);src.start();const r=await oc.startRendering();
-    ST.input={l:r.getChannelData(0).slice(),r:r.getChannelData(1).slice(),dur:d.duration};ST.name=f.name.replace(/\.[^.]+$/,'');
-    $('#stFile').textContent=f.name+' · '+fmtT(d.duration);$('#stProg').textContent='';stRender()}
+  try{const d=await stDecode(f);ST.input={file:f,dur:d.duration};ST.name=f.name.replace(/\.[^.]+$/,'');
+    $('#stFile').textContent=f.name+' · '+fmtT(d.duration)+(stPhone&&d.duration>420?' · long songs may be too big for a phone':'');$('#stProg').textContent='';stRender()}
   catch(x){ST.input=null;$('#stFile').textContent='Couldn’t read that file. Try an MP3 or WAV.';stRender()}};
+const stPhone=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<900;
+async function stDecode(f){const tmp=new OfflineAudioContext(2,1,44100);return await tmp.decodeAudioData(await f.arrayBuffer())}
+async function stPCM(f){const d=await stDecode(f);let l=d.getChannelData(0),r=d.numberOfChannels>1?d.getChannelData(1):l;
+  if(d.sampleRate!=44100||d.numberOfChannels!=2){const oc=new OfflineAudioContext(2,Math.ceil(d.duration*44100),44100),src=oc.createBufferSource();src.buffer=d;src.connect(oc.destination);src.start();const o=await oc.startRendering();l=o.getChannelData(0);r=o.getChannelData(1)}
+  return{l:l.slice(),r:r===l?l.slice():r.slice()}}
 function stKill(){if(ST.worker){ST.worker.terminate();ST.worker=null;ST.ready=false}}
 async function stWorker(){if(ST.worker&&ST.ready)return ST.worker;stKill();$('#stProg').textContent='Loading the engine…';
-  const m=await stManifest(),c=await caches.open(STC),parts=[];for(const f of m.files.filter(x=>x.model)){const r=await c.match(STBASE+f.path);if(!r)throw new Error('missing');parts.push(await r.arrayBuffer())}
-  const tot=parts.reduce((a,b)=>a+b.byteLength,0),buf=new Uint8Array(tot);let o=0;for(const p of parts){buf.set(new Uint8Array(p),o);o+=p.byteLength}
-  const w=new Worker(STBASE+'stems-worker.js',{type:'module'});ST.worker=w;
+  const m=await stManifest(),c=await caches.open(STC),parts=[];for(const f of m.files.filter(x=>x.model)){const r=await c.match(STBASE+f.path);if(!r)throw new Error('missing');parts.push(await r.blob())}
+  const buf=new Uint8Array(await new Blob(parts).arrayBuffer());parts.length=0;
+  const w=new Worker(STBASE+(ST.files.files.find(x=>/worker/.test(x.path))||{path:'stems-worker.v2.js'}).path,{type:'module'});ST.worker=w;
   await new Promise((res,rej)=>{w.onmessage=e=>{if(e.data.type=='ready'){ST.ready=true;res()}else if(e.data.type=='error')rej(new Error(e.data.message))};w.onerror=e=>rej(new Error(e.message||'worker'));w.postMessage({type:'init',model:buf.buffer},[buf.buffer])});
   return w}
 $('#stGo').onclick=async()=>{if(!ST.input||ST.busy)return;ST.busy=true;$('#stGo').disabled=true;$('#stStop').hidden=false;$('#stRes').hidden=true;const bar=$('#stBar');bar.hidden=false;bar.firstChild.style.width='0%';
   let wl=null;try{wl=navigator.wakeLock&&await navigator.wakeLock.request('screen')}catch(e){}
   try{const w=await stWorker(),t0=Date.now();
     const out=await new Promise((res,rej)=>{w.onmessage=e=>{const m=e.data;
-      if(m.type=='progress'){const f=m.step/m.total,el=(Date.now()-t0)/1000,left=f>0.04?el/f-el:0;bar.firstChild.style.width=(f*92).toFixed(1)+'%';$('#stProg').textContent=`Splitting… ${Math.round(f*100)}%`+(left?` · about ${fmtT(left)} left`:'')}
+      if(m.type=='progress'){const f=m.f,el=(Date.now()-t0)/1000,left=f>0.04?el/f-el:0;bar.firstChild.style.width=(f*92).toFixed(1)+'%';$('#stProg').textContent=`Splitting… ${Math.round(f*100)}%`+(left?` · about ${fmtT(left)} left`:'')+(stPhone?' · keep this screen open':'')}
       else if(m.type=='encoding')$('#stProg').textContent='Saving the stems…';else if(m.type=='encoded')bar.firstChild.style.width=(parseFloat(bar.firstChild.style.width)+2)+'%';
       else if(m.type=='done')res(m);else if(m.type=='error')rej(new Error(m.message))};
-      const l=ST.input.l.slice(),r=ST.input.r.slice();w.postMessage({type:'run',left:l,right:r,overlap:+$('#stQ').value},[l.buffer,r.buffer])});
+      stPCM(ST.input.file).then(({l,r})=>w.postMessage({type:'run',left:l,right:r,overlap:+$('#stQ').value,chunk:30},[l.buffer,r.buffer])).catch(rej)});
     ST.stems=out.stems;bar.firstChild.style.width='100%';$('#stProg').textContent='Done in '+fmtT((Date.now()-t0)/1000)+'.';stShow()}
   catch(e){if(ST.busy)$('#stProg').textContent=/memory|allocation|Aborted/i.test(e.message)?'This device ran out of memory. Try a shorter file, or use a laptop.':'Something went wrong while splitting. Try again, or try another file.';stKill()}
   try{wl&&wl.release()}catch(e){}ST.busy=false;$('#stStop').hidden=true;bar.hidden=true;stRender()};
