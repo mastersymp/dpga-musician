@@ -513,7 +513,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <li><b>Audio output:</b> choose your interface once. Tracks, the built-in click and chord sounds all play through it.</li>
 <li><b>Built-in click:</b> send it to its own output (for example Out 1 to in-ears), and set its volume, sound and accent. <b>Play one bar</b> lets you check it.</li>
 <li><b>New tracks:</b> choose where click files and music go when you add them, so you don’t have to set every song.</li>
-<li><b>MIDI pedals and controllers</b> (Chrome or Edge on Mac, Windows or Android): tap <b>Connect MIDI</b>, then <b>Learn</b> next to an action and press your pedal or pad. You can set next or previous section and song, scrolling, auto-scroll, count-in, click, tracks and transposing.</li>
+<li><b>MIDI pedals and controllers</b> (Chrome or Edge on Mac, Windows or Android): tap <b>Turn MIDI on</b> (the same button turns it off), then <b>Learn</b> next to an action and press your pedal or pad. You can set next or previous section and song, scrolling, auto-scroll, count-in, click, tracks and transposing.</li>
 <li><b>Patches:</b> in a song’s <b>Tracks</b> panel, enter the keyboard’s program number (and bank if it needs one). With <b>Send each song’s patch</b> ticked, the keyboard changes sound when you open the song.</li>
 <li><b>MIDI clock:</b> sends the tempo to a keyboard, drum machine or delay so it follows the click, and if you like, the tracks.</li>
 </ul>
@@ -590,7 +590,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 
 <section><h2>MIDI</h2>
 <p class="hint" id="miNote"></p>
-<div class="srow"><button class="btn pri" id="miOn">Connect MIDI</button></div>
+<div class="srow"><button class="btn pri" id="miOn" aria-pressed="false">Turn MIDI on</button></div>
 <div id="miBox" hidden>
 <div class="sgrid">
 <label class="tdev">Input <select id="miIn"></select></label>
@@ -1347,7 +1347,7 @@ $('#auClkSnd').onchange=e=>setAU('snd',e.target.value);$('#auAcc').onchange=e=>s
 $('#auClkTry').onclick=()=>{const ctx=tctx();ctx.resume();const t0=ctx.currentTime+.08,sp=60/(M.bpm||72);for(let i=0;i<(M.beats||4);i++)clickSound(t0+i*sp,i==0&&AU.acc,AU.snd)};
 
 /* MIDI */
-const MI={acc:null,out:null,learn:null,last:{}};
+const MI={acc:null,out:null,learn:null,last:{},on:false};
 const ACTS=[['secNext','Next section'],['secPrev','Previous section'],['songNext','Next song'],['songPrev','Previous song'],['pgDn','Scroll down'],['pgUp','Scroll up'],['auto','Auto-scroll on / off'],['count','Count in'],['click','Click on / off'],['tracks','Tracks play / pause'],['keyUp','Transpose up'],['keyDn','Transpose down']];
 const onChart=()=>!$('#v-charts').hidden&&!$('#viewer').hidden;
 function runAct(a){if(a=='count'){startClk(true);return}if(a=='click'){M.on&&M.stop==null?stopClk():startClk(false);return}
@@ -1365,21 +1365,22 @@ function onMidi(e){const d=e.data;if(!d||d.length<2)return;const st=d[0];if(st>=
   if(MI.learn){for(const k in AU.map)if(same(AU.map[k],m))delete AU.map[k];AU.map[MI.learn]=m;toast(ACTS.find(x=>x[0]==MI.learn)[1]+': '+mDesc(m),1800);MI.learn=null;auSave();renderMidi();return}
   for(const k in AU.map)if(same(AU.map[k],m)){runAct(k);break}}
 const same=(a,b)=>a&&b&&a.t==b.t&&a.ch==b.ch&&a.n==b.n;
-function midiBind(){if(!MI.acc)return;for(const i of MI.acc.inputs.values())i.onmidimessage=!AU.miIn||AU.miIn==i.id?onMidi:null;
+function midiBind(){if(!MI.acc)return;if(!MI.on){for(const i of MI.acc.inputs.values())i.onmidimessage=null;MI.out=null;return}for(const i of MI.acc.inputs.values())i.onmidimessage=!AU.miIn||AU.miIn==i.id?onMidi:null;
   let o=null;if(AU.miOut){o=MI.acc.outputs.get(AU.miOut);if(!o)for(const x of MI.acc.outputs.values())if(x.name==AU.miOutName){o=x;AU.miOut=x.id;break}}MI.out=o}
 async function midiInit(quiet){if(!navigator.requestMIDIAccess){if(!quiet)toast('This browser doesn’t support MIDI. Use Chrome or Edge.',5000);return}
-  try{MI.acc=await navigator.requestMIDIAccess({sysex:false});MI.acc.onstatechange=()=>{midiBind();renderMidi()};AU.midi=true;auSave();midiBind();renderMidi();if(!quiet)toast('MIDI connected')}
+  try{MI.acc=MI.acc||await navigator.requestMIDIAccess({sysex:false});MI.on=true;MI.acc.onstatechange=()=>{midiBind();renderMidi()};AU.midi=true;auSave();midiBind();renderMidi();if(!quiet)toast('MIDI on')}
   catch(e){if(!quiet)toast('MIDI wasn’t allowed. Check the browser’s site permissions.',5000)}}
 function renderMidi(){const box=$('#miBox');if(!box)return;const ok=!!navigator.requestMIDIAccess;
-  $('#miNote').textContent=!ok?'MIDI works in Chrome and Edge on Mac, Windows and Android. Safari (iPhone, iPad, Mac) can’t use MIDI.':MI.acc?'Connected. Plug in a MIDI device at any time; it shows up here.':'Use a MIDI pedal or controller to turn pages and start the click, and send patches and tempo to your keyboard or drum machine.';
-  $('#miOn').hidden=!ok||!!MI.acc;box.hidden=!MI.acc;if(!MI.acc)return;
+  $('#miNote').textContent=!ok?'MIDI works in Chrome and Edge on Mac, Windows and Android. Safari (iPhone, iPad, Mac) can’t use MIDI.':MI.on?'MIDI is on. Plug in a MIDI device at any time; it shows up here.':MI.acc?'MIDI is off: pedals are ignored and nothing is sent.':'Use a MIDI pedal or controller to turn pages and start the click, and send patches and tempo to your keyboard or drum machine.';
+  $('#miOn').hidden=!ok;$('#miOn').textContent=MI.on?'Turn MIDI off':'Turn MIDI on';$('#miOn').classList.toggle('pri',!MI.on);$('#miOn').setAttribute('aria-pressed',MI.on);box.hidden=!MI.on;if(!MI.on)return;
   const ins=[...MI.acc.inputs.values()],outs=[...MI.acc.outputs.values()];
   $('#miIn').innerHTML='<option value="">All inputs</option>'+ins.map(i=>`<option value="${esc(i.id)}"${i.id==AU.miIn?' selected':''}>${esc(i.name||'MIDI input')}</option>`).join('');
   $('#miOut').innerHTML='<option value="">None</option>'+outs.map(o=>`<option value="${esc(o.id)}"${MI.out&&o.id==MI.out.id?' selected':''}>${esc(o.name||'MIDI output')}</option>`).join('');
   $('#miCh').innerHTML=Array.from({length:16},(_,i)=>`<option value="${i+1}"${i+1==AU.ch?' selected':''}>${i+1}</option>`).join('');
   $('#miPc').checked=AU.pc;$('#miClk').checked=AU.clk;$('#miClkT').checked=AU.clkT;
   $('#miMap').innerHTML=ACTS.map(([k,l])=>`<span>${l}</span><span class="mb${AU.map[k]?'':' none'}">${AU.map[k]?esc(mDesc(AU.map[k])):'not set'}</span><span class="row"><button class="btn${MI.learn==k?' learn':''}" data-l="${k}">${MI.learn==k?'Press it now…':'Learn'}</button>${AU.map[k]?`<button class="ib" data-x="${k}" aria-label="Clear ${l}">✕</button>`:''}</span>`).join('')}
-$('#miOn').onclick=()=>midiInit(false);
+function midiOff(){ckStop();MI.on=false;MI.learn=null;AU.midi=false;auSave();midiBind();renderMidi();ptNote();toast('MIDI off')}
+$('#miOn').onclick=()=>MI.on?midiOff():midiInit(false);
 $('#miIn').onchange=e=>{AU.miIn=e.target.value;auSave();midiBind()};
 $('#miOut').onchange=e=>{AU.miOut=e.target.value;const o=MI.acc&&MI.acc.outputs.get(AU.miOut);AU.miOutName=o?o.name:'';auSave();midiBind()};
 $('#miCh').onchange=e=>{AU.ch=+e.target.value;auSave()};
@@ -1399,7 +1400,7 @@ const PT=lsGet('msp-patches',{});
 const patch=()=>PT[songKey()]||null;
 function sendPatch(p){if(!MI.out||!p||p.pc==null)return false;const ch=(AU.ch-1)&15;if(p.bank!=null){mSend([0xB0|ch,0,p.bank]);mSend([0xB0|ch,32,0])}mSend([0xC0|ch,(p.pc-1)&127]);return true}
 function midiSong(){if(!MIREADY)return;const p=patch();$('#ptPc').value=p&&p.pc!=null?p.pc:'';$('#ptBank').value=p&&p.bank!=null?p.bank:'';ptNote();if(AU.pc)sendPatch(p)}
-function ptNote(){$('#ptNote').textContent=!navigator.requestMIDIAccess?'Needs Chrome or Edge':!MI.out?'Choose a MIDI output under Outputs & MIDI':'Sent on channel '+AU.ch+(AU.pc?' when you open this song':'')}
+function ptNote(){$('#ptNote').textContent=!navigator.requestMIDIAccess?'Needs Chrome or Edge':!MI.on?'MIDI is off (turn it on under Outputs & MIDI)':!MI.out?'Choose a MIDI output under Outputs & MIDI':'Sent on channel '+AU.ch+(AU.pc?' when you open this song':'')}
 const ptIn=()=>{const k=songKey();if(!k)return;const pc=parseInt($('#ptPc').value),b=parseInt($('#ptBank').value);if(pc>=1&&pc<=128)PT[k]={pc,bank:b>=0&&b<=127?b:null};else delete PT[k];lsSet('msp-patches',PT)};
 $('#ptPc').onchange=ptIn;$('#ptBank').onchange=ptIn;
 $('#ptSend').onclick=()=>{ptIn();const p=patch();if(!p){toast('Enter a program number first');return}if(sendPatch(p))toast('Sent program '+p.pc+(p.bank!=null?' (bank '+p.bank+')':'')+' on channel '+AU.ch);else toast('Choose a MIDI output under Outputs & MIDI first',3000)};
