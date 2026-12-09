@@ -1,10 +1,10 @@
 {
- "version": 2,
+ "version": 3,
  "name": "HTDemucs v4 (4 stems)",
  "files": [
   {
-   "path": "stems-worker.v2.js",
-   "size": 1003028,
+   "path": "stems-worker.v3.js",
+   "size": 1003041,
    "type": "text/javascript"
   },
   {

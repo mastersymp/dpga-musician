@@ -561,6 +561,7 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
 <ul>
 <li>The first time, read and agree to the notes on quality and personal use, then download the engine once (about 200 MB). After that it works offline.</li>
 <li>Choose an audio file, tap <b>Split into stems</b>, and wait. With Chrome or Edge on a laptop a song takes a few minutes. On a phone it takes longer: download the engine on Wi-Fi, keep the app open and the screen on until it finishes, and very long songs may be too big for some phones.</li>
+<li>Pick <b>Save as</b> 320, 256, 192 or 128 kbps: higher sounds better but makes bigger files (about 2.4 MB down to 1 MB per stem for each minute of music). The app shows the size and time to expect for your song.</li>
 <li>Listen to each part, <b>Download</b> it as an MP3, or pick a chart and tap <b>Add to its Tracks</b> to practise with it in the Tracks panel (mute the bass to play along, for example).</li>
 <li>Expect some bleed between parts. Stems are for your own practice only, not for commercial use or sharing.</li>
 </ul>
@@ -676,7 +677,10 @@ kbd{font:600 13px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-
     <div class="trcard">
       <h2 class="sth">2. Choose a song</h2>
       <div class="row"><button class="btn" id="stPick">Choose audio file…</button><span id="stFile" class="hint" style="margin:0">MP3, WAV, M4A or similar</span><input type="file" id="stIn" accept="audio/*,.mp3,.wav,.m4a,.aac,.flac,.ogg" hidden></div>
-      <div class="row"><label class="tdev">Quality <select id="stQ"><option value="0.25">Best (slower)</option><option value="0.1">Faster</option></select></label><button class="btn pri" id="stGo" disabled>Split into stems</button><button class="btn" id="stStop" hidden>Stop</button></div>
+      <div class="row"><label class="tdev">Separation <select id="stQ"><option value="0.25">Best (slower)</option><option value="0.1">Faster</option></select></label>
+        <label class="tdev">Save as <select id="stBr"><option value="320">320 kbps · best sound · biggest</option><option value="256">256 kbps · very good</option><option value="192">192 kbps · good</option><option value="128">128 kbps · smallest</option></select></label></div>
+      <p class="hint" id="stEst" style="margin:0"></p>
+      <div class="row"><button class="btn pri" id="stGo" disabled>Split into stems</button><button class="btn" id="stStop" hidden>Stop</button></div>
       <div class="stbar" id="stBar" hidden><i></i></div>
       <p id="stProg" class="stinfo" aria-live="polite"></p>
     </div>
@@ -1705,7 +1709,8 @@ $('#stAgree').onclick=()=>{lsSet('msp-stems-ok',{at:new Date().toISOString()});e
 let stGpu=null;async function stRender(){const have=await stHave();if(stGpu==null){try{stGpu=!!(navigator.gpu&&await navigator.gpu.requestAdapter())}catch(e){stGpu=false}}const gpu=stGpu;
   $('#stEng').innerHTML=have?'<b>Ready.</b> The engine is saved on this device and works offline.':'Not downloaded yet. It’s a one-time download, saved for offline use.';
   $('#stDl').hidden=have;$('#stRm').hidden=!have;$('#stGo').disabled=!have||!ST.input||ST.busy;
-  if(stPhone&&!ST.qSet){$('#stQ').value='0.1';ST.qSet=1}
+  if(!ST.qSet){if(stPhone)$('#stQ').value='0.1';$('#stBr').value=String(lsGet('msp-stems-br',stPhone?192:256));ST.qSet=1}
+  stEst();
   $('#stSpeed').textContent=stPhone?(gpu?'On a phone, a 5-minute song takes roughly 5–15 minutes. Keep the app open and the screen on until it finishes; switching apps stops it.':'This phone’s browser can’t use its graphics chip, so a 5-minute song could take 30 minutes or more. Keep the app open until it finishes; switching apps stops it. A laptop with Chrome or Edge is much faster.'):gpu?'This browser can use the graphics chip, so a 5-minute song should take about 2–5 minutes on a laptop.':'This browser can’t use the graphics chip, so splitting will be slow (a 5-minute song could take 20–30 minutes). Chrome or Edge on a laptop is much faster.';
   const sel=$('#stChart'),cur=sel.value||S.cur;sel.innerHTML=[...all()].sort((a,b)=>a.title.localeCompare(b.title)).map(c=>`<option value="${esc(c.id)}"${c.id==cur?' selected':''}>${esc(c.title)}</option>`).join('')}
 $('#stDl').onclick=async()=>{if(ST.busy)return;ST.busy=true;$('#stDl').disabled=true;const bar=$('#stDlBar');bar.hidden=false;
@@ -1721,8 +1726,16 @@ $('#stRm').onclick=async()=>{if(!confirm('Remove the stem engine from this devic
 $('#stPick').onclick=()=>$('#stIn').click();
 $('#stIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('#stFile').textContent='Reading '+f.name+'…';
   try{const d=await stDecode(f);ST.input={file:f,dur:d.duration};ST.name=f.name.replace(/\.[^.]+$/,'');
-    $('#stFile').textContent=f.name+' · '+fmtT(d.duration)+(stPhone&&d.duration>420?' · long songs may be too big for a phone':'');$('#stProg').textContent='';stRender()}
+    $('#stFile').textContent=f.name+' · '+fmtT(d.duration)+(stPhone&&d.duration>420?' · long songs may be too big for a phone':'');$('#stProg').textContent='';stRender();stEst()}
   catch(x){ST.input=null;$('#stFile').textContent='Couldn’t read that file. Try an MP3 or WAV.';stRender()}};
+function stEst(){const br=+$('#stBr').value,best=$('#stQ').value=='0.25',min=ST.input?ST.input.dur/60:5,gpu=stGpu;
+  const per=br*60/8/1000,all=per*4*min;
+  const f=stPhone?(gpu?(best?[1.5,3]:[1,2]):(best?[7,12]:[5,9])):(gpu?(best?[.4,1]:[.3,.7]):(best?[5,8]:[3.5,6]));
+  const mm=x=>x<1?'under a minute':Math.round(x)+' min';const t=f[0]*min,t2=f[1]*min;
+  const sz=x=>x<10?x.toFixed(1)+' MB':Math.round(x)+' MB';
+  $('#stEst').innerHTML=(ST.input?'<b>This song':'<b>A 5-minute song')+'</b>: about '+sz(all)+' for all 4 stems ('+sz(per*min)+' each) · splitting takes roughly '+(t2<1?'under a minute':t<1?'up to '+mm(t2):mm(t)+'–'+mm(t2))+' on this device.'+
+    '<br>Sizes per stem, per minute of music: 320 kbps ≈ 2.4 MB · 256 ≈ 1.9 MB · 192 ≈ 1.4 MB · 128 ≈ 1 MB. The size setting barely changes the time; Faster separation saves about a third.'}
+$('#stBr').onchange=e=>{lsSet('msp-stems-br',+e.target.value);stEst()};$('#stQ').onchange=()=>stEst();
 const stPhone=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<900;
 async function stDecode(f){const tmp=new OfflineAudioContext(2,1,44100);return await tmp.decodeAudioData(await f.arrayBuffer())}
 async function stPCM(f){const d=await stDecode(f);let l=d.getChannelData(0),r=d.numberOfChannels>1?d.getChannelData(1):l;
@@ -1732,7 +1745,7 @@ function stKill(){if(ST.worker){ST.worker.terminate();ST.worker=null;ST.ready=fa
 async function stWorker(){if(ST.worker&&ST.ready)return ST.worker;stKill();$('#stProg').textContent='Loading the engine…';
   const m=await stManifest(),c=await caches.open(STC),parts=[];for(const f of m.files.filter(x=>x.model)){const r=await c.match(STBASE+f.path);if(!r)throw new Error('missing');parts.push(await r.blob())}
   const buf=new Uint8Array(await new Blob(parts).arrayBuffer());parts.length=0;
-  const w=new Worker(STBASE+(ST.files.files.find(x=>/worker/.test(x.path))||{path:'stems-worker.v2.js'}).path,{type:'module'});ST.worker=w;
+  const w=new Worker(STBASE+(ST.files.files.find(x=>/worker/.test(x.path))||{path:'stems-worker.v3.js'}).path,{type:'module'});ST.worker=w;
   await new Promise((res,rej)=>{w.onmessage=e=>{if(e.data.type=='ready'){ST.ready=true;res()}else if(e.data.type=='error')rej(new Error(e.data.message))};w.onerror=e=>rej(new Error(e.message||'worker'));w.postMessage({type:'init',model:buf.buffer},[buf.buffer])});
   return w}
 $('#stGo').onclick=async()=>{if(!ST.input||ST.busy)return;ST.busy=true;$('#stGo').disabled=true;$('#stStop').hidden=false;$('#stRes').hidden=true;const bar=$('#stBar');bar.hidden=false;bar.firstChild.style.width='0%';
@@ -1742,7 +1755,7 @@ $('#stGo').onclick=async()=>{if(!ST.input||ST.busy)return;ST.busy=true;$('#stGo'
       if(m.type=='progress'){const f=m.f,el=(Date.now()-t0)/1000,left=f>0.04?el/f-el:0;bar.firstChild.style.width=(f*92).toFixed(1)+'%';$('#stProg').textContent=`Splitting… ${Math.round(f*100)}%`+(left?` · about ${fmtT(left)} left`:'')+(stPhone?' · keep this screen open':'')}
       else if(m.type=='encoding')$('#stProg').textContent='Saving the stems…';else if(m.type=='encoded')bar.firstChild.style.width=(parseFloat(bar.firstChild.style.width)+2)+'%';
       else if(m.type=='done')res(m);else if(m.type=='error')rej(new Error(m.message))};
-      stPCM(ST.input.file).then(({l,r})=>w.postMessage({type:'run',left:l,right:r,overlap:+$('#stQ').value,chunk:30},[l.buffer,r.buffer])).catch(rej)});
+      stPCM(ST.input.file).then(({l,r})=>w.postMessage({type:'run',left:l,right:r,overlap:+$('#stQ').value,chunk:30,bitrate:+$('#stBr').value*1000},[l.buffer,r.buffer])).catch(rej)});
     ST.stems=out.stems;bar.firstChild.style.width='100%';$('#stProg').textContent='Done in '+fmtT((Date.now()-t0)/1000)+'.';stShow()}
   catch(e){if(ST.busy)$('#stProg').textContent=/memory|allocation|Aborted/i.test(e.message)?'This device ran out of memory. Try a shorter file, or use a laptop.':'Something went wrong while splitting. Try again, or try another file.';stKill()}
   try{wl&&wl.release()}catch(e){}ST.busy=false;$('#stStop').hidden=true;bar.hidden=true;stRender()};
