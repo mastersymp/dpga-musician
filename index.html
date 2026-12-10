@@ -1266,7 +1266,7 @@ function renderBuilder(){$('#bBack').hidden=!fromChart||!S.cur;
   $$('#bMode button').forEach(b=>b.classList.toggle('on',b.dataset.m==B.mode));$('#bName').hidden=B.mode!='name';$('#bNotes').hidden=B.mode!='notes';$('#bClear').hidden=B.mode!='notes';
   $('#bKey').value=B.key;
   const k=B.key,D=[[0,'',''],[2,'m','m'],[4,'m','m'],[5,'',''],[7,'',''],[9,'m','m'],[11,'dim','°']];
-  $('#dia').innerHTML=D.map(([iv,q,nq],i)=>{const n=spell(k+iv,k)+q;return`<button data-n="${esc(n)}"><b>${esc(pretty(n))}</b><span>${i+1}${nq}</span></button>`}).join('')+(()=>{const n=spell(k+7,k)+'/'+spell(k+11,k);return`<button class="alt" data-n="${esc(n)}" title="The 5 chord with the 7 in the bass (1st inversion)"><b>${esc(pretty(n))}</b><span>5/7</span></button>`})();
+  $('#dia').innerHTML=D.map(([iv,q,nq],i)=>{const n=spell(k+iv,k)+q;return`<button data-n="${esc(n)}"><b>${esc(pretty(n))}</b><span>${i+1}${nq}</span></button>`}).join('')+(()=>{const n=spell(k+7,k),sl=n+'/'+spell(k+11,k);return`<button class="alt" data-n="${esc(n)}" data-inv="1" title="The 5 chord in 1st inversion"><b>${esc(pretty(sl))}</b><span>5 1st inv</span></button>`})();
   if(B.mode=='name'){
     $('#bRoots').innerHTML=ROOTS.map(r=>`<button class="${r==B.root?'on':''}" data-r="${r}">${pretty(r)}</button>`).join('');
     $('#bQuals').innerHTML=QI.map(q=>`<button class="${q.suf==B.suf?'on':''}" data-s="${esc(q.suf)}" title="${esc(q.name)}">${q.suf?esc(pretty(q.suf)):'maj'}</button>`).join('');
@@ -1295,7 +1295,7 @@ $('#bInv').onclick=e=>{const b=e.target.closest('button');if(b){B.inv=+b.dataset
 $('#bText').onkeydown=e=>{if(e.key=='Enter'){if(setChordName(e.target.value.trim())){e.target.value='';renderBuilder();if(!QI.find(q=>q.suf==B.suf))toast('Unknown chord type')}else toast('Couldn’t read that as a chord')}};
 $('#bText').onchange=e=>{if(e.target.value.trim()&&setChordName(e.target.value.trim())){e.target.value='';renderBuilder()}};
 keyOpts($('#bKey'));$('#bKey').onchange=e=>{B.key=+e.target.value;renderBuilder()};
-$('#dia').onclick=e=>{const b=e.target.closest('[data-n]');if(b){setChordName(b.dataset.n);renderBuilder();play(chordData()?.mids||[])}};
+$('#dia').onclick=e=>{const b=e.target.closest('[data-n]');if(b){setChordName(b.dataset.n);if(b.dataset.inv)B.inv=+b.dataset.inv;renderBuilder();play(chordData()?.mids||[])}};
 $('#piano').onclick=e=>{const k=e.target.closest('[data-m]');if(!k)return;const m=+k.dataset.m;if(B.mode=='notes'){B.sel.has(m)?B.sel.delete(m):B.sel.add(m);renderBuilder()}play([m])};
 $('#bClear').onclick=()=>{B.sel.clear();renderBuilder()};
 $('#bPlay').onclick=()=>play(B.mode=='name'?(chordData()?.mids||[]):[...B.sel]);
