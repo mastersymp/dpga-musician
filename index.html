@@ -399,7 +399,8 @@ body.stage #stClock{display:block}@media print{#stClock{display:none!important}}
 .kl{font:600 12px Figtree,sans-serif;pointer-events:none;text-anchor:middle}
 .kl.w{fill:#14161b}.kl.wr{fill:#fff}.kl.b{fill:#fff}.kl.c{fill:#9aa0aa;font-weight:400}
 .dialist{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}
-@media(max-width:560px){.dialist{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.dialist .alt{grid-column:7}
+@media(max-width:560px){.dialist{grid-template-columns:repeat(4,minmax(0,1fr))}.dialist .alt{grid-column:3}}
 .dialist button{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:8px 4px;cursor:pointer;display:grid;gap:2px;justify-items:center;min-height:60px}
 .dialist b{font:600 18px 'IBM Plex Mono',monospace;color:var(--ch)}.dialist span{font:600 14px 'IBM Plex Mono',monospace;color:var(--num)}
 </style>
@@ -1265,7 +1266,7 @@ function renderBuilder(){$('#bBack').hidden=!fromChart||!S.cur;
   $$('#bMode button').forEach(b=>b.classList.toggle('on',b.dataset.m==B.mode));$('#bName').hidden=B.mode!='name';$('#bNotes').hidden=B.mode!='notes';$('#bClear').hidden=B.mode!='notes';
   $('#bKey').value=B.key;
   const k=B.key,D=[[0,'',''],[2,'m','m'],[4,'m','m'],[5,'',''],[7,'',''],[9,'m','m'],[11,'dim','°']];
-  $('#dia').innerHTML=D.map(([iv,q,nq],i)=>{const n=spell(k+iv,k)+q;return`<button data-n="${esc(n)}"><b>${esc(pretty(n))}</b><span>${i+1}${nq}</span></button>`}).join('');
+  $('#dia').innerHTML=D.map(([iv,q,nq],i)=>{const n=spell(k+iv,k)+q;return`<button data-n="${esc(n)}"><b>${esc(pretty(n))}</b><span>${i+1}${nq}</span></button>`}).join('')+(()=>{const n=spell(k+7,k)+'/'+spell(k+11,k);return`<button class="alt" data-n="${esc(n)}" title="The 5 chord with the 7 in the bass (1st inversion)"><b>${esc(pretty(n))}</b><span>5/7</span></button>`})();
   if(B.mode=='name'){
     $('#bRoots').innerHTML=ROOTS.map(r=>`<button class="${r==B.root?'on':''}" data-r="${r}">${pretty(r)}</button>`).join('');
     $('#bQuals').innerHTML=QI.map(q=>`<button class="${q.suf==B.suf?'on':''}" data-s="${esc(q.suf)}" title="${esc(q.name)}">${q.suf?esc(pretty(q.suf)):'maj'}</button>`).join('');
