@@ -1247,9 +1247,9 @@ function normQ(q){let s=(q||'').replace(/[()\s]/g,'').replace(/♯/g,'#').replac
 let B={mode:'name',root:'C',suf:'',bass:'',inv:0,sel:new Set(),key:7};let fromChart=false;
 function setChordName(n){const p=parseCore(n);if(!p||!p.c)return false;const m=n.replace(/♯/g,'#').replace(/♭/g,'b').match(/^[A-G][#b]?/)[0];B.mode='name';B.root=m;B.suf=normQ(p.q);B.bass=p.bass==null?'':(n.match(/\/([A-G][#b]?)$/)||[])[1]||'';B.inv=0;return true}
 function chordData(){const q=QI.find(x=>x.suf==B.suf);if(!q)return null;const notes=q.ivs.map(iv=>spellIv(B.root,iv));const rp=pcOf(B.root);
-  let mids=q.ivs.map(iv=>48+rp+iv.semi);const inv=Math.min(B.inv,mids.length-1);for(let k=0;k<inv;k++)mids.push(mids.shift()+12);
-  if(B.bass){const bp=pcOf(B.bass),bm=48+bp;mids=q.ivs.map(iv=>bm+md(rp-bp)+iv.semi+(md(rp-bp)==0?12:0)).filter(m=>m!=bm);mids.unshift(bm)}
-  while(Math.max(...mids)>83&&Math.min(...mids)-12>=48)mids=mids.map(m=>m-12);mids=mids.filter(m=>m<=83);
+  let mids=q.ivs.map(iv=>60+rp+iv.semi);const inv=Math.min(B.inv,mids.length-1);for(let k=0;k<inv;k++)mids.push(mids.shift()+12);
+  if(B.bass){const bp=pcOf(B.bass),bm=60+bp;mids=q.ivs.map(iv=>bm+md(rp-bp)+iv.semi+(md(rp-bp)==0?12:0)).filter(m=>m!=bm);mids.unshift(bm)}
+  while(Math.max(...mids)>95&&Math.min(...mids)-12>=60)mids=mids.map(m=>m-12);mids=mids.filter(m=>m<=95);
   return{q,notes,mids,rp}}
 function identify(mids){const pcs=[...new Set(mids.map(m=>m%12))];if(pcs.length<2)return[];const bass=Math.min(...mids)%12,res=[];
   for(const r of pcs){const set=pcs.map(p=>md(p-r)).sort((a,b)=>a-b).join();for(const q of QI){const qs=[...new Set(q.ivs.map(i=>md(i.semi)))].sort((a,b)=>a-b);const o5=qs.filter(x=>x!=7);
@@ -1257,7 +1257,7 @@ function identify(mids){const pcs=[...new Set(mids.map(m=>m%12))];if(pcs.length<
     const rn=KEYS[r];res.push({name:rn+q.suf+(bass!=r?'/'+KEYS[bass]:''),root:rn,suf:q.suf,desc:q.name+(om?', no 5th':'')+(bass!=r?', '+KEYS[bass]+' in the bass':''),sc:(bass==r?0:3)+(om?2:0)+QI.indexOf(q)/40})}}
   return res.sort((a,b)=>a.sc-b.sc)}
 function piano(lit,rootPc,names){const W=30,H=150;let wk='',bk='',x=0;
-  for(let m=48;m<=83;m++){const pc=m%12,black=[1,3,6,8,10].includes(pc),on=lit.has(m),rt=on&&pc==rootPc,nm=on?pretty(names[pc]||KEYS[pc]):'';
+  for(let m=60;m<=95;m++){const pc=m%12,black=[1,3,6,8,10].includes(pc),on=lit.has(m),rt=on&&pc==rootPc,nm=on?pretty(names[pc]||KEYS[pc]):'';
     if(!black){wk+=`<rect class="wk${on?' on':''}${rt?' rt':''}" data-m="${m}" x="${x*W}" y="0" width="${W}" height="${H}" rx="3"/>`;if(on)wk+=`<text class="kl ${rt?'wr':'w'}" x="${x*W+W/2}" y="${H-14}">${esc(nm)}</text>`;else if(pc==0)wk+=`<text class="kl c" x="${x*W+W/2}" y="${H-14}">C${m/12-1}</text>`;x++}
     else{bk+=`<rect class="bk${on?' on':''}${rt?' rt':''}" data-m="${m}" x="${x*W-9}" y="0" width="18" height="94" rx="2"/>`;if(on)bk+=`<text class="kl b" x="${x*W}" y="84" style="font-size:10px">${esc(nm)}</text>`}}
   $('#piano').innerHTML=`<svg viewBox="0 0 ${x*W} ${H}" role="img" aria-label="Piano keyboard">${wk}${bk}</svg>`}
